@@ -1,0 +1,11 @@
+# GitHub Linguist: generated build/data artifacts should not dominate language stats.
+# Source code remains detectable normally.
+dist/** linguist-generated=true
+assets/js/data.js linguist-generated=true
+*.min.js linguist-generated=true
+*.min.css linguist-generated=true
+
+# Process exports and BI metadata are artifacts/model definitions, not authored app code.
+processos/*.svg linguist-generated=true
+processos/*.png linguist-generated=true
+powerbi/**/definition/pages/** linguist-generated=true

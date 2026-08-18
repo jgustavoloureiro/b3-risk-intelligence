@@ -1,0 +1,258 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "f32b8a10b1824514811e",
+  "position": {
+    "x": 24,
+    "y": 235,
+    "z": 1002,
+    "height": 440,
+    "width": 700,
+    "tabOrder": 1002
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Register"
+                    }
+                  },
+                  "Property": "risk_id"
+                }
+              },
+              "queryRef": "Risk Register.risk_id",
+              "nativeQueryRef": "risk_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Register"
+                    }
+                  },
+                  "Property": "risk"
+                }
+              },
+              "queryRef": "Risk Register.risk",
+              "nativeQueryRef": "risk"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Register"
+                    }
+                  },
+                  "Property": "domain"
+                }
+              },
+              "queryRef": "Risk Register.domain",
+              "nativeQueryRef": "domain"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Register"
+                    }
+                  },
+                  "Property": "inherent_score"
+                }
+              },
+              "queryRef": "Risk Register.inherent_score",
+              "nativeQueryRef": "inherent_score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Register"
+                    }
+                  },
+                  "Property": "residual_score"
+                }
+              },
+              "queryRef": "Risk Register.residual_score",
+              "nativeQueryRef": "residual_score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Register"
+                    }
+                  },
+                  "Property": "appetite_limit"
+                }
+              },
+              "queryRef": "Risk Register.appetite_limit",
+              "nativeQueryRef": "appetite_limit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Register"
+                    }
+                  },
+                  "Property": "appetite_status"
+                }
+              },
+              "queryRef": "Risk Register.appetite_status",
+              "nativeQueryRef": "appetite_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Register"
+                    }
+                  },
+                  "Property": "trend"
+                }
+              },
+              "queryRef": "Risk Register.trend",
+              "nativeQueryRef": "trend"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Risk Register"
+                    }
+                  },
+                  "Property": "owner"
+                }
+              },
+              "queryRef": "Risk Register.owner",
+              "nativeQueryRef": "owner"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1818B7'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "backColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F4F7FB'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0A0349'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0A0349'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'None'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

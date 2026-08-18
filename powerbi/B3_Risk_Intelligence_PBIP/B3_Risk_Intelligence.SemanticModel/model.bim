@@ -1,0 +1,2268 @@
+{
+  "name": "B3_Risk_Intelligence",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "pt-BR",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "pt-BR",
+    "tables": [
+      {
+        "name": "KRI Catalog",
+        "columns": [
+          {
+            "name": "kri_id",
+            "dataType": "string",
+            "sourceColumn": "kri_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "name",
+            "dataType": "string",
+            "sourceColumn": "name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "domain",
+            "dataType": "string",
+            "sourceColumn": "domain",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "unit",
+            "dataType": "string",
+            "sourceColumn": "unit",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "direction",
+            "dataType": "string",
+            "sourceColumn": "direction",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "green",
+            "dataType": "double",
+            "sourceColumn": "green",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "amber",
+            "dataType": "double",
+            "sourceColumn": "amber",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "weight",
+            "dataType": "int64",
+            "sourceColumn": "weight",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "owner",
+            "dataType": "string",
+            "sourceColumn": "owner",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "description",
+            "dataType": "string",
+            "sourceColumn": "description",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "KRI Catalog",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [kri_id = type text, name = type text, domain = type text, unit = type text, direction = type text, green = type number, amber = type number, weight = Int64.Type, owner = type text, description = type text],",
+                "        {",
+                "            {\"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"%\", \"min\", 99.95, 99.9, 10, \"Risco Operacional\", \"Percentual de disponibilidade dos serviços classificados como críticos.\"},",
+                "            {\"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"min\", \"max\", 40.0, 55.0, 10, \"Risco Operacional\", \"Tempo médio de restauração dos incidentes de severidade crítica.\"},",
+                "            {\"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"##\", \"max\", 2.0, 4.0, 8, \"Risco Operacional\", \"Quantidade mensal de incidentes críticos com SLA excedido.\"},",
+                "            {\"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"##\", \"max\", 5.0, 10.0, 10, \"Risco Cibernético\", \"Vulnerabilidades críticas não tratadas dentro do prazo definido.\"},",
+                "            {\"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"%\", \"max\", 3.0, 5.0, 7, \"Risco Operacional\", \"Percentual de mudanças com rollback, incidente ou degradação relevante.\"},",
+                "            {\"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"##\", \"max\", 8.0, 15.0, 8, \"Risco Operacional\", \"Quebras de reconciliação não saneadas no fechamento do período.\"},",
+                "            {\"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"##\", \"max\", 3.0, 6.0, 8, \"Risco & Compliance\", \"Exceções de controle fora do prazo de regularização.\"},",
+                "            {\"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"%\", \"min\", 98.0, 96.0, 7, \"Risco de Terceiros\", \"Percentual de SLAs cumpridos por fornecedores classificados como críticos.\"},",
+                "            {\"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"%\", \"min\", 25.0, 15.0, 6, \"Risco Operacional\", \"Capacidade média disponível acima da demanda observada.\"},",
+                "            {\"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"ppm\", \"max\", 15.0, 30.0, 7, \"Risco de Dados\", \"Erros críticos identificados por milhão de registros processados.\"},",
+                "            {\"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"PSI\", \"max\", 0.1, 0.2, 5, \"Risco de Modelos\", \"Population Stability Index agregado dos modelos monitorados.\"},",
+                "            {\"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"%\", \"min\", 98.0, 95.0, 5, \"Continuidade de Negócios\", \"Percentual de testes de restauração concluídos com sucesso.\"},",
+                "            {\"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"%\", \"min\", 95.0, 90.0, 5, \"Continuidade de Negócios\", \"Percentual de cenários críticos recuperados dentro do RTO definido.\"},",
+                "            {\"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"%\", \"max\", 5.0, 10.0, 4, \"Governança de Riscos\", \"Percentual de ações críticas de mitigação com prazo vencido.\"}",
+                "        })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "KRI Timeseries",
+        "columns": [
+          {
+            "name": "period",
+            "dataType": "string",
+            "sourceColumn": "period",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "sourceColumn": "date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "kri_id",
+            "dataType": "string",
+            "sourceColumn": "kri_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "kri_name",
+            "dataType": "string",
+            "sourceColumn": "kri_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "domain",
+            "dataType": "string",
+            "sourceColumn": "domain",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "owner",
+            "dataType": "string",
+            "sourceColumn": "owner",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "unit",
+            "dataType": "string",
+            "sourceColumn": "unit",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "value",
+            "dataType": "double",
+            "sourceColumn": "value",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "exposure_score",
+            "dataType": "double",
+            "sourceColumn": "exposure_score",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "green_threshold",
+            "dataType": "double",
+            "sourceColumn": "green_threshold",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "amber_threshold",
+            "dataType": "double",
+            "sourceColumn": "amber_threshold",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "direction",
+            "dataType": "string",
+            "sourceColumn": "direction",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "weight",
+            "dataType": "int64",
+            "sourceColumn": "weight",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "prev_value",
+            "dataType": "double",
+            "sourceColumn": "prev_value",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "delta",
+            "dataType": "double",
+            "sourceColumn": "delta",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "KRI Timeseries",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [period = type text, date = type datetime, kri_id = type text, kri_name = type text, domain = type text, owner = type text, unit = type text, value = type number, status = type text, exposure_score = type number, green_threshold = type number, amber_threshold = type number, direction = type text, weight = Int64.Type, prev_value = type number, delta = type number],",
+                "        {",
+                "            {\"2025-01\", #datetime(2025,1,31,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.95, \"Verde\", 20.0, 99.95, 99.9, \"min\", 10, null, null},",
+                "            {\"2025-02\", #datetime(2025,2,28,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 100.0, \"Verde\", 19.9, 99.95, 99.9, \"min\", 10, 99.95, 0.0499999999999971},",
+                "            {\"2025-03\", #datetime(2025,3,31,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.97, \"Verde\", 20.0, 99.95, 99.9, \"min\", 10, 100.0, -0.0300000000000011},",
+                "            {\"2025-04\", #datetime(2025,4,30,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.96, \"Verde\", 20.0, 99.95, 99.9, \"min\", 10, 99.97, -0.0100000000000051},",
+                "            {\"2025-05\", #datetime(2025,5,31,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.99, \"Verde\", 19.9, 99.95, 99.9, \"min\", 10, 99.96, 0.0300000000000011},",
+                "            {\"2025-06\", #datetime(2025,6,30,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.98, \"Verde\", 19.9, 99.95, 99.9, \"min\", 10, 99.99, -0.0099999999999909},",
+                "            {\"2025-07\", #datetime(2025,7,31,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.93, \"Âmbar\", 36.0, 99.95, 99.9, \"min\", 10, 99.98, -0.0499999999999971},",
+                "            {\"2025-08\", #datetime(2025,8,31,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.96, \"Verde\", 20.0, 99.95, 99.9, \"min\", 10, 99.93, 0.0299999999999869},",
+                "            {\"2025-09\", #datetime(2025,9,30,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.99, \"Verde\", 19.9, 99.95, 99.9, \"min\", 10, 99.96, 0.0300000000000011},",
+                "            {\"2025-10\", #datetime(2025,10,31,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.96, \"Verde\", 20.0, 99.95, 99.9, \"min\", 10, 99.99, -0.0300000000000011},",
+                "            {\"2025-11\", #datetime(2025,11,30,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.98, \"Verde\", 19.9, 99.95, 99.9, \"min\", 10, 99.96, 0.0200000000000102},",
+                "            {\"2025-12\", #datetime(2025,12,31,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.89, \"Vermelho\", 60.0, 99.95, 99.9, \"min\", 10, 99.98, -0.0900000000000034},",
+                "            {\"2026-01\", #datetime(2026,1,31,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.95, \"Verde\", 20.0, 99.95, 99.9, \"min\", 10, 99.89, 0.0600000000000022},",
+                "            {\"2026-02\", #datetime(2026,2,28,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.92, \"Âmbar\", 44.0, 99.95, 99.9, \"min\", 10, 99.95, -0.0300000000000011},",
+                "            {\"2026-03\", #datetime(2026,3,31,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.92, \"Âmbar\", 44.0, 99.95, 99.9, \"min\", 10, 99.92, 0.0},",
+                "            {\"2026-04\", #datetime(2026,4,30,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.95, \"Verde\", 20.0, 99.95, 99.9, \"min\", 10, 99.92, 0.0300000000000011},",
+                "            {\"2026-05\", #datetime(2026,5,31,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.94, \"Âmbar\", 28.0, 99.95, 99.9, \"min\", 10, 99.95, -0.0100000000000051},",
+                "            {\"2026-06\", #datetime(2026,6,30,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.93, \"Âmbar\", 36.0, 99.95, 99.9, \"min\", 10, 99.94, -0.0099999999999909},",
+                "            {\"2026-07\", #datetime(2026,7,31,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.94, \"Âmbar\", 28.0, 99.95, 99.9, \"min\", 10, 99.93, 0.0099999999999909},",
+                "            {\"2026-08\", #datetime(2026,8,31,0,0,0), \"KRI001\", \"Disponibilidade de serviços críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 99.93, \"Âmbar\", 36.0, 99.95, 99.9, \"min\", 10, 99.94, -0.0099999999999909},",
+                "            {\"2025-01\", #datetime(2025,1,31,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 32.1, \"Verde\", 16.1, 40.0, 55.0, \"max\", 10, null, null},",
+                "            {\"2025-02\", #datetime(2025,2,28,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 36.5, \"Verde\", 18.2, 40.0, 55.0, \"max\", 10, 32.1, 4.399999999999999},",
+                "            {\"2025-03\", #datetime(2025,3,31,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 44.3, \"Âmbar\", 31.5, 40.0, 55.0, \"max\", 10, 36.5, 7.799999999999997},",
+                "            {\"2025-04\", #datetime(2025,4,30,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 44.8, \"Âmbar\", 32.8, 40.0, 55.0, \"max\", 10, 44.3, 0.5},",
+                "            {\"2025-05\", #datetime(2025,5,31,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 41.8, \"Âmbar\", 24.8, 40.0, 55.0, \"max\", 10, 44.8, -3.0},",
+                "            {\"2025-06\", #datetime(2025,6,30,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 40.9, \"Âmbar\", 22.4, 40.0, 55.0, \"max\", 10, 41.8, -0.8999999999999986},",
+                "            {\"2025-07\", #datetime(2025,7,31,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 37.7, \"Verde\", 18.9, 40.0, 55.0, \"max\", 10, 40.9, -3.199999999999996},",
+                "            {\"2025-08\", #datetime(2025,8,31,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 42.8, \"Âmbar\", 27.5, 40.0, 55.0, \"max\", 10, 37.7, 5.099999999999994},",
+                "            {\"2025-09\", #datetime(2025,9,30,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 41.7, \"Âmbar\", 24.5, 40.0, 55.0, \"max\", 10, 42.8, -1.0999999999999943},",
+                "            {\"2025-10\", #datetime(2025,10,31,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 46.2, \"Âmbar\", 36.5, 40.0, 55.0, \"max\", 10, 41.7, 4.5},",
+                "            {\"2025-11\", #datetime(2025,11,30,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 43.0, \"Âmbar\", 28.0, 40.0, 55.0, \"max\", 10, 46.2, -3.200000000000003},",
+                "            {\"2025-12\", #datetime(2025,12,31,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 50.7, \"Âmbar\", 48.5, 40.0, 55.0, \"max\", 10, 43.0, 7.700000000000003},",
+                "            {\"2026-01\", #datetime(2026,1,31,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 46.8, \"Âmbar\", 38.1, 40.0, 55.0, \"max\", 10, 50.7, -3.9000000000000057},",
+                "            {\"2026-02\", #datetime(2026,2,28,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 47.7, \"Âmbar\", 40.5, 40.0, 55.0, \"max\", 10, 46.8, 0.9000000000000057},",
+                "            {\"2026-03\", #datetime(2026,3,31,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 49.8, \"Âmbar\", 46.1, 40.0, 55.0, \"max\", 10, 47.7, 2.0999999999999943},",
+                "            {\"2026-04\", #datetime(2026,4,30,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 55.5, \"Vermelho\", 60.5, 40.0, 55.0, \"max\", 10, 49.8, 5.700000000000003},",
+                "            {\"2026-05\", #datetime(2026,5,31,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 54.6, \"Âmbar\", 58.9, 40.0, 55.0, \"max\", 10, 55.5, -0.8999999999999986},",
+                "            {\"2026-06\", #datetime(2026,6,30,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 58.6, \"Vermelho\", 63.7, 40.0, 55.0, \"max\", 10, 54.6, 4.0},",
+                "            {\"2026-07\", #datetime(2026,7,31,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 60.2, \"Vermelho\", 65.4, 40.0, 55.0, \"max\", 10, 58.6, 1.6000000000000014},",
+                "            {\"2026-08\", #datetime(2026,8,31,0,0,0), \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"min\", 62.0, \"Vermelho\", 67.3, 40.0, 55.0, \"max\", 10, 60.2, 1.7999999999999972},",
+                "            {\"2025-01\", #datetime(2025,1,31,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 1.0, \"Verde\", 10.0, 2.0, 4.0, \"max\", 8, null, null},",
+                "            {\"2025-02\", #datetime(2025,2,28,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 2.0, \"Verde\", 20.0, 2.0, 4.0, \"max\", 8, 1.0, 1.0},",
+                "            {\"2025-03\", #datetime(2025,3,31,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 2.0, \"Verde\", 20.0, 2.0, 4.0, \"max\", 8, 2.0, 0.0},",
+                "            {\"2025-04\", #datetime(2025,4,30,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 1.0, \"Verde\", 10.0, 2.0, 4.0, \"max\", 8, 2.0, -1.0},",
+                "            {\"2025-05\", #datetime(2025,5,31,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 1.0, \"Verde\", 10.0, 2.0, 4.0, \"max\", 8, 1.0, 0.0},",
+                "            {\"2025-06\", #datetime(2025,6,30,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 2.0, \"Verde\", 20.0, 2.0, 4.0, \"max\", 8, 1.0, 1.0},",
+                "            {\"2025-07\", #datetime(2025,7,31,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 1.0, \"Verde\", 10.0, 2.0, 4.0, \"max\", 8, 2.0, -1.0},",
+                "            {\"2025-08\", #datetime(2025,8,31,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 1.0, \"Verde\", 10.0, 2.0, 4.0, \"max\", 8, 1.0, 0.0},",
+                "            {\"2025-09\", #datetime(2025,9,30,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 3.0, \"Âmbar\", 40.0, 2.0, 4.0, \"max\", 8, 1.0, 2.0},",
+                "            {\"2025-10\", #datetime(2025,10,31,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 4.0, \"Âmbar\", 60.0, 2.0, 4.0, \"max\", 8, 3.0, 1.0},",
+                "            {\"2025-11\", #datetime(2025,11,30,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 1.0, \"Verde\", 10.0, 2.0, 4.0, \"max\", 8, 4.0, -3.0},",
+                "            {\"2025-12\", #datetime(2025,12,31,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 2.0, \"Verde\", 20.0, 2.0, 4.0, \"max\", 8, 1.0, 1.0},",
+                "            {\"2026-01\", #datetime(2026,1,31,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 0.0, \"Verde\", 0.0, 2.0, 4.0, \"max\", 8, 2.0, -2.0},",
+                "            {\"2026-02\", #datetime(2026,2,28,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 1.0, \"Verde\", 10.0, 2.0, 4.0, \"max\", 8, 0.0, 1.0},",
+                "            {\"2026-03\", #datetime(2026,3,31,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 3.0, \"Âmbar\", 40.0, 2.0, 4.0, \"max\", 8, 1.0, 2.0},",
+                "            {\"2026-04\", #datetime(2026,4,30,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 2.0, \"Verde\", 20.0, 2.0, 4.0, \"max\", 8, 3.0, -1.0},",
+                "            {\"2026-05\", #datetime(2026,5,31,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 2.0, \"Verde\", 20.0, 2.0, 4.0, \"max\", 8, 2.0, 0.0},",
+                "            {\"2026-06\", #datetime(2026,6,30,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 3.0, \"Âmbar\", 40.0, 2.0, 4.0, \"max\", 8, 2.0, 1.0},",
+                "            {\"2026-07\", #datetime(2026,7,31,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 3.0, \"Âmbar\", 40.0, 2.0, 4.0, \"max\", 8, 3.0, 0.0},",
+                "            {\"2026-08\", #datetime(2026,8,31,0,0,0), \"KRI003\", \"Incidentes críticos acima do SLA\", \"Operacional\", \"Risco Operacional\", \"##\", 3.0, \"Âmbar\", 40.0, 2.0, 4.0, \"max\", 8, 3.0, 0.0},",
+                "            {\"2025-01\", #datetime(2025,1,31,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 5.0, \"Verde\", 20.0, 5.0, 10.0, \"max\", 10, null, null},",
+                "            {\"2025-02\", #datetime(2025,2,28,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 4.0, \"Verde\", 16.0, 5.0, 10.0, \"max\", 10, 5.0, -1.0},",
+                "            {\"2025-03\", #datetime(2025,3,31,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 8.0, \"Âmbar\", 44.0, 5.0, 10.0, \"max\", 10, 4.0, 4.0},",
+                "            {\"2025-04\", #datetime(2025,4,30,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 4.0, \"Verde\", 16.0, 5.0, 10.0, \"max\", 10, 8.0, -4.0},",
+                "            {\"2025-05\", #datetime(2025,5,31,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 6.0, \"Âmbar\", 28.0, 5.0, 10.0, \"max\", 10, 4.0, 2.0},",
+                "            {\"2025-06\", #datetime(2025,6,30,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 8.0, \"Âmbar\", 44.0, 5.0, 10.0, \"max\", 10, 6.0, 2.0},",
+                "            {\"2025-07\", #datetime(2025,7,31,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 5.0, \"Verde\", 20.0, 5.0, 10.0, \"max\", 10, 8.0, -3.0},",
+                "            {\"2025-08\", #datetime(2025,8,31,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 8.0, \"Âmbar\", 44.0, 5.0, 10.0, \"max\", 10, 5.0, 3.0},",
+                "            {\"2025-09\", #datetime(2025,9,30,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 8.0, \"Âmbar\", 44.0, 5.0, 10.0, \"max\", 10, 8.0, 0.0},",
+                "            {\"2025-10\", #datetime(2025,10,31,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 6.0, \"Âmbar\", 28.0, 5.0, 10.0, \"max\", 10, 8.0, -2.0},",
+                "            {\"2025-11\", #datetime(2025,11,30,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 12.0, \"Vermelho\", 71.4, 5.0, 10.0, \"max\", 10, 6.0, 6.0},",
+                "            {\"2025-12\", #datetime(2025,12,31,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 10.0, \"Âmbar\", 60.0, 5.0, 10.0, \"max\", 10, 12.0, -2.0},",
+                "            {\"2026-01\", #datetime(2026,1,31,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 9.0, \"Âmbar\", 52.0, 5.0, 10.0, \"max\", 10, 10.0, -1.0},",
+                "            {\"2026-02\", #datetime(2026,2,28,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 9.0, \"Âmbar\", 52.0, 5.0, 10.0, \"max\", 10, 9.0, 0.0},",
+                "            {\"2026-03\", #datetime(2026,3,31,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 11.0, \"Vermelho\", 65.7, 5.0, 10.0, \"max\", 10, 9.0, 2.0},",
+                "            {\"2026-04\", #datetime(2026,4,30,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 8.0, \"Âmbar\", 44.0, 5.0, 10.0, \"max\", 10, 11.0, -3.0},",
+                "            {\"2026-05\", #datetime(2026,5,31,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 10.0, \"Âmbar\", 60.0, 5.0, 10.0, \"max\", 10, 8.0, 2.0},",
+                "            {\"2026-06\", #datetime(2026,6,30,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 11.0, \"Vermelho\", 65.7, 5.0, 10.0, \"max\", 10, 10.0, 1.0},",
+                "            {\"2026-07\", #datetime(2026,7,31,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 11.0, \"Vermelho\", 65.7, 5.0, 10.0, \"max\", 10, 11.0, 0.0},",
+                "            {\"2026-08\", #datetime(2026,8,31,0,0,0), \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", \"Risco Cibernético\", \"##\", 12.0, \"Vermelho\", 71.4, 5.0, 10.0, \"max\", 10, 11.0, 1.0},",
+                "            {\"2025-01\", #datetime(2025,1,31,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 2.86, \"Verde\", 19.1, 3.0, 5.0, \"max\", 7, null, null},",
+                "            {\"2025-02\", #datetime(2025,2,28,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 2.21, \"Verde\", 14.7, 3.0, 5.0, \"max\", 7, 2.86, -0.6499999999999999},",
+                "            {\"2025-03\", #datetime(2025,3,31,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 3.0, \"Verde\", 20.0, 3.0, 5.0, \"max\", 7, 2.21, 0.79},",
+                "            {\"2025-04\", #datetime(2025,4,30,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 1.97, \"Verde\", 13.1, 3.0, 5.0, \"max\", 7, 3.0, -1.03},",
+                "            {\"2025-05\", #datetime(2025,5,31,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 4.11, \"Âmbar\", 42.2, 3.0, 5.0, \"max\", 7, 1.97, 2.140000000000001},",
+                "            {\"2025-06\", #datetime(2025,6,30,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 2.36, \"Verde\", 15.7, 3.0, 5.0, \"max\", 7, 4.11, -1.7500000000000004},",
+                "            {\"2025-07\", #datetime(2025,7,31,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 2.4, \"Verde\", 16.0, 3.0, 5.0, \"max\", 7, 2.36, 0.04},",
+                "            {\"2025-08\", #datetime(2025,8,31,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 2.66, \"Verde\", 17.7, 3.0, 5.0, \"max\", 7, 2.4, 0.2600000000000002},",
+                "            {\"2025-09\", #datetime(2025,9,30,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 3.64, \"Âmbar\", 32.8, 3.0, 5.0, \"max\", 7, 2.66, 0.98},",
+                "            {\"2025-10\", #datetime(2025,10,31,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 2.63, \"Verde\", 17.5, 3.0, 5.0, \"max\", 7, 3.64, -1.0100000000000002},",
+                "            {\"2025-11\", #datetime(2025,11,30,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 3.11, \"Âmbar\", 22.2, 3.0, 5.0, \"max\", 7, 2.63, 0.48},",
+                "            {\"2025-12\", #datetime(2025,12,31,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 3.41, \"Âmbar\", 28.2, 3.0, 5.0, \"max\", 7, 3.11, 0.3000000000000002},",
+                "            {\"2026-01\", #datetime(2026,1,31,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 2.87, \"Verde\", 19.1, 3.0, 5.0, \"max\", 7, 3.41, -0.54},",
+                "            {\"2026-02\", #datetime(2026,2,28,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 3.93, \"Âmbar\", 38.6, 3.0, 5.0, \"max\", 7, 2.87, 1.06},",
+                "            {\"2026-03\", #datetime(2026,3,31,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 3.03, \"Âmbar\", 20.6, 3.0, 5.0, \"max\", 7, 3.93, -0.9000000000000004},",
+                "            {\"2026-04\", #datetime(2026,4,30,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 3.46, \"Âmbar\", 29.2, 3.0, 5.0, \"max\", 7, 3.03, 0.4300000000000001},",
+                "            {\"2026-05\", #datetime(2026,5,31,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 4.04, \"Âmbar\", 40.8, 3.0, 5.0, \"max\", 7, 3.46, 0.5800000000000001},",
+                "            {\"2026-06\", #datetime(2026,6,30,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 3.83, \"Âmbar\", 36.6, 3.0, 5.0, \"max\", 7, 4.04, -0.2099999999999999},",
+                "            {\"2026-07\", #datetime(2026,7,31,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 4.08, \"Âmbar\", 41.6, 3.0, 5.0, \"max\", 7, 3.83, 0.25},",
+                "            {\"2026-08\", #datetime(2026,8,31,0,0,0), \"KRI005\", \"Taxa de falha em mudanças\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 4.1, \"Âmbar\", 42.0, 3.0, 5.0, \"max\", 7, 4.08, 0.0199999999999995},",
+                "            {\"2025-01\", #datetime(2025,1,31,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 7.0, \"Verde\", 17.5, 8.0, 15.0, \"max\", 8, null, null},",
+                "            {\"2025-02\", #datetime(2025,2,28,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 6.0, \"Verde\", 15.0, 8.0, 15.0, \"max\", 8, 7.0, -1.0},",
+                "            {\"2025-03\", #datetime(2025,3,31,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 5.0, \"Verde\", 12.5, 8.0, 15.0, \"max\", 8, 6.0, -1.0},",
+                "            {\"2025-04\", #datetime(2025,4,30,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 7.0, \"Verde\", 17.5, 8.0, 15.0, \"max\", 8, 5.0, 2.0},",
+                "            {\"2025-05\", #datetime(2025,5,31,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 10.0, \"Âmbar\", 31.4, 8.0, 15.0, \"max\", 8, 7.0, 3.0},",
+                "            {\"2025-06\", #datetime(2025,6,30,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 7.0, \"Verde\", 17.5, 8.0, 15.0, \"max\", 8, 10.0, -3.0},",
+                "            {\"2025-07\", #datetime(2025,7,31,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 11.0, \"Âmbar\", 37.1, 8.0, 15.0, \"max\", 8, 7.0, 4.0},",
+                "            {\"2025-08\", #datetime(2025,8,31,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 10.0, \"Âmbar\", 31.4, 8.0, 15.0, \"max\", 8, 11.0, -1.0},",
+                "            {\"2025-09\", #datetime(2025,9,30,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 7.0, \"Verde\", 17.5, 8.0, 15.0, \"max\", 8, 10.0, -3.0},",
+                "            {\"2025-10\", #datetime(2025,10,31,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 10.0, \"Âmbar\", 31.4, 8.0, 15.0, \"max\", 8, 7.0, 3.0},",
+                "            {\"2025-11\", #datetime(2025,11,30,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 6.0, \"Verde\", 15.0, 8.0, 15.0, \"max\", 8, 10.0, -4.0},",
+                "            {\"2025-12\", #datetime(2025,12,31,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 11.0, \"Âmbar\", 37.1, 8.0, 15.0, \"max\", 8, 6.0, 5.0},",
+                "            {\"2026-01\", #datetime(2026,1,31,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 5.0, \"Verde\", 12.5, 8.0, 15.0, \"max\", 8, 11.0, -6.0},",
+                "            {\"2026-02\", #datetime(2026,2,28,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 7.0, \"Verde\", 17.5, 8.0, 15.0, \"max\", 8, 5.0, 2.0},",
+                "            {\"2026-03\", #datetime(2026,3,31,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 6.0, \"Verde\", 15.0, 8.0, 15.0, \"max\", 8, 7.0, -1.0},",
+                "            {\"2026-04\", #datetime(2026,4,30,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 5.0, \"Verde\", 12.5, 8.0, 15.0, \"max\", 8, 6.0, -1.0},",
+                "            {\"2026-05\", #datetime(2026,5,31,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 8.0, \"Verde\", 20.0, 8.0, 15.0, \"max\", 8, 5.0, 3.0},",
+                "            {\"2026-06\", #datetime(2026,6,30,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 7.0, \"Verde\", 17.5, 8.0, 15.0, \"max\", 8, 8.0, -1.0},",
+                "            {\"2026-07\", #datetime(2026,7,31,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 8.0, \"Verde\", 20.0, 8.0, 15.0, \"max\", 8, 7.0, 1.0},",
+                "            {\"2026-08\", #datetime(2026,8,31,0,0,0), \"KRI006\", \"Quebras de reconciliação pendentes\", \"Operacional\", \"Risco Operacional\", \"##\", 7.0, \"Verde\", 17.5, 8.0, 15.0, \"max\", 8, 8.0, -1.0},",
+                "            {\"2025-01\", #datetime(2025,1,31,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 4.0, \"Âmbar\", 33.3, 3.0, 6.0, \"max\", 8, null, null},",
+                "            {\"2025-02\", #datetime(2025,2,28,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 3.0, \"Verde\", 20.0, 3.0, 6.0, \"max\", 8, 4.0, -1.0},",
+                "            {\"2025-03\", #datetime(2025,3,31,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 3.0, \"Verde\", 20.0, 3.0, 6.0, \"max\", 8, 3.0, 0.0},",
+                "            {\"2025-04\", #datetime(2025,4,30,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 3.0, \"Verde\", 20.0, 3.0, 6.0, \"max\", 8, 3.0, 0.0},",
+                "            {\"2025-05\", #datetime(2025,5,31,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 2.0, \"Verde\", 13.3, 3.0, 6.0, \"max\", 8, 3.0, -1.0},",
+                "            {\"2025-06\", #datetime(2025,6,30,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 3.0, \"Verde\", 20.0, 3.0, 6.0, \"max\", 8, 2.0, 1.0},",
+                "            {\"2025-07\", #datetime(2025,7,31,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 2.0, \"Verde\", 13.3, 3.0, 6.0, \"max\", 8, 3.0, -1.0},",
+                "            {\"2025-08\", #datetime(2025,8,31,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 1.0, \"Verde\", 6.7, 3.0, 6.0, \"max\", 8, 2.0, -1.0},",
+                "            {\"2025-09\", #datetime(2025,9,30,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 3.0, \"Verde\", 20.0, 3.0, 6.0, \"max\", 8, 1.0, 2.0},",
+                "            {\"2025-10\", #datetime(2025,10,31,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 3.0, \"Verde\", 20.0, 3.0, 6.0, \"max\", 8, 3.0, 0.0},",
+                "            {\"2025-11\", #datetime(2025,11,30,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 3.0, \"Verde\", 20.0, 3.0, 6.0, \"max\", 8, 3.0, 0.0},",
+                "            {\"2025-12\", #datetime(2025,12,31,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 1.0, \"Verde\", 6.7, 3.0, 6.0, \"max\", 8, 3.0, -2.0},",
+                "            {\"2026-01\", #datetime(2026,1,31,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 4.0, \"Âmbar\", 33.3, 3.0, 6.0, \"max\", 8, 1.0, 3.0},",
+                "            {\"2026-02\", #datetime(2026,2,28,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 3.0, \"Verde\", 20.0, 3.0, 6.0, \"max\", 8, 4.0, -1.0},",
+                "            {\"2026-03\", #datetime(2026,3,31,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 2.0, \"Verde\", 13.3, 3.0, 6.0, \"max\", 8, 3.0, -1.0},",
+                "            {\"2026-04\", #datetime(2026,4,30,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 2.0, \"Verde\", 13.3, 3.0, 6.0, \"max\", 8, 2.0, 0.0},",
+                "            {\"2026-05\", #datetime(2026,5,31,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 1.0, \"Verde\", 6.7, 3.0, 6.0, \"max\", 8, 2.0, -1.0},",
+                "            {\"2026-06\", #datetime(2026,6,30,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 3.0, \"Verde\", 20.0, 3.0, 6.0, \"max\", 8, 1.0, 2.0},",
+                "            {\"2026-07\", #datetime(2026,7,31,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 3.0, \"Verde\", 20.0, 3.0, 6.0, \"max\", 8, 3.0, 0.0},",
+                "            {\"2026-08\", #datetime(2026,8,31,0,0,0), \"KRI007\", \"Exceções de controles vencidas\", \"Compliance & Controles\", \"Risco & Compliance\", \"##\", 2.0, \"Verde\", 13.3, 3.0, 6.0, \"max\", 8, 3.0, -1.0},",
+                "            {\"2025-01\", #datetime(2025,1,31,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 98.67, \"Verde\", 18.6, 98.0, 96.0, \"min\", 7, null, null},",
+                "            {\"2025-02\", #datetime(2025,2,28,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 98.62, \"Verde\", 18.7, 98.0, 96.0, \"min\", 7, 98.67, -0.0499999999999971},",
+                "            {\"2025-03\", #datetime(2025,3,31,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 98.18, \"Verde\", 19.6, 98.0, 96.0, \"min\", 7, 98.62, -0.4399999999999977},",
+                "            {\"2025-04\", #datetime(2025,4,30,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 98.45, \"Verde\", 19.1, 98.0, 96.0, \"min\", 7, 98.18, 0.269999999999996},",
+                "            {\"2025-05\", #datetime(2025,5,31,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 98.71, \"Verde\", 18.6, 98.0, 96.0, \"min\", 7, 98.45, 0.2599999999999909},",
+                "            {\"2025-06\", #datetime(2025,6,30,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 97.7, \"Âmbar\", 26.0, 98.0, 96.0, \"min\", 7, 98.71, -1.009999999999991},",
+                "            {\"2025-07\", #datetime(2025,7,31,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 98.9, \"Verde\", 18.2, 98.0, 96.0, \"min\", 7, 97.7, 1.2000000000000028},",
+                "            {\"2025-08\", #datetime(2025,8,31,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 98.44, \"Verde\", 19.1, 98.0, 96.0, \"min\", 7, 98.9, -0.4600000000000079},",
+                "            {\"2025-09\", #datetime(2025,9,30,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 98.28, \"Verde\", 19.4, 98.0, 96.0, \"min\", 7, 98.44, -0.1599999999999966},",
+                "            {\"2025-10\", #datetime(2025,10,31,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 98.63, \"Verde\", 18.7, 98.0, 96.0, \"min\", 7, 98.28, 0.3499999999999943},",
+                "            {\"2025-11\", #datetime(2025,11,30,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 97.59, \"Âmbar\", 28.2, 98.0, 96.0, \"min\", 7, 98.63, -1.039999999999992},",
+                "            {\"2025-12\", #datetime(2025,12,31,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 98.31, \"Verde\", 19.4, 98.0, 96.0, \"min\", 7, 97.59, 0.7199999999999989},",
+                "            {\"2026-01\", #datetime(2026,1,31,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 98.23, \"Verde\", 19.5, 98.0, 96.0, \"min\", 7, 98.31, -0.0799999999999983},",
+                "            {\"2026-02\", #datetime(2026,2,28,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 97.49, \"Âmbar\", 30.2, 98.0, 96.0, \"min\", 7, 98.23, -0.7400000000000091},",
+                "            {\"2026-03\", #datetime(2026,3,31,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 97.69, \"Âmbar\", 26.2, 98.0, 96.0, \"min\", 7, 97.49, 0.2000000000000028},",
+                "            {\"2026-04\", #datetime(2026,4,30,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 98.08, \"Verde\", 19.8, 98.0, 96.0, \"min\", 7, 97.69, 0.3900000000000005},",
+                "            {\"2026-05\", #datetime(2026,5,31,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 97.78, \"Âmbar\", 24.4, 98.0, 96.0, \"min\", 7, 98.08, -0.2999999999999971},",
+                "            {\"2026-06\", #datetime(2026,6,30,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 97.74, \"Âmbar\", 25.2, 98.0, 96.0, \"min\", 7, 97.78, -0.0400000000000062},",
+                "            {\"2026-07\", #datetime(2026,7,31,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 97.32, \"Âmbar\", 33.6, 98.0, 96.0, \"min\", 7, 97.74, -0.4200000000000017},",
+                "            {\"2026-08\", #datetime(2026,8,31,0,0,0), \"KRI008\", \"Cumprimento de SLA de terceiros críticos\", \"Terceiros\", \"Risco de Terceiros\", \"%\", 97.4, \"Âmbar\", 32.0, 98.0, 96.0, \"min\", 7, 97.32, 0.0800000000000125},",
+                "            {\"2025-01\", #datetime(2025,1,31,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 30.73, \"Verde\", 0.0, 25.0, 15.0, \"min\", 6, null, null},",
+                "            {\"2025-02\", #datetime(2025,2,28,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 29.41, \"Verde\", 0.0, 25.0, 15.0, \"min\", 6, 30.73, -1.3200000000000005},",
+                "            {\"2025-03\", #datetime(2025,3,31,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 27.75, \"Verde\", 0.0, 25.0, 15.0, \"min\", 6, 29.41, -1.66},",
+                "            {\"2025-04\", #datetime(2025,4,30,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 31.37, \"Verde\", 0.0, 25.0, 15.0, \"min\", 6, 27.75, 3.620000000000001},",
+                "            {\"2025-05\", #datetime(2025,5,31,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 31.82, \"Verde\", 0.0, 25.0, 15.0, \"min\", 6, 31.37, 0.4499999999999993},",
+                "            {\"2025-06\", #datetime(2025,6,30,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 31.13, \"Verde\", 0.0, 25.0, 15.0, \"min\", 6, 31.82, -0.6900000000000013},",
+                "            {\"2025-07\", #datetime(2025,7,31,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 24.63, \"Âmbar\", 21.5, 25.0, 15.0, \"min\", 6, 31.13, -6.5},",
+                "            {\"2025-08\", #datetime(2025,8,31,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 31.01, \"Verde\", 0.0, 25.0, 15.0, \"min\", 6, 24.63, 6.380000000000003},",
+                "            {\"2025-09\", #datetime(2025,9,30,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 29.58, \"Verde\", 0.0, 25.0, 15.0, \"min\", 6, 31.01, -1.4300000000000033},",
+                "            {\"2025-10\", #datetime(2025,10,31,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 30.2, \"Verde\", 0.0, 25.0, 15.0, \"min\", 6, 29.58, 0.620000000000001},",
+                "            {\"2025-11\", #datetime(2025,11,30,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 27.13, \"Verde\", 3.0, 25.0, 15.0, \"min\", 6, 30.2, -3.0700000000000003},",
+                "            {\"2025-12\", #datetime(2025,12,31,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 23.24, \"Âmbar\", 27.0, 25.0, 15.0, \"min\", 6, 27.13, -3.890000000000001},",
+                "            {\"2026-01\", #datetime(2026,1,31,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 27.46, \"Verde\", 0.3, 25.0, 15.0, \"min\", 6, 23.24, 4.220000000000002},",
+                "            {\"2026-02\", #datetime(2026,2,28,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 30.97, \"Verde\", 0.0, 25.0, 15.0, \"min\", 6, 27.46, 3.509999999999998},",
+                "            {\"2026-03\", #datetime(2026,3,31,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 26.85, \"Verde\", 5.2, 25.0, 15.0, \"min\", 6, 30.97, -4.119999999999997},",
+                "            {\"2026-04\", #datetime(2026,4,30,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 26.12, \"Verde\", 11.0, 25.0, 15.0, \"min\", 6, 26.85, -0.7300000000000004},",
+                "            {\"2026-05\", #datetime(2026,5,31,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 29.73, \"Verde\", 0.0, 25.0, 15.0, \"min\", 6, 26.12, 3.61},",
+                "            {\"2026-06\", #datetime(2026,6,30,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 28.52, \"Verde\", 0.0, 25.0, 15.0, \"min\", 6, 29.73, -1.2100000000000009},",
+                "            {\"2026-07\", #datetime(2026,7,31,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 28.96, \"Verde\", 0.0, 25.0, 15.0, \"min\", 6, 28.52, 0.4400000000000013},",
+                "            {\"2026-08\", #datetime(2026,8,31,0,0,0), \"KRI009\", \"Headroom médio de capacidade\", \"Tecnologia & Resiliência\", \"Risco Operacional\", \"%\", 28.0, \"Verde\", 0.0, 25.0, 15.0, \"min\", 6, 28.96, -0.9600000000000009},",
+                "            {\"2025-01\", #datetime(2025,1,31,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 20.9, \"Âmbar\", 35.7, 15.0, 30.0, \"max\", 7, null, null},",
+                "            {\"2025-02\", #datetime(2025,2,28,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 18.2, \"Âmbar\", 28.5, 15.0, 30.0, \"max\", 7, 20.9, -2.6999999999999997},",
+                "            {\"2025-03\", #datetime(2025,3,31,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 18.4, \"Âmbar\", 29.1, 15.0, 30.0, \"max\", 7, 18.2, 0.1999999999999993},",
+                "            {\"2025-04\", #datetime(2025,4,30,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 11.2, \"Verde\", 14.9, 15.0, 30.0, \"max\", 7, 18.4, -7.199999999999999},",
+                "            {\"2025-05\", #datetime(2025,5,31,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 19.4, \"Âmbar\", 31.7, 15.0, 30.0, \"max\", 7, 11.2, 8.2},",
+                "            {\"2025-06\", #datetime(2025,6,30,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 20.0, \"Âmbar\", 33.3, 15.0, 30.0, \"max\", 7, 19.4, 0.6000000000000014},",
+                "            {\"2025-07\", #datetime(2025,7,31,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 20.2, \"Âmbar\", 33.9, 15.0, 30.0, \"max\", 7, 20.0, 0.1999999999999993},",
+                "            {\"2025-08\", #datetime(2025,8,31,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 15.8, \"Âmbar\", 22.1, 15.0, 30.0, \"max\", 7, 20.2, -4.399999999999999},",
+                "            {\"2025-09\", #datetime(2025,9,30,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 16.8, \"Âmbar\", 24.8, 15.0, 30.0, \"max\", 7, 15.8, 1.0},",
+                "            {\"2025-10\", #datetime(2025,10,31,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 11.3, \"Verde\", 15.1, 15.0, 30.0, \"max\", 7, 16.8, -5.5},",
+                "            {\"2025-11\", #datetime(2025,11,30,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 15.1, \"Âmbar\", 20.3, 15.0, 30.0, \"max\", 7, 11.3, 3.799999999999999},",
+                "            {\"2025-12\", #datetime(2025,12,31,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 11.5, \"Verde\", 15.3, 15.0, 30.0, \"max\", 7, 15.1, -3.6},",
+                "            {\"2026-01\", #datetime(2026,1,31,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 6.5, \"Verde\", 8.7, 15.0, 30.0, \"max\", 7, 11.5, -5.0},",
+                "            {\"2026-02\", #datetime(2026,2,28,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 10.9, \"Verde\", 14.5, 15.0, 30.0, \"max\", 7, 6.5, 4.4},",
+                "            {\"2026-03\", #datetime(2026,3,31,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 10.6, \"Verde\", 14.1, 15.0, 30.0, \"max\", 7, 10.9, -0.3000000000000007},",
+                "            {\"2026-04\", #datetime(2026,4,30,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 10.5, \"Verde\", 14.0, 15.0, 30.0, \"max\", 7, 10.6, -0.0999999999999996},",
+                "            {\"2026-05\", #datetime(2026,5,31,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 11.3, \"Verde\", 15.1, 15.0, 30.0, \"max\", 7, 10.5, 0.8000000000000007},",
+                "            {\"2026-06\", #datetime(2026,6,30,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 11.8, \"Verde\", 15.7, 15.0, 30.0, \"max\", 7, 11.3, 0.5},",
+                "            {\"2026-07\", #datetime(2026,7,31,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 10.6, \"Verde\", 14.1, 15.0, 30.0, \"max\", 7, 11.8, -1.200000000000001},",
+                "            {\"2026-08\", #datetime(2026,8,31,0,0,0), \"KRI010\", \"Erros críticos de dados por milhão\", \"Dados & Modelos\", \"Risco de Dados\", \"ppm\", 11.0, \"Verde\", 14.7, 15.0, 30.0, \"max\", 7, 10.6, 0.4000000000000003},",
+                "            {\"2025-01\", #datetime(2025,1,31,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.079, \"Verde\", 15.8, 0.1, 0.2, \"max\", 5, null, null},",
+                "            {\"2025-02\", #datetime(2025,2,28,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.074, \"Verde\", 14.8, 0.1, 0.2, \"max\", 5, 0.079, -0.005},",
+                "            {\"2025-03\", #datetime(2025,3,31,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.106, \"Âmbar\", 22.4, 0.1, 0.2, \"max\", 5, 0.074, 0.032},",
+                "            {\"2025-04\", #datetime(2025,4,30,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.089, \"Verde\", 17.8, 0.1, 0.2, \"max\", 5, 0.106, -0.017},",
+                "            {\"2025-05\", #datetime(2025,5,31,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.083, \"Verde\", 16.6, 0.1, 0.2, \"max\", 5, 0.089, -0.0059999999999999},",
+                "            {\"2025-06\", #datetime(2025,6,30,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.102, \"Âmbar\", 20.8, 0.1, 0.2, \"max\", 5, 0.083, 0.0189999999999999},",
+                "            {\"2025-07\", #datetime(2025,7,31,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.107, \"Âmbar\", 22.8, 0.1, 0.2, \"max\", 5, 0.102, 0.005},",
+                "            {\"2025-08\", #datetime(2025,8,31,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.086, \"Verde\", 17.2, 0.1, 0.2, \"max\", 5, 0.107, -0.021},",
+                "            {\"2025-09\", #datetime(2025,9,30,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.097, \"Verde\", 19.4, 0.1, 0.2, \"max\", 5, 0.086, 0.011},",
+                "            {\"2025-10\", #datetime(2025,10,31,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.079, \"Verde\", 15.8, 0.1, 0.2, \"max\", 5, 0.097, -0.018},",
+                "            {\"2025-11\", #datetime(2025,11,30,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.102, \"Âmbar\", 20.8, 0.1, 0.2, \"max\", 5, 0.079, 0.0229999999999999},",
+                "            {\"2025-12\", #datetime(2025,12,31,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.091, \"Verde\", 18.2, 0.1, 0.2, \"max\", 5, 0.102, -0.0109999999999999},",
+                "            {\"2026-01\", #datetime(2026,1,31,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.123, \"Âmbar\", 29.2, 0.1, 0.2, \"max\", 5, 0.091, 0.032},",
+                "            {\"2026-02\", #datetime(2026,2,28,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.083, \"Verde\", 16.6, 0.1, 0.2, \"max\", 5, 0.123, -0.0399999999999999},",
+                "            {\"2026-03\", #datetime(2026,3,31,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.087, \"Verde\", 17.4, 0.1, 0.2, \"max\", 5, 0.083, 0.0039999999999999},",
+                "            {\"2026-04\", #datetime(2026,4,30,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.091, \"Verde\", 18.2, 0.1, 0.2, \"max\", 5, 0.087, 0.004},",
+                "            {\"2026-05\", #datetime(2026,5,31,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.077, \"Verde\", 15.4, 0.1, 0.2, \"max\", 5, 0.091, -0.0139999999999999},",
+                "            {\"2026-06\", #datetime(2026,6,30,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.099, \"Verde\", 19.8, 0.1, 0.2, \"max\", 5, 0.077, 0.022},",
+                "            {\"2026-07\", #datetime(2026,7,31,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.098, \"Verde\", 19.6, 0.1, 0.2, \"max\", 5, 0.099, -0.001},",
+                "            {\"2026-08\", #datetime(2026,8,31,0,0,0), \"KRI011\", \"Drift de modelos (PSI)\", \"Dados & Modelos\", \"Risco de Modelos\", \"PSI\", 0.08, \"Verde\", 16.0, 0.1, 0.2, \"max\", 5, 0.098, -0.018},",
+                "            {\"2025-01\", #datetime(2025,1,31,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 99.59, \"Verde\", 16.8, 98.0, 95.0, \"min\", 5, null, null},",
+                "            {\"2025-02\", #datetime(2025,2,28,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 98.27, \"Verde\", 19.4, 98.0, 95.0, \"min\", 5, 99.59, -1.3200000000000074},",
+                "            {\"2025-03\", #datetime(2025,3,31,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 98.33, \"Verde\", 19.3, 98.0, 95.0, \"min\", 5, 98.27, 0.0600000000000022},",
+                "            {\"2025-04\", #datetime(2025,4,30,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 98.73, \"Verde\", 18.5, 98.0, 95.0, \"min\", 5, 98.33, 0.4000000000000057},",
+                "            {\"2025-05\", #datetime(2025,5,31,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 97.91, \"Âmbar\", 21.2, 98.0, 95.0, \"min\", 5, 98.73, -0.8200000000000074},",
+                "            {\"2025-06\", #datetime(2025,6,30,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 98.49, \"Verde\", 19.0, 98.0, 95.0, \"min\", 5, 97.91, 0.5799999999999983},",
+                "            {\"2025-07\", #datetime(2025,7,31,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 98.66, \"Verde\", 18.7, 98.0, 95.0, \"min\", 5, 98.49, 0.1700000000000017},",
+                "            {\"2025-08\", #datetime(2025,8,31,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 98.09, \"Verde\", 19.8, 98.0, 95.0, \"min\", 5, 98.66, -0.5699999999999932},",
+                "            {\"2025-09\", #datetime(2025,9,30,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 97.99, \"Âmbar\", 20.1, 98.0, 95.0, \"min\", 5, 98.09, -0.1000000000000085},",
+                "            {\"2025-10\", #datetime(2025,10,31,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 98.04, \"Verde\", 19.9, 98.0, 95.0, \"min\", 5, 97.99, 0.0500000000000113},",
+                "            {\"2025-11\", #datetime(2025,11,30,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 97.65, \"Âmbar\", 24.7, 98.0, 95.0, \"min\", 5, 98.04, -0.3900000000000005},",
+                "            {\"2025-12\", #datetime(2025,12,31,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 97.72, \"Âmbar\", 23.7, 98.0, 95.0, \"min\", 5, 97.65, 0.0699999999999931},",
+                "            {\"2026-01\", #datetime(2026,1,31,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 97.6, \"Âmbar\", 25.3, 98.0, 95.0, \"min\", 5, 97.72, -0.1200000000000045},",
+                "            {\"2026-02\", #datetime(2026,2,28,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 97.63, \"Âmbar\", 24.9, 98.0, 95.0, \"min\", 5, 97.6, 0.0300000000000011},",
+                "            {\"2026-03\", #datetime(2026,3,31,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 97.93, \"Âmbar\", 20.9, 98.0, 95.0, \"min\", 5, 97.63, 0.3000000000000113},",
+                "            {\"2026-04\", #datetime(2026,4,30,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 96.68, \"Âmbar\", 37.6, 98.0, 95.0, \"min\", 5, 97.93, -1.25},",
+                "            {\"2026-05\", #datetime(2026,5,31,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 97.37, \"Âmbar\", 28.4, 98.0, 95.0, \"min\", 5, 96.68, 0.6899999999999977},",
+                "            {\"2026-06\", #datetime(2026,6,30,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 97.7, \"Âmbar\", 24.0, 98.0, 95.0, \"min\", 5, 97.37, 0.3299999999999983},",
+                "            {\"2026-07\", #datetime(2026,7,31,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 97.24, \"Âmbar\", 30.1, 98.0, 95.0, \"min\", 5, 97.7, -0.4600000000000079},",
+                "            {\"2026-08\", #datetime(2026,8,31,0,0,0), \"KRI012\", \"Testes de restauração aprovados\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 96.8, \"Âmbar\", 36.0, 98.0, 95.0, \"min\", 5, 97.24, -0.4399999999999977},",
+                "            {\"2025-01\", #datetime(2025,1,31,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 100.0, \"Verde\", 9.5, 95.0, 90.0, \"min\", 5, null, null},",
+                "            {\"2025-02\", #datetime(2025,2,28,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 95.19, \"Verde\", 19.6, 95.0, 90.0, \"min\", 5, 100.0, -4.810000000000002},",
+                "            {\"2025-03\", #datetime(2025,3,31,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 97.12, \"Verde\", 15.5, 95.0, 90.0, \"min\", 5, 95.19, 1.9300000000000068},",
+                "            {\"2025-04\", #datetime(2025,4,30,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 96.52, \"Verde\", 16.8, 95.0, 90.0, \"min\", 5, 97.12, -0.6000000000000085},",
+                "            {\"2025-05\", #datetime(2025,5,31,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 98.81, \"Verde\", 12.0, 95.0, 90.0, \"min\", 5, 96.52, 2.2900000000000063},",
+                "            {\"2025-06\", #datetime(2025,6,30,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 92.04, \"Âmbar\", 43.7, 95.0, 90.0, \"min\", 5, 98.81, -6.769999999999996},",
+                "            {\"2025-07\", #datetime(2025,7,31,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 96.1, \"Verde\", 17.7, 95.0, 90.0, \"min\", 5, 92.04, 4.059999999999988},",
+                "            {\"2025-08\", #datetime(2025,8,31,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 96.3, \"Verde\", 17.3, 95.0, 90.0, \"min\", 5, 96.1, 0.2000000000000028},",
+                "            {\"2025-09\", #datetime(2025,9,30,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 97.4, \"Verde\", 14.9, 95.0, 90.0, \"min\", 5, 96.3, 1.1000000000000083},",
+                "            {\"2025-10\", #datetime(2025,10,31,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 94.62, \"Âmbar\", 23.0, 95.0, 90.0, \"min\", 5, 97.4, -2.780000000000001},",
+                "            {\"2025-11\", #datetime(2025,11,30,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 95.54, \"Verde\", 18.9, 95.0, 90.0, \"min\", 5, 94.62, 0.9200000000000016},",
+                "            {\"2025-12\", #datetime(2025,12,31,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 95.03, \"Verde\", 19.9, 95.0, 90.0, \"min\", 5, 95.54, -0.5100000000000051},",
+                "            {\"2026-01\", #datetime(2026,1,31,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 93.16, \"Âmbar\", 34.7, 95.0, 90.0, \"min\", 5, 95.03, -1.8700000000000043},",
+                "            {\"2026-02\", #datetime(2026,2,28,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 92.53, \"Âmbar\", 39.8, 95.0, 90.0, \"min\", 5, 93.16, -0.6299999999999955},",
+                "            {\"2026-03\", #datetime(2026,3,31,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 95.0, \"Verde\", 20.0, 95.0, 90.0, \"min\", 5, 92.53, 2.469999999999999},",
+                "            {\"2026-04\", #datetime(2026,4,30,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 92.3, \"Âmbar\", 41.6, 95.0, 90.0, \"min\", 5, 95.0, -2.700000000000003},",
+                "            {\"2026-05\", #datetime(2026,5,31,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 92.97, \"Âmbar\", 36.2, 95.0, 90.0, \"min\", 5, 92.3, 0.6700000000000017},",
+                "            {\"2026-06\", #datetime(2026,6,30,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 93.94, \"Âmbar\", 28.5, 95.0, 90.0, \"min\", 5, 92.97, 0.9699999999999988},",
+                "            {\"2026-07\", #datetime(2026,7,31,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 93.09, \"Âmbar\", 35.3, 95.0, 90.0, \"min\", 5, 93.94, -0.8499999999999943},",
+                "            {\"2026-08\", #datetime(2026,8,31,0,0,0), \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", \"Continuidade de Negócios\", \"%\", 91.7, \"Âmbar\", 46.4, 95.0, 90.0, \"min\", 5, 93.09, -1.3900000000000006},",
+                "            {\"2025-01\", #datetime(2025,1,31,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 6.31, \"Âmbar\", 30.5, 5.0, 10.0, \"max\", 4, null, null},",
+                "            {\"2025-02\", #datetime(2025,2,28,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 8.35, \"Âmbar\", 46.8, 5.0, 10.0, \"max\", 4, 6.31, 2.04},",
+                "            {\"2025-03\", #datetime(2025,3,31,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 6.59, \"Âmbar\", 32.7, 5.0, 10.0, \"max\", 4, 8.35, -1.7599999999999998},",
+                "            {\"2025-04\", #datetime(2025,4,30,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 6.6, \"Âmbar\", 32.8, 5.0, 10.0, \"max\", 4, 6.59, 0.0099999999999997},",
+                "            {\"2025-05\", #datetime(2025,5,31,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 5.2, \"Âmbar\", 21.6, 5.0, 10.0, \"max\", 4, 6.6, -1.3999999999999997},",
+                "            {\"2025-06\", #datetime(2025,6,30,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 4.0, \"Verde\", 16.0, 5.0, 10.0, \"max\", 4, 5.2, -1.2000000000000002},",
+                "            {\"2025-07\", #datetime(2025,7,31,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 6.27, \"Âmbar\", 30.2, 5.0, 10.0, \"max\", 4, 4.0, 2.27},",
+                "            {\"2025-08\", #datetime(2025,8,31,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 8.22, \"Âmbar\", 45.8, 5.0, 10.0, \"max\", 4, 6.27, 1.950000000000001},",
+                "            {\"2025-09\", #datetime(2025,9,30,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 6.93, \"Âmbar\", 35.4, 5.0, 10.0, \"max\", 4, 8.22, -1.290000000000001},",
+                "            {\"2025-10\", #datetime(2025,10,31,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 6.8, \"Âmbar\", 34.4, 5.0, 10.0, \"max\", 4, 6.93, -0.1299999999999999},",
+                "            {\"2025-11\", #datetime(2025,11,30,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 5.01, \"Âmbar\", 20.1, 5.0, 10.0, \"max\", 4, 6.8, -1.79},",
+                "            {\"2025-12\", #datetime(2025,12,31,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 7.17, \"Âmbar\", 37.4, 5.0, 10.0, \"max\", 4, 5.01, 2.16},",
+                "            {\"2026-01\", #datetime(2026,1,31,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 8.4, \"Âmbar\", 47.2, 5.0, 10.0, \"max\", 4, 7.17, 1.2300000000000004},",
+                "            {\"2026-02\", #datetime(2026,2,28,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 9.27, \"Âmbar\", 54.2, 5.0, 10.0, \"max\", 4, 8.4, 0.8699999999999992},",
+                "            {\"2026-03\", #datetime(2026,3,31,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 4.8, \"Verde\", 19.2, 5.0, 10.0, \"max\", 4, 9.27, -4.47},",
+                "            {\"2026-04\", #datetime(2026,4,30,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 6.16, \"Âmbar\", 29.3, 5.0, 10.0, \"max\", 4, 4.8, 1.3600000000000003},",
+                "            {\"2026-05\", #datetime(2026,5,31,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 9.42, \"Âmbar\", 55.4, 5.0, 10.0, \"max\", 4, 6.16, 3.26},",
+                "            {\"2026-06\", #datetime(2026,6,30,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 8.14, \"Âmbar\", 45.1, 5.0, 10.0, \"max\", 4, 9.42, -1.2799999999999994},",
+                "            {\"2026-07\", #datetime(2026,7,31,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 10.42, \"Vermelho\", 62.4, 5.0, 10.0, \"max\", 4, 8.14, 2.28},",
+                "            {\"2026-08\", #datetime(2026,8,31,0,0,0), \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", \"Governança de Riscos\", \"%\", 11.2, \"Vermelho\", 66.9, 5.0, 10.0, \"max\", 4, 10.42, 0.7799999999999994}",
+                "        })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Risk Register",
+        "columns": [
+          {
+            "name": "risk_id",
+            "dataType": "string",
+            "sourceColumn": "risk_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "risk",
+            "dataType": "string",
+            "sourceColumn": "risk",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "domain",
+            "dataType": "string",
+            "sourceColumn": "domain",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "likelihood",
+            "dataType": "int64",
+            "sourceColumn": "likelihood",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "impact",
+            "dataType": "int64",
+            "sourceColumn": "impact",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "inherent_score",
+            "dataType": "int64",
+            "sourceColumn": "inherent_score",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "control_effectiveness",
+            "dataType": "double",
+            "sourceColumn": "control_effectiveness",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "residual_score",
+            "dataType": "int64",
+            "sourceColumn": "residual_score",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "appetite_limit",
+            "dataType": "int64",
+            "sourceColumn": "appetite_limit",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "appetite_status",
+            "dataType": "string",
+            "sourceColumn": "appetite_status",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "trend",
+            "dataType": "string",
+            "sourceColumn": "trend",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "owner",
+            "dataType": "string",
+            "sourceColumn": "owner",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "review_date",
+            "dataType": "dateTime",
+            "sourceColumn": "review_date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Risk Register",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [risk_id = type text, risk = type text, domain = type text, likelihood = Int64.Type, impact = Int64.Type, inherent_score = Int64.Type, control_effectiveness = type number, residual_score = Int64.Type, appetite_limit = Int64.Type, appetite_status = type text, trend = type text, owner = type text, review_date = type datetime],",
+                "        {",
+                "            {\"RISK-001\", \"Quebra de reconciliação\", \"Operacional\", 3, 1, 3, 68.2, 2, 6, \"Dentro\", \"Estável\", \"Owner 05\", #datetime(2026,10,21,0,0,0)},",
+                "            {\"RISK-002\", \"Exposição de ativo\", \"Cibernético\", 2, 2, 4, 63.9, 3, 12, \"Dentro\", \"Piorando\", \"Owner 15\", #datetime(2026,8,10,0,0,0)},",
+                "            {\"RISK-003\", \"Evidência incompleta\", \"Compliance & Controles\", 4, 4, 16, 82.2, 5, 6, \"Dentro\", \"Melhorando\", \"Owner 03\", #datetime(2026,8,2,0,0,0)},",
+                "            {\"RISK-004\", \"Indisponibilidade de fornecedor\", \"Terceiros\", 1, 1, 1, 93.7, 1, 6, \"Dentro\", \"Estável\", \"Owner 09\", #datetime(2026,8,19,0,0,0)},",
+                "            {\"RISK-005\", \"Falha de infraestrutura\", \"Tecnologia & Resiliência\", 1, 5, 5, 74.7, 2, 8, \"Dentro\", \"Melhorando\", \"Owner 07\", #datetime(2026,9,27,0,0,0)},",
+                "            {\"RISK-006\", \"Dependência crítica indisponível\", \"Continuidade\", 2, 3, 6, 76.6, 3, 10, \"Dentro\", \"Estável\", \"Owner 18\", #datetime(2026,8,19,0,0,0)},",
+                "            {\"RISK-007\", \"Comprometimento de credenciais\", \"Cibernético\", 4, 3, 12, 73.0, 6, 9, \"Dentro\", \"Piorando\", \"Owner 05\", #datetime(2026,10,26,0,0,0)},",
+                "            {\"RISK-008\", \"Drift de modelo\", \"Dados & Modelos\", 4, 5, 20, 98.0, 1, 9, \"Dentro\", \"Estável\", \"Owner 15\", #datetime(2026,9,23,0,0,0)},",
+                "            {\"RISK-009\", \"Falha de restauração\", \"Continuidade\", 3, 5, 15, 68.6, 8, 6, \"Fora\", \"Estável\", \"Owner 18\", #datetime(2026,8,26,0,0,0)},",
+                "            {\"RISK-010\", \"Teste de contingência incompleto\", \"Continuidade\", 5, 5, 25, 65.9, 15, 10, \"Fora\", \"Melhorando\", \"Owner 09\", #datetime(2026,10,16,0,0,0)},",
+                "            {\"RISK-011\", \"Dados inconsistentes\", \"Dados & Modelos\", 2, 4, 8, 80.1, 3, 8, \"Dentro\", \"Piorando\", \"Owner 16\", #datetime(2026,9,21,0,0,0)},",
+                "            {\"RISK-012\", \"Falha de restauração\", \"Continuidade\", 5, 4, 20, 59.7, 14, 9, \"Fora\", \"Piorando\", \"Owner 12\", #datetime(2026,9,20,0,0,0)},",
+                "            {\"RISK-013\", \"Limite de apetite excedido\", \"Governança de Riscos\", 5, 5, 25, 64.4, 16, 8, \"Fora\", \"Estável\", \"Owner 07\", #datetime(2026,10,7,0,0,0)},",
+                "            {\"RISK-014\", \"Dependência crítica indisponível\", \"Continuidade\", 2, 4, 8, 73.3, 4, 6, \"Dentro\", \"Piorando\", \"Owner 05\", #datetime(2026,10,15,0,0,0)},",
+                "            {\"RISK-015\", \"Reavaliação em atraso\", \"Governança de Riscos\", 4, 5, 20, 76.3, 9, 9, \"Dentro\", \"Estável\", \"Owner 03\", #datetime(2026,10,6,0,0,0)},",
+                "            {\"RISK-016\", \"Malware/ransomware\", \"Cibernético\", 3, 2, 6, 92.6, 1, 6, \"Dentro\", \"Estável\", \"Owner 18\", #datetime(2026,9,16,0,0,0)},",
+                "            {\"RISK-017\", \"Exceção regulatória\", \"Compliance & Controles\", 3, 1, 3, 73.2, 1, 6, \"Dentro\", \"Estável\", \"Owner 04\", #datetime(2026,8,2,0,0,0)},",
+                "            {\"RISK-018\", \"Limite de apetite excedido\", \"Governança de Riscos\", 5, 2, 10, 70.4, 5, 12, \"Dentro\", \"Estável\", \"Owner 17\", #datetime(2026,10,9,0,0,0)},",
+                "            {\"RISK-019\", \"Atraso em remediação\", \"Compliance & Controles\", 3, 5, 15, 62.7, 10, 9, \"Fora\", \"Melhorando\", \"Owner 05\", #datetime(2026,10,24,0,0,0)},",
+                "            {\"RISK-020\", \"Descumprimento de SLA\", \"Terceiros\", 4, 3, 12, 67.4, 7, 9, \"Dentro\", \"Piorando\", \"Owner 02\", #datetime(2026,8,24,0,0,0)},",
+                "            {\"RISK-021\", \"Acúmulo de backlog crítico\", \"Operacional\", 4, 4, 16, 77.7, 6, 12, \"Dentro\", \"Piorando\", \"Owner 09\", #datetime(2026,8,30,0,0,0)},",
+                "            {\"RISK-022\", \"Atraso em remediação\", \"Compliance & Controles\", 1, 3, 3, 66.0, 2, 9, \"Dentro\", \"Melhorando\", \"Owner 04\", #datetime(2026,8,29,0,0,0)},",
+                "            {\"RISK-023\", \"Evidência incompleta\", \"Compliance & Controles\", 3, 4, 12, 82.8, 4, 6, \"Dentro\", \"Estável\", \"Owner 09\", #datetime(2026,9,5,0,0,0)},",
+                "            {\"RISK-024\", \"Falha de controle-chave\", \"Compliance & Controles\", 5, 5, 25, 69.4, 14, 10, \"Fora\", \"Melhorando\", \"Owner 07\", #datetime(2026,10,30,0,0,0)},",
+                "            {\"RISK-025\", \"Falha de controle-chave\", \"Compliance & Controles\", 4, 4, 16, 73.5, 8, 12, \"Dentro\", \"Piorando\", \"Owner 16\", #datetime(2026,10,14,0,0,0)},",
+                "            {\"RISK-026\", \"Falha de infraestrutura\", \"Tecnologia & Resiliência\", 4, 4, 16, 78.4, 6, 6, \"Dentro\", \"Melhorando\", \"Owner 05\", #datetime(2026,8,23,0,0,0)},",
+                "            {\"RISK-027\", \"Erro operacional relevante\", \"Operacional\", 5, 1, 5, 63.7, 3, 10, \"Dentro\", \"Estável\", \"Owner 11\", #datetime(2026,10,29,0,0,0)},",
+                "            {\"RISK-028\", \"Dados inconsistentes\", \"Dados & Modelos\", 2, 4, 8, 64.6, 5, 9, \"Dentro\", \"Piorando\", \"Owner 09\", #datetime(2026,8,15,0,0,0)},",
+                "            {\"RISK-029\", \"Plano de ação vencido\", \"Governança de Riscos\", 1, 1, 1, 92.8, 1, 6, \"Dentro\", \"Estável\", \"Owner 16\", #datetime(2026,8,30,0,0,0)},",
+                "            {\"RISK-030\", \"Falha de restauração\", \"Continuidade\", 3, 5, 15, 68.0, 9, 8, \"Fora\", \"Estável\", \"Owner 16\", #datetime(2026,9,1,0,0,0)},",
+                "            {\"RISK-031\", \"Teste de contingência incompleto\", \"Continuidade\", 1, 4, 4, 85.0, 1, 8, \"Dentro\", \"Piorando\", \"Owner 08\", #datetime(2026,8,25,0,0,0)},",
+                "            {\"RISK-032\", \"Exploração de vulnerabilidade\", \"Cibernético\", 5, 2, 10, 71.5, 5, 8, \"Dentro\", \"Estável\", \"Owner 15\", #datetime(2026,10,13,0,0,0)},",
+                "            {\"RISK-033\", \"Falha de subcontratado\", \"Terceiros\", 1, 2, 2, 79.6, 1, 8, \"Dentro\", \"Piorando\", \"Owner 06\", #datetime(2026,10,27,0,0,0)},",
+                "            {\"RISK-034\", \"Teste de contingência incompleto\", \"Continuidade\", 3, 1, 3, 86.1, 1, 9, \"Dentro\", \"Piorando\", \"Owner 04\", #datetime(2026,10,16,0,0,0)},",
+                "            {\"RISK-035\", \"Erro de qualidade de dados\", \"Dados & Modelos\", 2, 4, 8, 67.4, 5, 9, \"Dentro\", \"Estável\", \"Owner 02\", #datetime(2026,8,23,0,0,0)},",
+                "            {\"RISK-036\", \"Limite de apetite excedido\", \"Governança de Riscos\", 3, 5, 15, 57.6, 11, 6, \"Fora\", \"Melhorando\", \"Owner 10\", #datetime(2026,8,10,0,0,0)},",
+                "            {\"RISK-037\", \"Atraso em remediação\", \"Compliance & Controles\", 1, 4, 4, 71.1, 2, 6, \"Dentro\", \"Estável\", \"Owner 18\", #datetime(2026,9,2,0,0,0)},",
+                "            {\"RISK-038\", \"Falha de infraestrutura\", \"Tecnologia & Resiliência\", 1, 2, 2, 68.1, 1, 10, \"Dentro\", \"Estável\", \"Owner 07\", #datetime(2026,8,20,0,0,0)},",
+                "            {\"RISK-039\", \"Falha de restauração\", \"Continuidade\", 3, 3, 9, 73.9, 4, 8, \"Dentro\", \"Piorando\", \"Owner 14\", #datetime(2026,9,30,0,0,0)},",
+                "            {\"RISK-040\", \"Erro de qualidade de dados\", \"Dados & Modelos\", 4, 2, 8, 98.0, 1, 9, \"Dentro\", \"Estável\", \"Owner 04\", #datetime(2026,8,24,0,0,0)},",
+                "            {\"RISK-041\", \"Dados inconsistentes\", \"Dados & Modelos\", 5, 1, 5, 78.4, 2, 6, \"Dentro\", \"Piorando\", \"Owner 11\", #datetime(2026,9,23,0,0,0)},",
+                "            {\"RISK-042\", \"Limite de apetite excedido\", \"Governança de Riscos\", 2, 5, 10, 88.0, 2, 10, \"Dentro\", \"Melhorando\", \"Owner 10\", #datetime(2026,9,16,0,0,0)},",
+                "            {\"RISK-043\", \"Concentração de fornecedor\", \"Terceiros\", 1, 3, 3, 72.1, 2, 9, \"Dentro\", \"Melhorando\", \"Owner 12\", #datetime(2026,8,4,0,0,0)},",
+                "            {\"RISK-044\", \"Evidência incompleta\", \"Compliance & Controles\", 1, 3, 3, 98.0, 1, 8, \"Dentro\", \"Estável\", \"Owner 05\", #datetime(2026,8,6,0,0,0)},",
+                "            {\"RISK-045\", \"Erro operacional relevante\", \"Operacional\", 4, 2, 8, 79.1, 3, 10, \"Dentro\", \"Melhorando\", \"Owner 11\", #datetime(2026,10,30,0,0,0)},",
+                "            {\"RISK-046\", \"Exploração de vulnerabilidade\", \"Cibernético\", 1, 3, 3, 66.6, 2, 8, \"Dentro\", \"Estável\", \"Owner 08\", #datetime(2026,9,13,0,0,0)},",
+                "            {\"RISK-047\", \"RTO não atendido\", \"Continuidade\", 1, 3, 3, 76.5, 1, 12, \"Dentro\", \"Estável\", \"Owner 01\", #datetime(2026,8,14,0,0,0)},",
+                "            {\"RISK-048\", \"Degradação de capacidade\", \"Tecnologia & Resiliência\", 4, 2, 8, 77.1, 3, 12, \"Dentro\", \"Melhorando\", \"Owner 14\", #datetime(2026,10,15,0,0,0)},",
+                "            {\"RISK-049\", \"Falha de processamento\", \"Operacional\", 5, 5, 25, 90.9, 4, 10, \"Dentro\", \"Estável\", \"Owner 17\", #datetime(2026,8,31,0,0,0)},",
+                "            {\"RISK-050\", \"Exploração de vulnerabilidade\", \"Cibernético\", 2, 2, 4, 84.6, 1, 9, \"Dentro\", \"Estável\", \"Owner 09\", #datetime(2026,10,23,0,0,0)},",
+                "            {\"RISK-051\", \"Evidência incompleta\", \"Compliance & Controles\", 4, 4, 16, 72.8, 8, 6, \"Fora\", \"Estável\", \"Owner 16\", #datetime(2026,10,14,0,0,0)},",
+                "            {\"RISK-052\", \"Falha de controle-chave\", \"Compliance & Controles\", 2, 1, 2, 76.1, 1, 9, \"Dentro\", \"Piorando\", \"Owner 03\", #datetime(2026,8,11,0,0,0)},",
+                "            {\"RISK-053\", \"Quebra de linhagem\", \"Dados & Modelos\", 4, 5, 20, 74.4, 9, 6, \"Fora\", \"Piorando\", \"Owner 14\", #datetime(2026,10,11,0,0,0)},",
+                "            {\"RISK-054\", \"Quebra de linhagem\", \"Dados & Modelos\", 4, 5, 20, 69.2, 11, 8, \"Fora\", \"Piorando\", \"Owner 13\", #datetime(2026,8,3,0,0,0)},",
+                "            {\"RISK-055\", \"Falha de mudança\", \"Tecnologia & Resiliência\", 1, 3, 3, 72.0, 2, 10, \"Dentro\", \"Piorando\", \"Owner 17\", #datetime(2026,10,12,0,0,0)},",
+                "            {\"RISK-056\", \"Falha de mudança\", \"Tecnologia & Resiliência\", 4, 1, 4, 67.7, 2, 10, \"Dentro\", \"Estável\", \"Owner 07\", #datetime(2026,9,2,0,0,0)},",
+                "            {\"RISK-057\", \"Descumprimento de SLA\", \"Terceiros\", 4, 3, 12, 81.8, 4, 9, \"Dentro\", \"Piorando\", \"Owner 06\", #datetime(2026,10,20,0,0,0)},",
+                "            {\"RISK-058\", \"Exposição de ativo\", \"Cibernético\", 1, 3, 3, 83.3, 1, 12, \"Dentro\", \"Estável\", \"Owner 18\", #datetime(2026,8,30,0,0,0)},",
+                "            {\"RISK-059\", \"Reavaliação em atraso\", \"Governança de Riscos\", 1, 5, 5, 88.7, 1, 10, \"Dentro\", \"Estável\", \"Owner 03\", #datetime(2026,9,15,0,0,0)},",
+                "            {\"RISK-060\", \"Degradação de capacidade\", \"Tecnologia & Resiliência\", 4, 4, 16, 70.2, 9, 10, \"Dentro\", \"Melhorando\", \"Owner 14\", #datetime(2026,8,20,0,0,0)},",
+                "            {\"RISK-061\", \"Comprometimento de credenciais\", \"Cibernético\", 1, 2, 2, 69.3, 1, 6, \"Dentro\", \"Melhorando\", \"Owner 12\", #datetime(2026,8,6,0,0,0)},",
+                "            {\"RISK-062\", \"Concentração de fornecedor\", \"Terceiros\", 5, 1, 5, 57.8, 4, 6, \"Dentro\", \"Estável\", \"Owner 08\", #datetime(2026,8,20,0,0,0)},",
+                "            {\"RISK-063\", \"Falha de subcontratado\", \"Terceiros\", 5, 3, 15, 80.1, 5, 6, \"Dentro\", \"Estável\", \"Owner 03\", #datetime(2026,10,9,0,0,0)},",
+                "            {\"RISK-064\", \"Concentração de fornecedor\", \"Terceiros\", 3, 1, 3, 55.1, 2, 10, \"Dentro\", \"Melhorando\", \"Owner 14\", #datetime(2026,8,18,0,0,0)},",
+                "            {\"RISK-065\", \"Falha de infraestrutura\", \"Tecnologia & Resiliência\", 1, 1, 1, 74.7, 1, 9, \"Dentro\", \"Estável\", \"Owner 08\", #datetime(2026,10,1,0,0,0)},",
+                "            {\"RISK-066\", \"Atraso em remediação\", \"Compliance & Controles\", 2, 3, 6, 76.5, 3, 8, \"Dentro\", \"Estável\", \"Owner 03\", #datetime(2026,10,7,0,0,0)},",
+                "            {\"RISK-067\", \"Plano de ação vencido\", \"Governança de Riscos\", 4, 2, 8, 65.8, 5, 9, \"Dentro\", \"Estável\", \"Owner 05\", #datetime(2026,9,1,0,0,0)},",
+                "            {\"RISK-068\", \"Teste de contingência incompleto\", \"Continuidade\", 2, 3, 6, 82.1, 2, 8, \"Dentro\", \"Melhorando\", \"Owner 01\", #datetime(2026,8,14,0,0,0)},",
+                "            {\"RISK-069\", \"Plano de ação vencido\", \"Governança de Riscos\", 3, 4, 12, 75.9, 5, 9, \"Dentro\", \"Melhorando\", \"Owner 14\", #datetime(2026,8,24,0,0,0)},",
+                "            {\"RISK-070\", \"RTO não atendido\", \"Continuidade\", 1, 3, 3, 74.8, 1, 8, \"Dentro\", \"Estável\", \"Owner 06\", #datetime(2026,9,22,0,0,0)},",
+                "            {\"RISK-071\", \"Dependência crítica indisponível\", \"Continuidade\", 3, 2, 6, 66.8, 4, 6, \"Dentro\", \"Piorando\", \"Owner 10\", #datetime(2026,9,14,0,0,0)},",
+                "            {\"RISK-072\", \"Drift de modelo\", \"Dados & Modelos\", 3, 3, 9, 79.8, 3, 8, \"Dentro\", \"Estável\", \"Owner 16\", #datetime(2026,9,19,0,0,0)},",
+                "            {\"RISK-073\", \"Reavaliação em atraso\", \"Governança de Riscos\", 1, 5, 5, 93.3, 1, 6, \"Dentro\", \"Estável\", \"Owner 09\", #datetime(2026,8,3,0,0,0)},",
+                "            {\"RISK-074\", \"Concentração de fornecedor\", \"Terceiros\", 3, 1, 3, 78.6, 1, 10, \"Dentro\", \"Piorando\", \"Owner 03\", #datetime(2026,8,26,0,0,0)},",
+                "            {\"RISK-075\", \"Erro operacional relevante\", \"Operacional\", 3, 4, 12, 98.0, 1, 12, \"Dentro\", \"Melhorando\", \"Owner 02\", #datetime(2026,10,17,0,0,0)},",
+                "            {\"RISK-076\", \"Reavaliação em atraso\", \"Governança de Riscos\", 5, 1, 5, 68.5, 3, 8, \"Dentro\", \"Estável\", \"Owner 02\", #datetime(2026,10,3,0,0,0)},",
+                "            {\"RISK-077\", \"Teste de contingência incompleto\", \"Continuidade\", 3, 3, 9, 63.4, 6, 8, \"Dentro\", \"Estável\", \"Owner 13\", #datetime(2026,9,21,0,0,0)},",
+                "            {\"RISK-078\", \"Quebra de reconciliação\", \"Operacional\", 3, 2, 6, 72.1, 3, 12, \"Dentro\", \"Estável\", \"Owner 18\", #datetime(2026,9,11,0,0,0)},",
+                "            {\"RISK-079\", \"Falha de processamento\", \"Operacional\", 3, 2, 6, 82.3, 2, 12, \"Dentro\", \"Melhorando\", \"Owner 14\", #datetime(2026,10,20,0,0,0)},",
+                "            {\"RISK-080\", \"Exposição de ativo\", \"Cibernético\", 3, 2, 6, 77.8, 2, 10, \"Dentro\", \"Estável\", \"Owner 17\", #datetime(2026,9,16,0,0,0)},",
+                "            {\"RISK-081\", \"Erro operacional relevante\", \"Operacional\", 3, 3, 9, 79.6, 3, 9, \"Dentro\", \"Piorando\", \"Owner 10\", #datetime(2026,9,9,0,0,0)},",
+                "            {\"RISK-082\", \"Falha de restauração\", \"Continuidade\", 2, 1, 2, 91.5, 1, 8, \"Dentro\", \"Estável\", \"Owner 14\", #datetime(2026,8,21,0,0,0)},",
+                "            {\"RISK-083\", \"Falha de infraestrutura\", \"Tecnologia & Resiliência\", 1, 1, 1, 65.9, 1, 12, \"Dentro\", \"Estável\", \"Owner 04\", #datetime(2026,9,5,0,0,0)},",
+                "            {\"RISK-084\", \"Falha de processamento\", \"Operacional\", 5, 1, 5, 73.5, 2, 6, \"Dentro\", \"Melhorando\", \"Owner 16\", #datetime(2026,10,21,0,0,0)},",
+                "            {\"RISK-085\", \"Plano de ação vencido\", \"Governança de Riscos\", 1, 1, 1, 62.0, 1, 12, \"Dentro\", \"Piorando\", \"Owner 07\", #datetime(2026,10,24,0,0,0)},",
+                "            {\"RISK-086\", \"Plano de ação vencido\", \"Governança de Riscos\", 2, 5, 10, 84.8, 3, 12, \"Dentro\", \"Piorando\", \"Owner 05\", #datetime(2026,10,22,0,0,0)},",
+                "            {\"RISK-087\", \"Quebra de linhagem\", \"Dados & Modelos\", 1, 5, 5, 80.9, 2, 10, \"Dentro\", \"Estável\", \"Owner 03\", #datetime(2026,10,12,0,0,0)},",
+                "            {\"RISK-088\", \"Acúmulo de backlog crítico\", \"Operacional\", 4, 5, 20, 80.7, 7, 12, \"Dentro\", \"Melhorando\", \"Owner 05\", #datetime(2026,10,13,0,0,0)},",
+                "            {\"RISK-089\", \"Exposição de ativo\", \"Cibernético\", 5, 5, 25, 81.2, 8, 10, \"Dentro\", \"Estável\", \"Owner 15\", #datetime(2026,8,23,0,0,0)},",
+                "            {\"RISK-090\", \"Comprometimento de credenciais\", \"Cibernético\", 4, 1, 4, 79.3, 1, 10, \"Dentro\", \"Estável\", \"Owner 13\", #datetime(2026,9,18,0,0,0)},",
+                "            {\"RISK-091\", \"Quebra de reconciliação\", \"Operacional\", 5, 3, 15, 74.0, 7, 8, \"Dentro\", \"Estável\", \"Owner 13\", #datetime(2026,8,19,0,0,0)},",
+                "            {\"RISK-092\", \"Falha de processamento\", \"Operacional\", 2, 3, 6, 67.5, 4, 6, \"Dentro\", \"Piorando\", \"Owner 05\", #datetime(2026,8,26,0,0,0)},",
+                "            {\"RISK-093\", \"Atraso em remediação\", \"Compliance & Controles\", 3, 2, 6, 61.7, 4, 6, \"Dentro\", \"Estável\", \"Owner 05\", #datetime(2026,9,15,0,0,0)},",
+                "            {\"RISK-094\", \"Concentração de fornecedor\", \"Terceiros\", 3, 2, 6, 67.9, 3, 9, \"Dentro\", \"Estável\", \"Owner 06\", #datetime(2026,10,24,0,0,0)},",
+                "            {\"RISK-095\", \"Indisponibilidade crítica\", \"Tecnologia & Resiliência\", 2, 3, 6, 91.5, 1, 12, \"Dentro\", \"Piorando\", \"Owner 15\", #datetime(2026,10,4,0,0,0)},",
+                "            {\"RISK-096\", \"Falha de controle-chave\", \"Compliance & Controles\", 5, 1, 5, 71.8, 3, 6, \"Dentro\", \"Estável\", \"Owner 03\", #datetime(2026,8,3,0,0,0)},",
+                "            {\"RISK-097\", \"Falha de subcontratado\", \"Terceiros\", 5, 5, 25, 85.7, 6, 10, \"Dentro\", \"Estável\", \"Owner 04\", #datetime(2026,8,3,0,0,0)},",
+                "            {\"RISK-098\", \"Dependência crítica indisponível\", \"Continuidade\", 4, 5, 20, 78.7, 8, 9, \"Dentro\", \"Estável\", \"Owner 11\", #datetime(2026,9,16,0,0,0)},",
+                "            {\"RISK-099\", \"Acúmulo de backlog crítico\", \"Operacional\", 5, 1, 5, 86.1, 1, 10, \"Dentro\", \"Melhorando\", \"Owner 03\", #datetime(2026,8,9,0,0,0)},",
+                "            {\"RISK-100\", \"Exploração de vulnerabilidade\", \"Cibernético\", 3, 5, 15, 89.3, 3, 9, \"Dentro\", \"Estável\", \"Owner 12\", #datetime(2026,9,1,0,0,0)},",
+                "            {\"RISK-101\", \"Teste de contingência incompleto\", \"Continuidade\", 1, 4, 4, 61.9, 3, 10, \"Dentro\", \"Estável\", \"Owner 15\", #datetime(2026,10,13,0,0,0)},",
+                "            {\"RISK-102\", \"Dados inconsistentes\", \"Dados & Modelos\", 3, 4, 12, 84.1, 3, 6, \"Dentro\", \"Melhorando\", \"Owner 06\", #datetime(2026,8,24,0,0,0)},",
+                "            {\"RISK-103\", \"Degradação de capacidade\", \"Tecnologia & Resiliência\", 1, 2, 2, 83.8, 1, 10, \"Dentro\", \"Estável\", \"Owner 04\", #datetime(2026,8,9,0,0,0)},",
+                "            {\"RISK-104\", \"Indisponibilidade de fornecedor\", \"Terceiros\", 3, 3, 9, 51.8, 8, 6, \"Fora\", \"Estável\", \"Owner 16\", #datetime(2026,8,3,0,0,0)},",
+                "            {\"RISK-105\", \"Erro de qualidade de dados\", \"Dados & Modelos\", 4, 5, 20, 81.2, 7, 10, \"Dentro\", \"Estável\", \"Owner 12\", #datetime(2026,9,7,0,0,0)},",
+                "            {\"RISK-106\", \"Falha de infraestrutura\", \"Tecnologia & Resiliência\", 4, 5, 20, 85.5, 5, 9, \"Dentro\", \"Estável\", \"Owner 09\", #datetime(2026,8,28,0,0,0)},",
+                "            {\"RISK-107\", \"Comprometimento de credenciais\", \"Cibernético\", 2, 3, 6, 84.5, 2, 10, \"Dentro\", \"Estável\", \"Owner 16\", #datetime(2026,9,28,0,0,0)},",
+                "            {\"RISK-108\", \"Dependência crítica indisponível\", \"Continuidade\", 4, 4, 16, 93.1, 2, 8, \"Dentro\", \"Estável\", \"Owner 12\", #datetime(2026,10,30,0,0,0)},",
+                "            {\"RISK-109\", \"Exceção regulatória\", \"Compliance & Controles\", 5, 4, 20, 76.5, 8, 12, \"Dentro\", \"Estável\", \"Owner 17\", #datetime(2026,9,3,0,0,0)},",
+                "            {\"RISK-110\", \"Exploração de vulnerabilidade\", \"Cibernético\", 4, 5, 20, 57.6, 15, 12, \"Fora\", \"Estável\", \"Owner 11\", #datetime(2026,10,25,0,0,0)},",
+                "            {\"RISK-111\", \"Degradação de capacidade\", \"Tecnologia & Resiliência\", 2, 4, 8, 91.0, 1, 6, \"Dentro\", \"Melhorando\", \"Owner 05\", #datetime(2026,8,1,0,0,0)},",
+                "            {\"RISK-112\", \"Dependência crítica indisponível\", \"Continuidade\", 5, 1, 5, 85.4, 1, 6, \"Dentro\", \"Piorando\", \"Owner 14\", #datetime(2026,8,15,0,0,0)},",
+                "            {\"RISK-113\", \"Concentração de fornecedor\", \"Terceiros\", 2, 1, 2, 88.3, 1, 6, \"Dentro\", \"Piorando\", \"Owner 16\", #datetime(2026,9,24,0,0,0)},",
+                "            {\"RISK-114\", \"Drift de modelo\", \"Dados & Modelos\", 3, 3, 9, 98.0, 1, 8, \"Dentro\", \"Estável\", \"Owner 02\", #datetime(2026,9,14,0,0,0)},",
+                "            {\"RISK-115\", \"Erro operacional relevante\", \"Operacional\", 3, 1, 3, 79.0, 1, 8, \"Dentro\", \"Piorando\", \"Owner 05\", #datetime(2026,8,25,0,0,0)},",
+                "            {\"RISK-116\", \"Degradação de capacidade\", \"Tecnologia & Resiliência\", 1, 5, 5, 75.5, 2, 10, \"Dentro\", \"Melhorando\", \"Owner 17\", #datetime(2026,9,26,0,0,0)},",
+                "            {\"RISK-117\", \"Falha de mudança\", \"Tecnologia & Resiliência\", 2, 2, 4, 78.3, 2, 9, \"Dentro\", \"Estável\", \"Owner 01\", #datetime(2026,9,18,0,0,0)},",
+                "            {\"RISK-118\", \"Limite de apetite excedido\", \"Governança de Riscos\", 3, 4, 12, 82.4, 4, 12, \"Dentro\", \"Estável\", \"Owner 14\", #datetime(2026,9,15,0,0,0)},",
+                "            {\"RISK-119\", \"Indisponibilidade de fornecedor\", \"Terceiros\", 4, 4, 16, 77.7, 6, 9, \"Dentro\", \"Estável\", \"Owner 17\", #datetime(2026,10,5,0,0,0)},",
+                "            {\"RISK-120\", \"Falha de processamento\", \"Operacional\", 2, 4, 8, 70.4, 4, 9, \"Dentro\", \"Estável\", \"Owner 18\", #datetime(2026,8,21,0,0,0)}",
+                "        })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Controls",
+        "columns": [
+          {
+            "name": "control_id",
+            "dataType": "string",
+            "sourceColumn": "control_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "control",
+            "dataType": "string",
+            "sourceColumn": "control",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "domain",
+            "dataType": "string",
+            "sourceColumn": "domain",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "type",
+            "dataType": "string",
+            "sourceColumn": "type",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "criticality",
+            "dataType": "string",
+            "sourceColumn": "criticality",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "design_score",
+            "dataType": "double",
+            "sourceColumn": "design_score",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "operating_score",
+            "dataType": "double",
+            "sourceColumn": "operating_score",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "effectiveness",
+            "dataType": "double",
+            "sourceColumn": "effectiveness",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "result",
+            "dataType": "string",
+            "sourceColumn": "result",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "last_test",
+            "dataType": "dateTime",
+            "sourceColumn": "last_test",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "owner",
+            "dataType": "string",
+            "sourceColumn": "owner",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Controls",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [control_id = type text, control = type text, domain = type text, type = type text, criticality = type text, design_score = type number, operating_score = type number, effectiveness = type number, result = type text, last_test = type datetime, owner = type text],",
+                "        {",
+                "            {\"CTRL-001\", \"Controle 001 - Terceiros\", \"Terceiros\", \"Detectivo\", \"Média\", 90.4, 83.2, 86.1, \"Efetivo\", #datetime(2026,2,20,0,0,0), \"Controle Owner 09\"},",
+                "            {\"CTRL-002\", \"Controle 002 - Tecnologia & Resiliência\", \"Tecnologia & Resiliência\", \"Detectivo\", \"Média\", 93.3, 69.7, 79.1, \"Parcial\", #datetime(2026,3,29,0,0,0), \"Controle Owner 03\"},",
+                "            {\"CTRL-003\", \"Controle 003 - Operacional\", \"Operacional\", \"Corretivo\", \"Média\", 100.0, 86.8, 92.1, \"Efetivo\", #datetime(2026,5,1,0,0,0), \"Controle Owner 04\"},",
+                "            {\"CTRL-004\", \"Controle 004 - Continuidade\", \"Continuidade\", \"Preventivo\", \"Alta\", 96.2, 85.6, 89.8, \"Efetivo\", #datetime(2026,3,17,0,0,0), \"Controle Owner 14\"},",
+                "            {\"CTRL-005\", \"Controle 005 - Cibernético\", \"Cibernético\", \"Preventivo\", \"Baixa\", 79.3, 82.8, 81.4, \"Parcial\", #datetime(2026,2,20,0,0,0), \"Controle Owner 06\"},",
+                "            {\"CTRL-006\", \"Controle 006 - Dados & Modelos\", \"Dados & Modelos\", \"Preventivo\", \"Alta\", 85.4, 81.2, 82.9, \"Parcial\", #datetime(2026,2,9,0,0,0), \"Controle Owner 01\"},",
+                "            {\"CTRL-007\", \"Controle 007 - Continuidade\", \"Continuidade\", \"Preventivo\", \"Média\", 78.2, 88.7, 84.5, \"Parcial\", #datetime(2026,6,9,0,0,0), \"Controle Owner 04\"},",
+                "            {\"CTRL-008\", \"Controle 008 - Tecnologia & Resiliência\", \"Tecnologia & Resiliência\", \"Preventivo\", \"Alta\", 97.4, 70.7, 81.4, \"Parcial\", #datetime(2026,5,27,0,0,0), \"Controle Owner 03\"},",
+                "            {\"CTRL-009\", \"Controle 009 - Terceiros\", \"Terceiros\", \"Detectivo\", \"Alta\", 91.1, 96.6, 94.4, \"Efetivo\", #datetime(2026,2,4,0,0,0), \"Controle Owner 07\"},",
+                "            {\"CTRL-010\", \"Controle 010 - Tecnologia & Resiliência\", \"Tecnologia & Resiliência\", \"Detectivo\", \"Alta\", 90.1, 84.6, 86.8, \"Efetivo\", #datetime(2026,3,5,0,0,0), \"Controle Owner 15\"},",
+                "            {\"CTRL-011\", \"Controle 011 - Cibernético\", \"Cibernético\", \"Corretivo\", \"Baixa\", 83.3, 100.0, 93.3, \"Efetivo\", #datetime(2026,3,26,0,0,0), \"Controle Owner 12\"},",
+                "            {\"CTRL-012\", \"Controle 012 - Continuidade\", \"Continuidade\", \"Detectivo\", \"Média\", 89.5, 74.7, 80.6, \"Parcial\", #datetime(2026,7,9,0,0,0), \"Controle Owner 11\"},",
+                "            {\"CTRL-013\", \"Controle 013 - Continuidade\", \"Continuidade\", \"Corretivo\", \"Alta\", 89.3, 83.3, 85.7, \"Efetivo\", #datetime(2026,3,18,0,0,0), \"Controle Owner 04\"},",
+                "            {\"CTRL-014\", \"Controle 014 - Continuidade\", \"Continuidade\", \"Corretivo\", \"Baixa\", 97.0, 64.3, 77.4, \"Parcial\", #datetime(2026,7,3,0,0,0), \"Controle Owner 11\"},",
+                "            {\"CTRL-015\", \"Controle 015 - Operacional\", \"Operacional\", \"Detectivo\", \"Alta\", 90.4, 72.9, 79.9, \"Parcial\", #datetime(2026,2,3,0,0,0), \"Controle Owner 14\"},",
+                "            {\"CTRL-016\", \"Controle 016 - Dados & Modelos\", \"Dados & Modelos\", \"Preventivo\", \"Média\", 86.6, 83.7, 84.8, \"Parcial\", #datetime(2026,6,18,0,0,0), \"Controle Owner 05\"},",
+                "            {\"CTRL-017\", \"Controle 017 - Operacional\", \"Operacional\", \"Detectivo\", \"Média\", 84.6, 92.7, 89.5, \"Efetivo\", #datetime(2026,7,18,0,0,0), \"Controle Owner 11\"},",
+                "            {\"CTRL-018\", \"Controle 018 - Operacional\", \"Operacional\", \"Corretivo\", \"Alta\", 92.1, 68.7, 78.1, \"Parcial\", #datetime(2026,2,12,0,0,0), \"Controle Owner 06\"},",
+                "            {\"CTRL-019\", \"Controle 019 - Operacional\", \"Operacional\", \"Detectivo\", \"Média\", 93.5, 76.5, 83.3, \"Parcial\", #datetime(2026,3,23,0,0,0), \"Controle Owner 05\"},",
+                "            {\"CTRL-020\", \"Controle 020 - Continuidade\", \"Continuidade\", \"Detectivo\", \"Alta\", 82.1, 73.4, 76.9, \"Parcial\", #datetime(2026,7,25,0,0,0), \"Controle Owner 11\"},",
+                "            {\"CTRL-021\", \"Controle 021 - Terceiros\", \"Terceiros\", \"Preventivo\", \"Média\", 94.6, 82.5, 87.3, \"Efetivo\", #datetime(2026,5,18,0,0,0), \"Controle Owner 06\"},",
+                "            {\"CTRL-022\", \"Controle 022 - Cibernético\", \"Cibernético\", \"Preventivo\", \"Alta\", 88.5, 71.5, 78.3, \"Parcial\", #datetime(2026,3,5,0,0,0), \"Controle Owner 15\"},",
+                "            {\"CTRL-023\", \"Controle 023 - Operacional\", \"Operacional\", \"Detectivo\", \"Média\", 96.5, 93.7, 94.8, \"Efetivo\", #datetime(2026,5,30,0,0,0), \"Controle Owner 07\"},",
+                "            {\"CTRL-024\", \"Controle 024 - Tecnologia & Resiliência\", \"Tecnologia & Resiliência\", \"Corretivo\", \"Média\", 89.2, 74.3, 80.3, \"Parcial\", #datetime(2026,7,6,0,0,0), \"Controle Owner 11\"},",
+                "            {\"CTRL-025\", \"Controle 025 - Cibernético\", \"Cibernético\", \"Detectivo\", \"Média\", 100.0, 80.2, 88.1, \"Efetivo\", #datetime(2026,4,6,0,0,0), \"Controle Owner 07\"},",
+                "            {\"CTRL-026\", \"Controle 026 - Cibernético\", \"Cibernético\", \"Preventivo\", \"Baixa\", 92.1, 72.6, 80.4, \"Parcial\", #datetime(2026,4,3,0,0,0), \"Controle Owner 01\"},",
+                "            {\"CTRL-027\", \"Controle 027 - Continuidade\", \"Continuidade\", \"Preventivo\", \"Baixa\", 74.5, 67.0, 70.0, \"Parcial\", #datetime(2026,5,11,0,0,0), \"Controle Owner 07\"},",
+                "            {\"CTRL-028\", \"Controle 028 - Operacional\", \"Operacional\", \"Corretivo\", \"Média\", 85.6, 76.3, 80.0, \"Parcial\", #datetime(2026,2,12,0,0,0), \"Controle Owner 02\"},",
+                "            {\"CTRL-029\", \"Controle 029 - Terceiros\", \"Terceiros\", \"Detectivo\", \"Média\", 96.8, 77.3, 85.1, \"Efetivo\", #datetime(2026,7,28,0,0,0), \"Controle Owner 06\"},",
+                "            {\"CTRL-030\", \"Controle 030 - Continuidade\", \"Continuidade\", \"Corretivo\", \"Alta\", 80.6, 84.6, 83.0, \"Parcial\", #datetime(2026,2,22,0,0,0), \"Controle Owner 01\"},",
+                "            {\"CTRL-031\", \"Controle 031 - Terceiros\", \"Terceiros\", \"Preventivo\", \"Média\", 86.2, 96.4, 92.3, \"Efetivo\", #datetime(2026,2,2,0,0,0), \"Controle Owner 13\"},",
+                "            {\"CTRL-032\", \"Controle 032 - Compliance & Controles\", \"Compliance & Controles\", \"Corretivo\", \"Baixa\", 75.6, 81.3, 79.0, \"Parcial\", #datetime(2026,7,18,0,0,0), \"Controle Owner 11\"},",
+                "            {\"CTRL-033\", \"Controle 033 - Compliance & Controles\", \"Compliance & Controles\", \"Detectivo\", \"Alta\", 91.2, 96.1, 94.1, \"Efetivo\", #datetime(2026,7,26,0,0,0), \"Controle Owner 04\"},",
+                "            {\"CTRL-034\", \"Controle 034 - Operacional\", \"Operacional\", \"Preventivo\", \"Baixa\", 86.3, 100.0, 94.5, \"Efetivo\", #datetime(2026,4,28,0,0,0), \"Controle Owner 04\"},",
+                "            {\"CTRL-035\", \"Controle 035 - Tecnologia & Resiliência\", \"Tecnologia & Resiliência\", \"Detectivo\", \"Alta\", 97.2, 68.1, 79.8, \"Parcial\", #datetime(2026,7,18,0,0,0), \"Controle Owner 02\"},",
+                "            {\"CTRL-036\", \"Controle 036 - Cibernético\", \"Cibernético\", \"Detectivo\", \"Baixa\", 84.0, 100.0, 93.6, \"Efetivo\", #datetime(2026,4,27,0,0,0), \"Controle Owner 12\"},",
+                "            {\"CTRL-037\", \"Controle 037 - Continuidade\", \"Continuidade\", \"Detectivo\", \"Alta\", 82.9, 85.2, 84.3, \"Parcial\", #datetime(2026,5,26,0,0,0), \"Controle Owner 10\"},",
+                "            {\"CTRL-038\", \"Controle 038 - Operacional\", \"Operacional\", \"Preventivo\", \"Alta\", 100.0, 94.0, 96.4, \"Efetivo\", #datetime(2026,4,6,0,0,0), \"Controle Owner 14\"},",
+                "            {\"CTRL-039\", \"Controle 039 - Terceiros\", \"Terceiros\", \"Preventivo\", \"Média\", 81.9, 82.6, 82.3, \"Parcial\", #datetime(2026,3,12,0,0,0), \"Controle Owner 11\"},",
+                "            {\"CTRL-040\", \"Controle 040 - Tecnologia & Resiliência\", \"Tecnologia & Resiliência\", \"Detectivo\", \"Alta\", 81.1, 95.4, 89.7, \"Efetivo\", #datetime(2026,5,31,0,0,0), \"Controle Owner 04\"},",
+                "            {\"CTRL-041\", \"Controle 041 - Operacional\", \"Operacional\", \"Preventivo\", \"Alta\", 79.3, 95.8, 89.2, \"Efetivo\", #datetime(2026,4,30,0,0,0), \"Controle Owner 02\"},",
+                "            {\"CTRL-042\", \"Controle 042 - Continuidade\", \"Continuidade\", \"Preventivo\", \"Alta\", 76.5, 69.7, 72.4, \"Parcial\", #datetime(2026,7,6,0,0,0), \"Controle Owner 15\"},",
+                "            {\"CTRL-043\", \"Controle 043 - Dados & Modelos\", \"Dados & Modelos\", \"Detectivo\", \"Baixa\", 83.2, 68.2, 74.2, \"Parcial\", #datetime(2026,4,18,0,0,0), \"Controle Owner 12\"},",
+                "            {\"CTRL-044\", \"Controle 044 - Operacional\", \"Operacional\", \"Preventivo\", \"Baixa\", 82.3, 87.9, 85.6, \"Efetivo\", #datetime(2026,3,26,0,0,0), \"Controle Owner 01\"},",
+                "            {\"CTRL-045\", \"Controle 045 - Compliance & Controles\", \"Compliance & Controles\", \"Detectivo\", \"Média\", 88.1, 85.3, 86.4, \"Efetivo\", #datetime(2026,6,29,0,0,0), \"Controle Owner 12\"},",
+                "            {\"CTRL-046\", \"Controle 046 - Terceiros\", \"Terceiros\", \"Detectivo\", \"Média\", 83.4, 88.7, 86.6, \"Efetivo\", #datetime(2026,2,28,0,0,0), \"Controle Owner 06\"},",
+                "            {\"CTRL-047\", \"Controle 047 - Compliance & Controles\", \"Compliance & Controles\", \"Corretivo\", \"Baixa\", 74.8, 86.1, 81.6, \"Parcial\", #datetime(2026,5,25,0,0,0), \"Controle Owner 11\"},",
+                "            {\"CTRL-048\", \"Controle 048 - Compliance & Controles\", \"Compliance & Controles\", \"Detectivo\", \"Média\", 93.3, 64.9, 76.2, \"Parcial\", #datetime(2026,3,18,0,0,0), \"Controle Owner 12\"},",
+                "            {\"CTRL-049\", \"Controle 049 - Operacional\", \"Operacional\", \"Corretivo\", \"Alta\", 83.9, 87.0, 85.8, \"Efetivo\", #datetime(2026,5,25,0,0,0), \"Controle Owner 12\"},",
+                "            {\"CTRL-050\", \"Controle 050 - Cibernético\", \"Cibernético\", \"Preventivo\", \"Média\", 86.1, 85.8, 85.9, \"Efetivo\", #datetime(2026,2,28,0,0,0), \"Controle Owner 06\"},",
+                "            {\"CTRL-051\", \"Controle 051 - Continuidade\", \"Continuidade\", \"Corretivo\", \"Média\", 98.4, 81.6, 88.3, \"Efetivo\", #datetime(2026,2,21,0,0,0), \"Controle Owner 10\"},",
+                "            {\"CTRL-052\", \"Controle 052 - Dados & Modelos\", \"Dados & Modelos\", \"Detectivo\", \"Média\", 85.4, 71.1, 76.8, \"Parcial\", #datetime(2026,2,22,0,0,0), \"Controle Owner 12\"},",
+                "            {\"CTRL-053\", \"Controle 053 - Terceiros\", \"Terceiros\", \"Detectivo\", \"Baixa\", 71.0, 82.9, 78.1, \"Parcial\", #datetime(2026,6,21,0,0,0), \"Controle Owner 08\"},",
+                "            {\"CTRL-054\", \"Controle 054 - Compliance & Controles\", \"Compliance & Controles\", \"Corretivo\", \"Média\", 81.4, 66.9, 72.7, \"Parcial\", #datetime(2026,7,9,0,0,0), \"Controle Owner 02\"},",
+                "            {\"CTRL-055\", \"Controle 055 - Tecnologia & Resiliência\", \"Tecnologia & Resiliência\", \"Detectivo\", \"Alta\", 87.7, 66.0, 74.7, \"Parcial\", #datetime(2026,2,26,0,0,0), \"Controle Owner 02\"},",
+                "            {\"CTRL-056\", \"Controle 056 - Continuidade\", \"Continuidade\", \"Detectivo\", \"Alta\", 87.1, 80.7, 83.3, \"Parcial\", #datetime(2026,6,11,0,0,0), \"Controle Owner 04\"},",
+                "            {\"CTRL-057\", \"Controle 057 - Cibernético\", \"Cibernético\", \"Preventivo\", \"Alta\", 80.1, 70.0, 74.0, \"Parcial\", #datetime(2026,7,26,0,0,0), \"Controle Owner 07\"},",
+                "            {\"CTRL-058\", \"Controle 058 - Compliance & Controles\", \"Compliance & Controles\", \"Detectivo\", \"Alta\", 100.0, 63.4, 78.0, \"Parcial\", #datetime(2026,6,5,0,0,0), \"Controle Owner 08\"},",
+                "            {\"CTRL-059\", \"Controle 059 - Continuidade\", \"Continuidade\", \"Corretivo\", \"Média\", 75.6, 69.1, 71.7, \"Parcial\", #datetime(2026,6,4,0,0,0), \"Controle Owner 10\"},",
+                "            {\"CTRL-060\", \"Controle 060 - Terceiros\", \"Terceiros\", \"Preventivo\", \"Alta\", 94.6, 69.6, 79.6, \"Parcial\", #datetime(2026,3,19,0,0,0), \"Controle Owner 10\"}",
+                "        })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Mitigation Actions",
+        "columns": [
+          {
+            "name": "action_id",
+            "dataType": "string",
+            "sourceColumn": "action_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "domain",
+            "dataType": "string",
+            "sourceColumn": "domain",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "action",
+            "dataType": "string",
+            "sourceColumn": "action",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "criticality",
+            "dataType": "string",
+            "sourceColumn": "criticality",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "owner",
+            "dataType": "string",
+            "sourceColumn": "owner",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "due_date",
+            "dataType": "dateTime",
+            "sourceColumn": "due_date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "progress",
+            "dataType": "int64",
+            "sourceColumn": "progress",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "overdue",
+            "dataType": "boolean",
+            "sourceColumn": "overdue",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "expected_risk_reduction",
+            "dataType": "int64",
+            "sourceColumn": "expected_risk_reduction",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Mitigation Actions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [action_id = type text, domain = type text, action = type text, criticality = type text, owner = type text, due_date = type datetime, status = type text, progress = Int64.Type, overdue = type logical, expected_risk_reduction = Int64.Type],",
+                "        {",
+                "            {\"ACT-001\", \"Dados & Modelos\", \"Ação de mitigação 001\", \"Média\", \"Action Owner 08\", #datetime(2026,7,30,0,0,0), \"Em andamento\", 32, true, 11},",
+                "            {\"ACT-002\", \"Compliance & Controles\", \"Ação de mitigação 002\", \"Média\", \"Action Owner 16\", #datetime(2026,8,26,0,0,0), \"Concluída\", 100, false, 19},",
+                "            {\"ACT-003\", \"Continuidade\", \"Ação de mitigação 003\", \"Crítica\", \"Action Owner 13\", #datetime(2026,10,7,0,0,0), \"Em andamento\", 46, false, 8},",
+                "            {\"ACT-004\", \"Dados & Modelos\", \"Ação de mitigação 004\", \"Média\", \"Action Owner 12\", #datetime(2026,8,7,0,0,0), \"Em andamento\", 56, true, 5},",
+                "            {\"ACT-005\", \"Tecnologia & Resiliência\", \"Ação de mitigação 005\", \"Média\", \"Action Owner 07\", #datetime(2026,10,20,0,0,0), \"Não iniciada\", 14, false, 16},",
+                "            {\"ACT-006\", \"Operacional\", \"Ação de mitigação 006\", \"Média\", \"Action Owner 05\", #datetime(2026,11,12,0,0,0), \"Não iniciada\", 4, false, 17},",
+                "            {\"ACT-007\", \"Dados & Modelos\", \"Ação de mitigação 007\", \"Crítica\", \"Action Owner 02\", #datetime(2026,11,12,0,0,0), \"Não iniciada\", 1, false, 27},",
+                "            {\"ACT-008\", \"Operacional\", \"Ação de mitigação 008\", \"Alta\", \"Action Owner 09\", #datetime(2026,9,5,0,0,0), \"Bloqueada\", 12, false, 30},",
+                "            {\"ACT-009\", \"Continuidade\", \"Ação de mitigação 009\", \"Média\", \"Action Owner 15\", #datetime(2026,10,8,0,0,0), \"Bloqueada\", 6, false, 20},",
+                "            {\"ACT-010\", \"Governança de Riscos\", \"Ação de mitigação 010\", \"Média\", \"Action Owner 16\", #datetime(2026,8,11,0,0,0), \"Não iniciada\", 3, true, 31},",
+                "            {\"ACT-011\", \"Continuidade\", \"Ação de mitigação 011\", \"Média\", \"Action Owner 11\", #datetime(2026,9,24,0,0,0), \"Não iniciada\", 5, false, 13},",
+                "            {\"ACT-012\", \"Terceiros\", \"Ação de mitigação 012\", \"Média\", \"Action Owner 15\", #datetime(2026,8,7,0,0,0), \"Bloqueada\", 4, true, 30},",
+                "            {\"ACT-013\", \"Cibernético\", \"Ação de mitigação 013\", \"Média\", \"Action Owner 11\", #datetime(2026,11,8,0,0,0), \"Em andamento\", 26, false, 15},",
+                "            {\"ACT-014\", \"Cibernético\", \"Ação de mitigação 014\", \"Alta\", \"Action Owner 10\", #datetime(2026,9,23,0,0,0), \"Não iniciada\", 10, false, 16},",
+                "            {\"ACT-015\", \"Tecnologia & Resiliência\", \"Ação de mitigação 015\", \"Crítica\", \"Action Owner 16\", #datetime(2026,9,19,0,0,0), \"Não iniciada\", 2, false, 29},",
+                "            {\"ACT-016\", \"Tecnologia & Resiliência\", \"Ação de mitigação 016\", \"Alta\", \"Action Owner 18\", #datetime(2026,11,4,0,0,0), \"Concluída\", 100, false, 32},",
+                "            {\"ACT-017\", \"Governança de Riscos\", \"Ação de mitigação 017\", \"Alta\", \"Action Owner 06\", #datetime(2026,7,6,0,0,0), \"Concluída\", 100, false, 9},",
+                "            {\"ACT-018\", \"Cibernético\", \"Ação de mitigação 018\", \"Média\", \"Action Owner 07\", #datetime(2026,8,22,0,0,0), \"Concluída\", 100, false, 30},",
+                "            {\"ACT-019\", \"Terceiros\", \"Ação de mitigação 019\", \"Crítica\", \"Action Owner 16\", #datetime(2026,9,7,0,0,0), \"Concluída\", 100, false, 6},",
+                "            {\"ACT-020\", \"Terceiros\", \"Ação de mitigação 020\", \"Média\", \"Action Owner 15\", #datetime(2026,8,2,0,0,0), \"Em andamento\", 22, true, 18},",
+                "            {\"ACT-021\", \"Continuidade\", \"Ação de mitigação 021\", \"Média\", \"Action Owner 11\", #datetime(2026,7,24,0,0,0), \"Não iniciada\", 15, true, 24},",
+                "            {\"ACT-022\", \"Continuidade\", \"Ação de mitigação 022\", \"Média\", \"Action Owner 13\", #datetime(2026,8,21,0,0,0), \"Não iniciada\", 2, false, 10},",
+                "            {\"ACT-023\", \"Governança de Riscos\", \"Ação de mitigação 023\", \"Alta\", \"Action Owner 11\", #datetime(2026,8,4,0,0,0), \"Em andamento\", 33, true, 23},",
+                "            {\"ACT-024\", \"Continuidade\", \"Ação de mitigação 024\", \"Média\", \"Action Owner 18\", #datetime(2026,7,23,0,0,0), \"Não iniciada\", 14, true, 16},",
+                "            {\"ACT-025\", \"Governança de Riscos\", \"Ação de mitigação 025\", \"Alta\", \"Action Owner 19\", #datetime(2026,8,21,0,0,0), \"Concluída\", 100, false, 13},",
+                "            {\"ACT-026\", \"Cibernético\", \"Ação de mitigação 026\", \"Alta\", \"Action Owner 14\", #datetime(2026,9,4,0,0,0), \"Concluída\", 100, false, 5},",
+                "            {\"ACT-027\", \"Continuidade\", \"Ação de mitigação 027\", \"Alta\", \"Action Owner 16\", #datetime(2026,8,9,0,0,0), \"Em andamento\", 49, true, 21},",
+                "            {\"ACT-028\", \"Terceiros\", \"Ação de mitigação 028\", \"Média\", \"Action Owner 12\", #datetime(2026,8,24,0,0,0), \"Em andamento\", 36, false, 5},",
+                "            {\"ACT-029\", \"Compliance & Controles\", \"Ação de mitigação 029\", \"Média\", \"Action Owner 13\", #datetime(2026,10,1,0,0,0), \"Concluída\", 100, false, 35},",
+                "            {\"ACT-030\", \"Governança de Riscos\", \"Ação de mitigação 030\", \"Alta\", \"Action Owner 06\", #datetime(2026,8,31,0,0,0), \"Em andamento\", 64, false, 20},",
+                "            {\"ACT-031\", \"Cibernético\", \"Ação de mitigação 031\", \"Alta\", \"Action Owner 10\", #datetime(2026,10,11,0,0,0), \"Em andamento\", 31, false, 30},",
+                "            {\"ACT-032\", \"Cibernético\", \"Ação de mitigação 032\", \"Alta\", \"Action Owner 09\", #datetime(2026,9,10,0,0,0), \"Concluída\", 100, false, 30},",
+                "            {\"ACT-033\", \"Compliance & Controles\", \"Ação de mitigação 033\", \"Média\", \"Action Owner 04\", #datetime(2026,8,4,0,0,0), \"Em andamento\", 51, true, 33},",
+                "            {\"ACT-034\", \"Cibernético\", \"Ação de mitigação 034\", \"Alta\", \"Action Owner 01\", #datetime(2026,10,20,0,0,0), \"Em andamento\", 55, false, 12},",
+                "            {\"ACT-035\", \"Cibernético\", \"Ação de mitigação 035\", \"Alta\", \"Action Owner 18\", #datetime(2026,10,8,0,0,0), \"Em andamento\", 82, false, 27},",
+                "            {\"ACT-036\", \"Governança de Riscos\", \"Ação de mitigação 036\", \"Média\", \"Action Owner 02\", #datetime(2026,8,4,0,0,0), \"Em andamento\", 73, true, 32},",
+                "            {\"ACT-037\", \"Tecnologia & Resiliência\", \"Ação de mitigação 037\", \"Alta\", \"Action Owner 03\", #datetime(2026,8,16,0,0,0), \"Não iniciada\", 15, true, 9},",
+                "            {\"ACT-038\", \"Continuidade\", \"Ação de mitigação 038\", \"Alta\", \"Action Owner 12\", #datetime(2026,10,25,0,0,0), \"Em andamento\", 81, false, 27},",
+                "            {\"ACT-039\", \"Operacional\", \"Ação de mitigação 039\", \"Crítica\", \"Action Owner 16\", #datetime(2026,11,8,0,0,0), \"Em andamento\", 54, false, 24},",
+                "            {\"ACT-040\", \"Operacional\", \"Ação de mitigação 040\", \"Média\", \"Action Owner 01\", #datetime(2026,7,4,0,0,0), \"Concluída\", 100, false, 7},",
+                "            {\"ACT-041\", \"Dados & Modelos\", \"Ação de mitigação 041\", \"Média\", \"Action Owner 13\", #datetime(2026,9,3,0,0,0), \"Não iniciada\", 2, false, 13},",
+                "            {\"ACT-042\", \"Terceiros\", \"Ação de mitigação 042\", \"Média\", \"Action Owner 19\", #datetime(2026,11,1,0,0,0), \"Em andamento\", 63, false, 20},",
+                "            {\"ACT-043\", \"Cibernético\", \"Ação de mitigação 043\", \"Alta\", \"Action Owner 17\", #datetime(2026,10,2,0,0,0), \"Bloqueada\", 4, false, 6},",
+                "            {\"ACT-044\", \"Compliance & Controles\", \"Ação de mitigação 044\", \"Média\", \"Action Owner 08\", #datetime(2026,10,9,0,0,0), \"Concluída\", 100, false, 17},",
+                "            {\"ACT-045\", \"Tecnologia & Resiliência\", \"Ação de mitigação 045\", \"Alta\", \"Action Owner 20\", #datetime(2026,8,13,0,0,0), \"Em andamento\", 89, true, 27},",
+                "            {\"ACT-046\", \"Continuidade\", \"Ação de mitigação 046\", \"Média\", \"Action Owner 15\", #datetime(2026,8,15,0,0,0), \"Não iniciada\", 7, true, 17},",
+                "            {\"ACT-047\", \"Continuidade\", \"Ação de mitigação 047\", \"Alta\", \"Action Owner 13\", #datetime(2026,7,20,0,0,0), \"Em andamento\", 90, true, 25},",
+                "            {\"ACT-048\", \"Cibernético\", \"Ação de mitigação 048\", \"Alta\", \"Action Owner 08\", #datetime(2026,10,28,0,0,0), \"Bloqueada\", 12, false, 24},",
+                "            {\"ACT-049\", \"Dados & Modelos\", \"Ação de mitigação 049\", \"Média\", \"Action Owner 08\", #datetime(2026,11,4,0,0,0), \"Concluída\", 100, false, 35},",
+                "            {\"ACT-050\", \"Cibernético\", \"Ação de mitigação 050\", \"Alta\", \"Action Owner 05\", #datetime(2026,9,22,0,0,0), \"Em andamento\", 37, false, 35},",
+                "            {\"ACT-051\", \"Continuidade\", \"Ação de mitigação 051\", \"Alta\", \"Action Owner 17\", #datetime(2026,8,8,0,0,0), \"Em andamento\", 54, true, 19},",
+                "            {\"ACT-052\", \"Terceiros\", \"Ação de mitigação 052\", \"Média\", \"Action Owner 19\", #datetime(2026,10,27,0,0,0), \"Concluída\", 100, false, 18},",
+                "            {\"ACT-053\", \"Dados & Modelos\", \"Ação de mitigação 053\", \"Alta\", \"Action Owner 08\", #datetime(2026,11,9,0,0,0), \"Não iniciada\", 6, false, 7},",
+                "            {\"ACT-054\", \"Tecnologia & Resiliência\", \"Ação de mitigação 054\", \"Alta\", \"Action Owner 13\", #datetime(2026,10,5,0,0,0), \"Não iniciada\", 13, false, 35},",
+                "            {\"ACT-055\", \"Terceiros\", \"Ação de mitigação 055\", \"Média\", \"Action Owner 11\", #datetime(2026,7,17,0,0,0), \"Em andamento\", 84, true, 10},",
+                "            {\"ACT-056\", \"Continuidade\", \"Ação de mitigação 056\", \"Crítica\", \"Action Owner 05\", #datetime(2026,9,8,0,0,0), \"Bloqueada\", 9, false, 32},",
+                "            {\"ACT-057\", \"Dados & Modelos\", \"Ação de mitigação 057\", \"Crítica\", \"Action Owner 19\", #datetime(2026,8,10,0,0,0), \"Não iniciada\", 5, true, 26},",
+                "            {\"ACT-058\", \"Cibernético\", \"Ação de mitigação 058\", \"Alta\", \"Action Owner 20\", #datetime(2026,9,22,0,0,0), \"Em andamento\", 30, false, 5},",
+                "            {\"ACT-059\", \"Compliance & Controles\", \"Ação de mitigação 059\", \"Média\", \"Action Owner 17\", #datetime(2026,10,26,0,0,0), \"Concluída\", 100, false, 34},",
+                "            {\"ACT-060\", \"Compliance & Controles\", \"Ação de mitigação 060\", \"Crítica\", \"Action Owner 17\", #datetime(2026,9,21,0,0,0), \"Concluída\", 100, false, 32},",
+                "            {\"ACT-061\", \"Governança de Riscos\", \"Ação de mitigação 061\", \"Média\", \"Action Owner 01\", #datetime(2026,9,13,0,0,0), \"Em andamento\", 46, false, 21},",
+                "            {\"ACT-062\", \"Governança de Riscos\", \"Ação de mitigação 062\", \"Média\", \"Action Owner 08\", #datetime(2026,7,20,0,0,0), \"Bloqueada\", 11, true, 12},",
+                "            {\"ACT-063\", \"Cibernético\", \"Ação de mitigação 063\", \"Alta\", \"Action Owner 14\", #datetime(2026,7,27,0,0,0), \"Em andamento\", 84, true, 16},",
+                "            {\"ACT-064\", \"Governança de Riscos\", \"Ação de mitigação 064\", \"Alta\", \"Action Owner 02\", #datetime(2026,10,10,0,0,0), \"Em andamento\", 49, false, 14},",
+                "            {\"ACT-065\", \"Cibernético\", \"Ação de mitigação 065\", \"Alta\", \"Action Owner 10\", #datetime(2026,8,2,0,0,0), \"Não iniciada\", 13, true, 14},",
+                "            {\"ACT-066\", \"Tecnologia & Resiliência\", \"Ação de mitigação 066\", \"Alta\", \"Action Owner 05\", #datetime(2026,7,9,0,0,0), \"Em andamento\", 47, true, 26},",
+                "            {\"ACT-067\", \"Tecnologia & Resiliência\", \"Ação de mitigação 067\", \"Média\", \"Action Owner 11\", #datetime(2026,9,24,0,0,0), \"Não iniciada\", 6, false, 24},",
+                "            {\"ACT-068\", \"Tecnologia & Resiliência\", \"Ação de mitigação 068\", \"Média\", \"Action Owner 05\", #datetime(2026,9,29,0,0,0), \"Concluída\", 100, false, 24},",
+                "            {\"ACT-069\", \"Dados & Modelos\", \"Ação de mitigação 069\", \"Média\", \"Action Owner 04\", #datetime(2026,9,22,0,0,0), \"Concluída\", 100, false, 31},",
+                "            {\"ACT-070\", \"Terceiros\", \"Ação de mitigação 070\", \"Alta\", \"Action Owner 12\", #datetime(2026,11,6,0,0,0), \"Não iniciada\", 15, false, 31},",
+                "            {\"ACT-071\", \"Terceiros\", \"Ação de mitigação 071\", \"Média\", \"Action Owner 11\", #datetime(2026,10,6,0,0,0), \"Não iniciada\", 14, false, 8},",
+                "            {\"ACT-072\", \"Governança de Riscos\", \"Ação de mitigação 072\", \"Média\", \"Action Owner 02\", #datetime(2026,9,1,0,0,0), \"Concluída\", 100, false, 10},",
+                "            {\"ACT-073\", \"Dados & Modelos\", \"Ação de mitigação 073\", \"Alta\", \"Action Owner 19\", #datetime(2026,10,7,0,0,0), \"Não iniciada\", 6, false, 6},",
+                "            {\"ACT-074\", \"Operacional\", \"Ação de mitigação 074\", \"Alta\", \"Action Owner 14\", #datetime(2026,8,18,0,0,0), \"Em andamento\", 52, false, 11},",
+                "            {\"ACT-075\", \"Terceiros\", \"Ação de mitigação 075\", \"Alta\", \"Action Owner 07\", #datetime(2026,8,1,0,0,0), \"Em andamento\", 61, true, 24}",
+                "        })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Data Quality",
+        "columns": [
+          {
+            "name": "dataset",
+            "dataType": "string",
+            "sourceColumn": "dataset",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "dimension",
+            "dataType": "string",
+            "sourceColumn": "dimension",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "score",
+            "dataType": "double",
+            "sourceColumn": "score",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "threshold",
+            "dataType": "int64",
+            "sourceColumn": "threshold",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Data Quality",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [dataset = type text, dimension = type text, score = type number, threshold = Int64.Type, status = type text],",
+                "        {",
+                "            {\"risk_events\", \"Completude\", 94.1, 95, \"Atenção\"},",
+                "            {\"risk_events\", \"Validade\", 98.8, 95, \"OK\"},",
+                "            {\"risk_events\", \"Consistência\", 95.9, 95, \"OK\"},",
+                "            {\"risk_events\", \"Unicidade\", 94.3, 95, \"Atenção\"},",
+                "            {\"risk_events\", \"Atualidade\", 97.2, 95, \"OK\"},",
+                "            {\"risk_events\", \"Integridade referencial\", 97.0, 95, \"OK\"},",
+                "            {\"kri_timeseries\", \"Completude\", 94.7, 95, \"Atenção\"},",
+                "            {\"kri_timeseries\", \"Validade\", 96.7, 95, \"OK\"},",
+                "            {\"kri_timeseries\", \"Consistência\", 99.5, 95, \"OK\"},",
+                "            {\"kri_timeseries\", \"Unicidade\", 97.5, 95, \"OK\"},",
+                "            {\"kri_timeseries\", \"Atualidade\", 99.9, 95, \"OK\"},",
+                "            {\"kri_timeseries\", \"Integridade referencial\", 97.3, 95, \"OK\"},",
+                "            {\"risk_register\", \"Completude\", 95.1, 95, \"OK\"},",
+                "            {\"risk_register\", \"Validade\", 99.7, 95, \"OK\"},",
+                "            {\"risk_register\", \"Consistência\", 94.4, 95, \"Atenção\"},",
+                "            {\"risk_register\", \"Unicidade\", 97.8, 95, \"OK\"},",
+                "            {\"risk_register\", \"Atualidade\", 96.1, 95, \"OK\"},",
+                "            {\"risk_register\", \"Integridade referencial\", 96.2, 95, \"OK\"},",
+                "            {\"controls\", \"Completude\", 97.2, 95, \"OK\"},",
+                "            {\"controls\", \"Validade\", 99.5, 95, \"OK\"},",
+                "            {\"controls\", \"Consistência\", 92.4, 95, \"Atenção\"},",
+                "            {\"controls\", \"Unicidade\", 95.3, 95, \"OK\"},",
+                "            {\"controls\", \"Atualidade\", 92.9, 95, \"Atenção\"},",
+                "            {\"controls\", \"Integridade referencial\", 98.1, 95, \"OK\"},",
+                "            {\"mitigation_actions\", \"Completude\", 95.9, 95, \"OK\"},",
+                "            {\"mitigation_actions\", \"Validade\", 97.8, 95, \"OK\"},",
+                "            {\"mitigation_actions\", \"Consistência\", 99.0, 95, \"OK\"},",
+                "            {\"mitigation_actions\", \"Unicidade\", 100.0, 95, \"OK\"},",
+                "            {\"mitigation_actions\", \"Atualidade\", 96.3, 95, \"OK\"},",
+                "            {\"mitigation_actions\", \"Integridade referencial\", 100.0, 95, \"OK\"}",
+                "        })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Decision Queue",
+        "columns": [
+          {
+            "name": "type",
+            "dataType": "string",
+            "sourceColumn": "type",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "id",
+            "dataType": "string",
+            "sourceColumn": "id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "title",
+            "dataType": "string",
+            "sourceColumn": "title",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "domain",
+            "dataType": "string",
+            "sourceColumn": "domain",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "priority",
+            "dataType": "int64",
+            "sourceColumn": "priority",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "signal",
+            "dataType": "string",
+            "sourceColumn": "signal",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "owner",
+            "dataType": "string",
+            "sourceColumn": "owner",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "decision",
+            "dataType": "string",
+            "sourceColumn": "decision",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Decision Queue",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [type = type text, id = type text, title = type text, domain = type text, priority = Int64.Type, signal = type text, owner = type text, decision = type text, status = type text],",
+                "        {",
+                "            {\"KRI\", \"KRI004\", \"Vulnerabilidades críticas vencidas\", \"Cibernético\", 1, \"Vermelho · exposição 71/100\", \"Risco Cibernético\", \"Validar causa-raiz e plano de resposta\", \"Escalar\"},",
+                "            {\"KRI\", \"KRI002\", \"MTTR de incidentes críticos\", \"Tecnologia & Resiliência\", 1, \"Vermelho · exposição 67/100\", \"Risco Operacional\", \"Validar causa-raiz e plano de resposta\", \"Escalar\"},",
+                "            {\"KRI\", \"KRI014\", \"Ações críticas de mitigação vencidas\", \"Governança de Riscos\", 1, \"Vermelho · exposição 67/100\", \"Governança de Riscos\", \"Validar causa-raiz e plano de resposta\", \"Escalar\"},",
+                "            {\"Risco\", \"RISK-013\", \"Limite de apetite excedido\", \"Governança de Riscos\", 1, \"Residual 16 vs apetite 8\", \"Owner 07\", \"Reforçar tratamento, prazo e evidência\", \"Escalar\"},",
+                "            {\"Risco\", \"RISK-010\", \"Teste de contingência incompleto\", \"Continuidade\", 1, \"Residual 15 vs apetite 10\", \"Owner 09\", \"Reforçar tratamento, prazo e evidência\", \"Escalar\"},",
+                "            {\"Risco\", \"RISK-110\", \"Exploração de vulnerabilidade\", \"Cibernético\", 1, \"Residual 15 vs apetite 12\", \"Owner 11\", \"Reforçar tratamento, prazo e evidência\", \"Escalar\"},",
+                "            {\"Ação\", \"ACT-065\", \"Ação de mitigação 065\", \"Cibernético\", 2, \"Vencida · progresso 13%\", \"Action Owner 10\", \"Redefinir prazo, impedimento e accountability\", \"Escalar\"},",
+                "            {\"Ação\", \"ACT-037\", \"Ação de mitigação 037\", \"Tecnologia & Resiliência\", 2, \"Vencida · progresso 15%\", \"Action Owner 03\", \"Redefinir prazo, impedimento e accountability\", \"Escalar\"},",
+                "            {\"Ação\", \"ACT-023\", \"Ação de mitigação 023\", \"Governança de Riscos\", 2, \"Vencida · progresso 33%\", \"Action Owner 11\", \"Redefinir prazo, impedimento e accountability\", \"Escalar\"},",
+                "            {\"Ação\", \"ACT-066\", \"Ação de mitigação 066\", \"Tecnologia & Resiliência\", 2, \"Vencida · progresso 47%\", \"Action Owner 05\", \"Redefinir prazo, impedimento e accountability\", \"Escalar\"},",
+                "            {\"Ação\", \"ACT-027\", \"Ação de mitigação 027\", \"Continuidade\", 2, \"Vencida · progresso 49%\", \"Action Owner 16\", \"Redefinir prazo, impedimento e accountability\", \"Escalar\"},",
+                "            {\"KRI\", \"KRI013\", \"RTO cumprido em testes de continuidade\", \"Continuidade\", 2, \"Âmbar · exposição 46/100\", \"Continuidade de Negócios\", \"Validar causa-raiz e plano de resposta\", \"Monitorar\"}",
+                "        })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Stress Scenarios",
+        "columns": [
+          {
+            "name": "scenario_id",
+            "dataType": "string",
+            "sourceColumn": "scenario_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "scenario",
+            "dataType": "string",
+            "sourceColumn": "scenario",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "domain",
+            "dataType": "string",
+            "sourceColumn": "domain",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "likelihood",
+            "dataType": "int64",
+            "sourceColumn": "likelihood",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "impact",
+            "dataType": "int64",
+            "sourceColumn": "impact",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "inherent_score",
+            "dataType": "int64",
+            "sourceColumn": "inherent_score",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "control_strength",
+            "dataType": "int64",
+            "sourceColumn": "control_strength",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "simulated_impact_mbrl",
+            "dataType": "double",
+            "sourceColumn": "simulated_impact_mbrl",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "primary_mitigation",
+            "dataType": "string",
+            "sourceColumn": "primary_mitigation",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Stress Scenarios",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [scenario_id = type text, scenario = type text, domain = type text, likelihood = Int64.Type, impact = Int64.Type, inherent_score = Int64.Type, control_strength = Int64.Type, simulated_impact_mbrl = type number, primary_mitigation = type text],",
+                "        {",
+                "            {\"SCN-01\", \"Indisponibilidade prolongada de serviço crítico\", \"Tecnologia & Resiliência\", 4, 5, 20, 86, 18.5, \"Redundância + failover + capacidade\"},",
+                "            {\"SCN-02\", \"Ataque cibernético com degradação operacional\", \"Cibernético\", 3, 5, 15, 91, 24.2, \"Zero Trust + patching + resposta coordenada\"},",
+                "            {\"SCN-03\", \"Falha simultânea de terceiro crítico\", \"Terceiros\", 3, 4, 12, 73, 13.8, \"Alternativa de fornecedor + cláusulas de continuidade\"},",
+                "            {\"SCN-04\", \"Pico de volume e exaustão de capacidade\", \"Tecnologia & Resiliência\", 4, 4, 16, 79, 10.4, \"Auto scaling + headroom + teste de carga\"},",
+                "            {\"SCN-05\", \"Falha de integridade/reconciliação de dados\", \"Dados & Modelos\", 3, 4, 12, 82, 9.7, \"Data quality gates + reconciliação automatizada\"}",
+                "        })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Event Domain Summary",
+        "columns": [
+          {
+            "name": "domain",
+            "dataType": "string",
+            "sourceColumn": "domain",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "events",
+            "dataType": "int64",
+            "sourceColumn": "events",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "loss_kbrl",
+            "dataType": "double",
+            "sourceColumn": "loss_kbrl",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "critical",
+            "dataType": "int64",
+            "sourceColumn": "critical",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "avg_days_open",
+            "dataType": "double",
+            "sourceColumn": "avg_days_open",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Event Domain Summary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [domain = type text, events = Int64.Type, loss_kbrl = type number, critical = Int64.Type, avg_days_open = type number],",
+                "        {",
+                "            {\"Tecnologia & Resiliência\", 4488, 75378.7, 187, 14.151292335115864},",
+                "            {\"Operacional\", 3339, 60664.8, 137, 14.162923030847558},",
+                "            {\"Cibernético\", 2538, 45836.9, 104, 15.17218282111899},",
+                "            {\"Terceiros\", 1863, 37353.2, 81, 14.4975845410628},",
+                "            {\"Continuidade\", 2149, 36875.8, 81, 14.667752442996743},",
+                "            {\"Compliance & Controles\", 1770, 33268.3, 66, 14.636723163841808},",
+                "            {\"Dados & Modelos\", 1853, 29033.0, 70, 13.951430113329735}",
+                "        })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Event Root Cause",
+        "columns": [
+          {
+            "name": "root_cause",
+            "dataType": "string",
+            "sourceColumn": "root_cause",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "events",
+            "dataType": "int64",
+            "sourceColumn": "events",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "loss_kbrl",
+            "dataType": "double",
+            "sourceColumn": "loss_kbrl",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "avg_days_open",
+            "dataType": "double",
+            "sourceColumn": "avg_days_open",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "pct",
+            "dataType": "double",
+            "sourceColumn": "pct",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "cum_pct",
+            "dataType": "double",
+            "sourceColumn": "cum_pct",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Event Root Cause",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [root_cause = type text, events = Int64.Type, loss_kbrl = type number, avg_days_open = type number, pct = type number, cum_pct = type number],",
+                "        {",
+                "            {\"Dados\", 1845, 31352.0, 14.917073170731708, 10.25, 10.25},",
+                "            {\"Controle insuficiente\", 1841, 31765.4, 13.994568169473112, 10.227777777777778, 20.477777777777774},",
+                "            {\"Infraestrutura\", 1832, 32531.3, 14.589519650655022, 10.177777777777775, 30.655555555555555},",
+                "            {\"Configuração\", 1808, 31840.9, 14.349557522123892, 10.044444444444444, 40.7},",
+                "            {\"Capacidade\", 1804, 32305.7, 13.041019955654102, 10.022222222222222, 50.72222222222223},",
+                "            {\"Terceiro\", 1804, 31431.8, 16.089246119733925, 10.022222222222222, 60.74444444444445},",
+                "            {\"Mudança\", 1801, 32169.7, 14.484175458078845, 10.005555555555556, 70.75000000000001},",
+                "            {\"Processo\", 1774, 31563.9, 13.201240135287486, 9.855555555555554, 80.60555555555557},",
+                "            {\"Falha humana\", 1749, 33622.1, 14.329902801600914, 9.716666666666669, 90.32222222222224},",
+                "            {\"Software\", 1742, 29827.9, 15.223880597014926, 9.67777777777778, 100.0}",
+                "        })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Dim Domain",
+        "columns": [
+          {
+            "name": "domain",
+            "dataType": "string",
+            "sourceColumn": "domain",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim Domain",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [domain = type text],",
+                "        {",
+                "            {\"Cibernético\"},",
+                "            {\"Compliance & Controles\"},",
+                "            {\"Continuidade\"},",
+                "            {\"Dados & Modelos\"},",
+                "            {\"Governança de Riscos\"},",
+                "            {\"Operacional\"},",
+                "            {\"Tecnologia & Resiliência\"},",
+                "            {\"Terceiros\"}",
+                "        })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Métricas",
+        "columns": [
+          {
+            "name": "metric_key",
+            "dataType": "int64",
+            "sourceColumn": "metric_key",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Métricas",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [metric_key = Int64.Type],",
+                "        {",
+                "            {1}",
+                "        })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total KRIs",
+            "expression": "DISTINCTCOUNT('KRI Catalog'[kri_id])",
+            "formatString": "0"
+          },
+          {
+            "name": "KRIs Vermelhos Atual",
+            "expression": "VAR d = CALCULATE(MAX('KRI Timeseries'[date]), ALL('KRI Timeseries')) RETURN CALCULATE(DISTINCTCOUNT('KRI Timeseries'[kri_id]), 'KRI Timeseries'[date] = d, 'KRI Timeseries'[status] = \"Vermelho\")",
+            "formatString": "0"
+          },
+          {
+            "name": "KRIs Âmbar Atual",
+            "expression": "VAR d = CALCULATE(MAX('KRI Timeseries'[date]), ALL('KRI Timeseries')) RETURN CALCULATE(DISTINCTCOUNT('KRI Timeseries'[kri_id]), 'KRI Timeseries'[date] = d, 'KRI Timeseries'[status] = \"Âmbar\")",
+            "formatString": "0"
+          },
+          {
+            "name": "Exposição KRI Média Atual",
+            "expression": "VAR d = CALCULATE(MAX('KRI Timeseries'[date]), ALL('KRI Timeseries')) RETURN CALCULATE(AVERAGE('KRI Timeseries'[exposure_score]), 'KRI Timeseries'[date] = d)",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Riscos Fora do Apetite",
+            "expression": "CALCULATE(COUNTROWS('Risk Register'), 'Risk Register'[appetite_status] = \"Fora\")",
+            "formatString": "0"
+          },
+          {
+            "name": "Risco Residual Médio",
+            "expression": "AVERAGE('Risk Register'[residual_score])",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Controles Parciais",
+            "expression": "CALCULATE(COUNTROWS('Controls'), 'Controls'[result] = \"Parcial\")",
+            "formatString": "0"
+          },
+          {
+            "name": "Efetividade Média Controles",
+            "expression": "DIVIDE(AVERAGE('Controls'[effectiveness]),100)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Ações Vencidas",
+            "expression": "CALCULATE(COUNTROWS('Mitigation Actions'), 'Mitigation Actions'[overdue] = TRUE())",
+            "formatString": "0"
+          },
+          {
+            "name": "Perda Eventos R$ mi",
+            "expression": "DIVIDE(SUM('Event Domain Summary'[loss_kbrl]),1000)",
+            "formatString": "R$ #,0.0 mi"
+          },
+          {
+            "name": "Eventos Críticos",
+            "expression": "SUM('Event Domain Summary'[critical])",
+            "formatString": "0"
+          },
+          {
+            "name": "Score Data Quality",
+            "expression": "DIVIDE(AVERAGE('Data Quality'[score]),100)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Impacto Stress Máximo R$ mi",
+            "expression": "MAX('Stress Scenarios'[simulated_impact_mbrl])",
+            "formatString": "R$ #,0.0 mi"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "d2c9e6fb-aefc-4429-9866-71bc96ee29ca",
+        "fromTable": "KRI Catalog",
+        "fromColumn": "domain",
+        "toTable": "Dim Domain",
+        "toColumn": "domain",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "a278ea21-2369-46d9-ac88-ef4cf40fb143",
+        "fromTable": "Risk Register",
+        "fromColumn": "domain",
+        "toTable": "Dim Domain",
+        "toColumn": "domain",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "d728f561-44a7-4ee8-8a5a-031d762474a9",
+        "fromTable": "Controls",
+        "fromColumn": "domain",
+        "toTable": "Dim Domain",
+        "toColumn": "domain",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "d42dcd60-5b81-4a6c-93cd-ea2c88fb50f1",
+        "fromTable": "Mitigation Actions",
+        "fromColumn": "domain",
+        "toTable": "Dim Domain",
+        "toColumn": "domain",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "72821fb5-051f-4ad6-bfac-7352eb244d02",
+        "fromTable": "Decision Queue",
+        "fromColumn": "domain",
+        "toTable": "Dim Domain",
+        "toColumn": "domain",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "d2dc8f85-71d5-4826-b018-9debcedcc471",
+        "fromTable": "Stress Scenarios",
+        "fromColumn": "domain",
+        "toTable": "Dim Domain",
+        "toColumn": "domain",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "0320956a-18ac-49dd-98a8-c0c21a76d3a3",
+        "fromTable": "Event Domain Summary",
+        "fromColumn": "domain",
+        "toTable": "Dim Domain",
+        "toColumn": "domain",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "8c42519b-a628-4c0d-b03d-ea5f61374bb9",
+        "fromTable": "KRI Timeseries",
+        "fromColumn": "kri_id",
+        "toTable": "KRI Catalog",
+        "toColumn": "kri_id",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"KRI Catalog\", \"KRI Timeseries\", \"Risk Register\", \"Controls\", \"Mitigation Actions\", \"Data Quality\", \"Decision Queue\", \"Stress Scenarios\", \"Event Domain Summary\", \"Event Root Cause\", \"Dim Domain\", \"Métricas\"]"
+      },
+      {
+        "name": "B3_Case_Disclaimer",
+        "value": "Dados sintéticos para portfólio. Não contém informação interna da B3."
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "f38e0c31048648158572",
+  "position": {
+    "x": 24,
+    "y": 235,
+    "z": 1004,
+    "height": 440,
+    "width": 650,
+    "tabOrder": 1004
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KRI Timeseries"
+                    }
+                  },
+                  "Property": "date"
+                }
+              },
+              "queryRef": "KRI Timeseries.date",
+              "nativeQueryRef": "date"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "KRI Timeseries"
+                        }
+                      },
+                      "Property": "exposure_score"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(KRI Timeseries.exposure_score)",
+              "nativeQueryRef": "Average of exposure_score"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KRI Timeseries"
+                    }
+                  },
+                  "Property": "domain"
+                }
+              },
+              "queryRef": "KRI Timeseries.domain",
+              "nativeQueryRef": "domain"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

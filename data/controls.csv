@@ -1,0 +1,61 @@
+﻿control_id,control,domain,type,criticality,design_score,operating_score,effectiveness,result,last_test,owner
+CTRL-001,Controle 001 - Terceiros,Terceiros,Detectivo,Média,90.4,83.2,86.1,Efetivo,2026-02-20,Controle Owner 09
+CTRL-002,Controle 002 - Tecnologia & Resiliência,Tecnologia & Resiliência,Detectivo,Média,93.3,69.7,79.1,Parcial,2026-03-29,Controle Owner 03
+CTRL-003,Controle 003 - Operacional,Operacional,Corretivo,Média,100.0,86.8,92.1,Efetivo,2026-05-01,Controle Owner 04
+CTRL-004,Controle 004 - Continuidade,Continuidade,Preventivo,Alta,96.2,85.6,89.8,Efetivo,2026-03-17,Controle Owner 14
+CTRL-005,Controle 005 - Cibernético,Cibernético,Preventivo,Baixa,79.3,82.8,81.4,Parcial,2026-02-20,Controle Owner 06
+CTRL-006,Controle 006 - Dados & Modelos,Dados & Modelos,Preventivo,Alta,85.4,81.2,82.9,Parcial,2026-02-09,Controle Owner 01
+CTRL-007,Controle 007 - Continuidade,Continuidade,Preventivo,Média,78.2,88.7,84.5,Parcial,2026-06-09,Controle Owner 04
+CTRL-008,Controle 008 - Tecnologia & Resiliência,Tecnologia & Resiliência,Preventivo,Alta,97.4,70.7,81.4,Parcial,2026-05-27,Controle Owner 03
+CTRL-009,Controle 009 - Terceiros,Terceiros,Detectivo,Alta,91.1,96.6,94.4,Efetivo,2026-02-04,Controle Owner 07
+CTRL-010,Controle 010 - Tecnologia & Resiliência,Tecnologia & Resiliência,Detectivo,Alta,90.1,84.6,86.8,Efetivo,2026-03-05,Controle Owner 15
+CTRL-011,Controle 011 - Cibernético,Cibernético,Corretivo,Baixa,83.3,100.0,93.3,Efetivo,2026-03-26,Controle Owner 12
+CTRL-012,Controle 012 - Continuidade,Continuidade,Detectivo,Média,89.5,74.7,80.6,Parcial,2026-07-09,Controle Owner 11
+CTRL-013,Controle 013 - Continuidade,Continuidade,Corretivo,Alta,89.3,83.3,85.7,Efetivo,2026-03-18,Controle Owner 04
+CTRL-014,Controle 014 - Continuidade,Continuidade,Corretivo,Baixa,97.0,64.3,77.4,Parcial,2026-07-03,Controle Owner 11
+CTRL-015,Controle 015 - Operacional,Operacional,Detectivo,Alta,90.4,72.9,79.9,Parcial,2026-02-03,Controle Owner 14
+CTRL-016,Controle 016 - Dados & Modelos,Dados & Modelos,Preventivo,Média,86.6,83.7,84.8,Parcial,2026-06-18,Controle Owner 05
+CTRL-017,Controle 017 - Operacional,Operacional,Detectivo,Média,84.6,92.7,89.5,Efetivo,2026-07-18,Controle Owner 11
+CTRL-018,Controle 018 - Operacional,Operacional,Corretivo,Alta,92.1,68.7,78.1,Parcial,2026-02-12,Controle Owner 06
+CTRL-019,Controle 019 - Operacional,Operacional,Detectivo,Média,93.5,76.5,83.3,Parcial,2026-03-23,Controle Owner 05
+CTRL-020,Controle 020 - Continuidade,Continuidade,Detectivo,Alta,82.1,73.4,76.9,Parcial,2026-07-25,Controle Owner 11
+CTRL-021,Controle 021 - Terceiros,Terceiros,Preventivo,Média,94.6,82.5,87.3,Efetivo,2026-05-18,Controle Owner 06
+CTRL-022,Controle 022 - Cibernético,Cibernético,Preventivo,Alta,88.5,71.5,78.3,Parcial,2026-03-05,Controle Owner 15
+CTRL-023,Controle 023 - Operacional,Operacional,Detectivo,Média,96.5,93.7,94.8,Efetivo,2026-05-30,Controle Owner 07
+CTRL-024,Controle 024 - Tecnologia & Resiliência,Tecnologia & Resiliência,Corretivo,Média,89.2,74.3,80.3,Parcial,2026-07-06,Controle Owner 11
+CTRL-025,Controle 025 - Cibernético,Cibernético,Detectivo,Média,100.0,80.2,88.1,Efetivo,2026-04-06,Controle Owner 07
+CTRL-026,Controle 026 - Cibernético,Cibernético,Preventivo,Baixa,92.1,72.6,80.4,Parcial,2026-04-03,Controle Owner 01
+CTRL-027,Controle 027 - Continuidade,Continuidade,Preventivo,Baixa,74.5,67.0,70.0,Parcial,2026-05-11,Controle Owner 07
+CTRL-028,Controle 028 - Operacional,Operacional,Corretivo,Média,85.6,76.3,80.0,Parcial,2026-02-12,Controle Owner 02
+CTRL-029,Controle 029 - Terceiros,Terceiros,Detectivo,Média,96.8,77.3,85.1,Efetivo,2026-07-28,Controle Owner 06
+CTRL-030,Controle 030 - Continuidade,Continuidade,Corretivo,Alta,80.6,84.6,83.0,Parcial,2026-02-22,Controle Owner 01
+CTRL-031,Controle 031 - Terceiros,Terceiros,Preventivo,Média,86.2,96.4,92.3,Efetivo,2026-02-02,Controle Owner 13
+CTRL-032,Controle 032 - Compliance & Controles,Compliance & Controles,Corretivo,Baixa,75.6,81.3,79.0,Parcial,2026-07-18,Controle Owner 11
+CTRL-033,Controle 033 - Compliance & Controles,Compliance & Controles,Detectivo,Alta,91.2,96.1,94.1,Efetivo,2026-07-26,Controle Owner 04
+CTRL-034,Controle 034 - Operacional,Operacional,Preventivo,Baixa,86.3,100.0,94.5,Efetivo,2026-04-28,Controle Owner 04
+CTRL-035,Controle 035 - Tecnologia & Resiliência,Tecnologia & Resiliência,Detectivo,Alta,97.2,68.1,79.8,Parcial,2026-07-18,Controle Owner 02
+CTRL-036,Controle 036 - Cibernético,Cibernético,Detectivo,Baixa,84.0,100.0,93.6,Efetivo,2026-04-27,Controle Owner 12
+CTRL-037,Controle 037 - Continuidade,Continuidade,Detectivo,Alta,82.9,85.2,84.3,Parcial,2026-05-26,Controle Owner 10
+CTRL-038,Controle 038 - Operacional,Operacional,Preventivo,Alta,100.0,94.0,96.4,Efetivo,2026-04-06,Controle Owner 14
+CTRL-039,Controle 039 - Terceiros,Terceiros,Preventivo,Média,81.9,82.6,82.3,Parcial,2026-03-12,Controle Owner 11
+CTRL-040,Controle 040 - Tecnologia & Resiliência,Tecnologia & Resiliência,Detectivo,Alta,81.1,95.4,89.7,Efetivo,2026-05-31,Controle Owner 04
+CTRL-041,Controle 041 - Operacional,Operacional,Preventivo,Alta,79.3,95.8,89.2,Efetivo,2026-04-30,Controle Owner 02
+CTRL-042,Controle 042 - Continuidade,Continuidade,Preventivo,Alta,76.5,69.7,72.4,Parcial,2026-07-06,Controle Owner 15
+CTRL-043,Controle 043 - Dados & Modelos,Dados & Modelos,Detectivo,Baixa,83.2,68.2,74.2,Parcial,2026-04-18,Controle Owner 12
+CTRL-044,Controle 044 - Operacional,Operacional,Preventivo,Baixa,82.3,87.9,85.6,Efetivo,2026-03-26,Controle Owner 01
+CTRL-045,Controle 045 - Compliance & Controles,Compliance & Controles,Detectivo,Média,88.1,85.3,86.4,Efetivo,2026-06-29,Controle Owner 12
+CTRL-046,Controle 046 - Terceiros,Terceiros,Detectivo,Média,83.4,88.7,86.6,Efetivo,2026-02-28,Controle Owner 06
+CTRL-047,Controle 047 - Compliance & Controles,Compliance & Controles,Corretivo,Baixa,74.8,86.1,81.6,Parcial,2026-05-25,Controle Owner 11
+CTRL-048,Controle 048 - Compliance & Controles,Compliance & Controles,Detectivo,Média,93.3,64.9,76.2,Parcial,2026-03-18,Controle Owner 12
+CTRL-049,Controle 049 - Operacional,Operacional,Corretivo,Alta,83.9,87.0,85.8,Efetivo,2026-05-25,Controle Owner 12
+CTRL-050,Controle 050 - Cibernético,Cibernético,Preventivo,Média,86.1,85.8,85.9,Efetivo,2026-02-28,Controle Owner 06
+CTRL-051,Controle 051 - Continuidade,Continuidade,Corretivo,Média,98.4,81.6,88.3,Efetivo,2026-02-21,Controle Owner 10
+CTRL-052,Controle 052 - Dados & Modelos,Dados & Modelos,Detectivo,Média,85.4,71.1,76.8,Parcial,2026-02-22,Controle Owner 12
+CTRL-053,Controle 053 - Terceiros,Terceiros,Detectivo,Baixa,71.0,82.9,78.1,Parcial,2026-06-21,Controle Owner 08
+CTRL-054,Controle 054 - Compliance & Controles,Compliance & Controles,Corretivo,Média,81.4,66.9,72.7,Parcial,2026-07-09,Controle Owner 02
+CTRL-055,Controle 055 - Tecnologia & Resiliência,Tecnologia & Resiliência,Detectivo,Alta,87.7,66.0,74.7,Parcial,2026-02-26,Controle Owner 02
+CTRL-056,Controle 056 - Continuidade,Continuidade,Detectivo,Alta,87.1,80.7,83.3,Parcial,2026-06-11,Controle Owner 04
+CTRL-057,Controle 057 - Cibernético,Cibernético,Preventivo,Alta,80.1,70.0,74.0,Parcial,2026-07-26,Controle Owner 07
+CTRL-058,Controle 058 - Compliance & Controles,Compliance & Controles,Detectivo,Alta,100.0,63.4,78.0,Parcial,2026-06-05,Controle Owner 08
+CTRL-059,Controle 059 - Continuidade,Continuidade,Corretivo,Média,75.6,69.1,71.7,Parcial,2026-06-04,Controle Owner 10
+CTRL-060,Controle 060 - Terceiros,Terceiros,Preventivo,Alta,94.6,69.6,79.6,Parcial,2026-03-19,Controle Owner 10

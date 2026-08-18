@@ -1,0 +1,249 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_B3_Risk" targetNamespace="https://b3-risk-intelligence.example/process">
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Participant_1" name="Gestão e Monitoramento de Riscos — AS-IS" processRef="Process_ASIS" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_ASIS" name="Gestão e Monitoramento de Riscos — AS-IS" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_1" name="Áreas de Negócio / 1ª Linha">
+        <bpmn:flowNodeRef>start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>extract</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>local</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>send</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>fix</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_2" name="Dados &amp; Plataforma">
+        <bpmn:flowNodeRef>consolidate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>treat</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_3" name="Riscos Corporativos / Analytics – 2ª Linha">
+        <bpmn:flowNodeRef>validate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>dq</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>kri</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>breach</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>report</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>investigate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>follow</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_4" name="Risk Owners / Lideranças">
+        <bpmn:flowNodeRef>plan</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_5" name="Comitê de Riscos / Governança">
+        <bpmn:flowNodeRef>committee</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="start" name="Ciclo mensal / fechamento" />
+    <bpmn:manualTask id="extract" name="Extrair dados dos sistemas" />
+    <bpmn:manualTask id="local" name="Consolidar controles locais" />
+    <bpmn:manualTask id="send" name="Enviar bases e evidências" />
+    <bpmn:manualTask id="consolidate" name="Consolidar arquivos recebidos" />
+    <bpmn:manualTask id="treat" name="Tratar layout, duplicidades e chaves" />
+    <bpmn:manualTask id="validate" name="Validar completude e consistência" />
+    <bpmn:exclusiveGateway id="dq" name="Dados válidos?" />
+    <bpmn:manualTask id="fix" name="Corrigir / reenviar base" />
+    <bpmn:manualTask id="kri" name="Calcular KRIs e exposição" />
+    <bpmn:exclusiveGateway id="breach" name="Apetite / tolerância excedidos?" />
+    <bpmn:manualTask id="report" name="Atualizar relatório mensal" />
+    <bpmn:userTask id="investigate" name="Investigar causa e solicitar evidências" />
+    <bpmn:userTask id="plan" name="Definir plano de mitigação" />
+    <bpmn:userTask id="committee" name="Deliberar / priorizar no fórum" />
+    <bpmn:manualTask id="follow" name="Acompanhar ações em planilha / e-mail" />
+    <bpmn:endEvent id="end" name="Ciclo encerrado" />
+    <bpmn:sequenceFlow id="f1" sourceRef="start" targetRef="extract" />
+    <bpmn:sequenceFlow id="f2" sourceRef="extract" targetRef="local" />
+    <bpmn:sequenceFlow id="f3" sourceRef="local" targetRef="send" />
+    <bpmn:sequenceFlow id="f4" sourceRef="send" targetRef="consolidate" />
+    <bpmn:sequenceFlow id="f5" sourceRef="consolidate" targetRef="treat" />
+    <bpmn:sequenceFlow id="f6" sourceRef="treat" targetRef="validate" />
+    <bpmn:sequenceFlow id="f7" sourceRef="validate" targetRef="dq" />
+    <bpmn:sequenceFlow id="f8" sourceRef="dq" targetRef="fix" name="Não" />
+    <bpmn:sequenceFlow id="f9" sourceRef="fix" targetRef="consolidate" name="Reenvio" />
+    <bpmn:sequenceFlow id="f10" sourceRef="dq" targetRef="kri" name="Sim" />
+    <bpmn:sequenceFlow id="f11" sourceRef="kri" targetRef="breach" />
+    <bpmn:sequenceFlow id="f12" sourceRef="breach" targetRef="report" name="Não" />
+    <bpmn:sequenceFlow id="f13" sourceRef="breach" targetRef="investigate" name="Sim" />
+    <bpmn:sequenceFlow id="f14" sourceRef="investigate" targetRef="plan" />
+    <bpmn:sequenceFlow id="f15" sourceRef="plan" targetRef="committee" />
+    <bpmn:sequenceFlow id="f16" sourceRef="committee" targetRef="follow" />
+    <bpmn:sequenceFlow id="f17" sourceRef="report" targetRef="follow" />
+    <bpmn:sequenceFlow id="f18" sourceRef="follow" targetRef="end" />
+    <bpmn:dataObject id="DataObject_1" name="Fontes / eventos" />
+    <bpmn:dataObjectReference id="DataRef_1" dataObjectRef="DataObject_1" name="Fontes / eventos" />
+    <bpmn:dataObject id="DataObject_2" name="Bronze / Silver / Gold" />
+    <bpmn:dataObjectReference id="DataRef_2" dataObjectRef="DataObject_2" name="Bronze / Silver / Gold" />
+    <bpmn:dataObject id="DataObject_3" name="Catálogo de KRIs" />
+    <bpmn:dataObjectReference id="DataRef_3" dataObjectRef="DataObject_3" name="Catálogo de KRIs" />
+    <bpmn:dataObject id="DataObject_4" name="Registro de Riscos" />
+    <bpmn:dataObjectReference id="DataRef_4" dataObjectRef="DataObject_4" name="Registro de Riscos" />
+    <bpmn:dataObject id="DataObject_5" name="Planos / Evidências" />
+    <bpmn:dataObjectReference id="DataRef_5" dataObjectRef="DataObject_5" name="Planos / Evidências" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="Participant_1_di" bpmnElement="Participant_1" isHorizontal="true">
+        <dc:Bounds x="40" y="219" width="3520" height="980" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true">
+        <dc:Bounds x="40" y="219" width="3520" height="196" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true">
+        <dc:Bounds x="40" y="415" width="3520" height="196" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true">
+        <dc:Bounds x="40" y="611" width="3520" height="196" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_4_di" bpmnElement="Lane_4" isHorizontal="true">
+        <dc:Bounds x="40" y="807" width="3520" height="196" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_5_di" bpmnElement="Lane_5" isHorizontal="true">
+        <dc:Bounds x="40" y="1003" width="3520" height="196" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start_di" bpmnElement="start">
+        <dc:Bounds x="380" y="317" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="extract_di" bpmnElement="extract">
+        <dc:Bounds x="455" y="270" width="245" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="local_di" bpmnElement="local">
+        <dc:Bounds x="740" y="270" width="245" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="send_di" bpmnElement="send">
+        <dc:Bounds x="1025" y="270" width="245" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="consolidate_di" bpmnElement="consolidate">
+        <dc:Bounds x="1130" y="466" width="250" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="treat_di" bpmnElement="treat">
+        <dc:Bounds x="1430" y="466" width="250" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="validate_di" bpmnElement="validate">
+        <dc:Bounds x="1500" y="662" width="250" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dq_di" bpmnElement="dq">
+        <dc:Bounds x="1777" y="675" width="62" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fix_di" bpmnElement="fix">
+        <dc:Bounds x="1740" y="270" width="250" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="kri_di" bpmnElement="kri">
+        <dc:Bounds x="1930" y="662" width="250" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="breach_di" bpmnElement="breach">
+        <dc:Bounds x="2219" y="675" width="62" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="report_di" bpmnElement="report">
+        <dc:Bounds x="2370" y="625" width="240" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="investigate_di" bpmnElement="investigate">
+        <dc:Bounds x="2370" y="715" width="240" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="plan_di" bpmnElement="plan">
+        <dc:Bounds x="2510" y="858" width="245" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="committee_di" bpmnElement="committee">
+        <dc:Bounds x="2685" y="1054" width="245" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="follow_di" bpmnElement="follow">
+        <dc:Bounds x="2760" y="662" width="245" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_di" bpmnElement="end">
+        <dc:Bounds x="3050" y="681" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
+        <di:waypoint x="405.0" y="342.0" />
+        <di:waypoint x="491.2" y="342.0" />
+        <di:waypoint x="491.2" y="314.0" />
+        <di:waypoint x="577.5" y="314.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2">
+        <di:waypoint x="577.5" y="314.0" />
+        <di:waypoint x="862.5" y="314.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3">
+        <di:waypoint x="862.5" y="314.0" />
+        <di:waypoint x="1147.5" y="314.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4">
+        <di:waypoint x="1147.5" y="314.0" />
+        <di:waypoint x="1201.2" y="314.0" />
+        <di:waypoint x="1201.2" y="510.0" />
+        <di:waypoint x="1255.0" y="510.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5">
+        <di:waypoint x="1255.0" y="510.0" />
+        <di:waypoint x="1555.0" y="510.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f6_di" bpmnElement="f6">
+        <di:waypoint x="1555.0" y="510.0" />
+        <di:waypoint x="1590.0" y="510.0" />
+        <di:waypoint x="1590.0" y="706.0" />
+        <di:waypoint x="1625.0" y="706.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f7_di" bpmnElement="f7">
+        <di:waypoint x="1625.0" y="706.0" />
+        <di:waypoint x="1808.0" y="706.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f8_di" bpmnElement="f8">
+        <di:waypoint x="1808.0" y="706.0" />
+        <di:waypoint x="1836.5" y="706.0" />
+        <di:waypoint x="1836.5" y="314.0" />
+        <di:waypoint x="1865.0" y="314.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f9_di" bpmnElement="f9">
+        <di:waypoint x="1865.0" y="314.0" />
+        <di:waypoint x="1560.0" y="314.0" />
+        <di:waypoint x="1560.0" y="510.0" />
+        <di:waypoint x="1255.0" y="510.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10">
+        <di:waypoint x="1808.0" y="706.0" />
+        <di:waypoint x="2055.0" y="706.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11">
+        <di:waypoint x="2055.0" y="706.0" />
+        <di:waypoint x="2250.0" y="706.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f12_di" bpmnElement="f12">
+        <di:waypoint x="2250.0" y="706.0" />
+        <di:waypoint x="2370.0" y="706.0" />
+        <di:waypoint x="2370.0" y="669.0" />
+        <di:waypoint x="2490.0" y="669.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f13_di" bpmnElement="f13">
+        <di:waypoint x="2250.0" y="706.0" />
+        <di:waypoint x="2370.0" y="706.0" />
+        <di:waypoint x="2370.0" y="759.0" />
+        <di:waypoint x="2490.0" y="759.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f14_di" bpmnElement="f14">
+        <di:waypoint x="2490.0" y="759.0" />
+        <di:waypoint x="2561.2" y="759.0" />
+        <di:waypoint x="2561.2" y="902.0" />
+        <di:waypoint x="2632.5" y="902.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f15_di" bpmnElement="f15">
+        <di:waypoint x="2632.5" y="902.0" />
+        <di:waypoint x="2720.0" y="902.0" />
+        <di:waypoint x="2720.0" y="1098.0" />
+        <di:waypoint x="2807.5" y="1098.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f16_di" bpmnElement="f16">
+        <di:waypoint x="2807.5" y="1098.0" />
+        <di:waypoint x="2845.0" y="1098.0" />
+        <di:waypoint x="2845.0" y="706.0" />
+        <di:waypoint x="2882.5" y="706.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f17_di" bpmnElement="f17">
+        <di:waypoint x="2490.0" y="669.0" />
+        <di:waypoint x="2686.2" y="669.0" />
+        <di:waypoint x="2686.2" y="706.0" />
+        <di:waypoint x="2882.5" y="706.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f18_di" bpmnElement="f18">
+        <di:waypoint x="2882.5" y="706.0" />
+        <di:waypoint x="3075.0" y="706.0" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,6 @@
+﻿scenario_id,scenario,domain,likelihood,impact,inherent_score,control_strength,simulated_impact_mbrl,primary_mitigation
+SCN-01,Indisponibilidade prolongada de serviço crítico,Tecnologia & Resiliência,4,5,20,86,18.5,Redundância + failover + capacidade
+SCN-02,Ataque cibernético com degradação operacional,Cibernético,3,5,15,91,24.2,Zero Trust + patching + resposta coordenada
+SCN-03,Falha simultânea de terceiro crítico,Terceiros,3,4,12,73,13.8,Alternativa de fornecedor + cláusulas de continuidade
+SCN-04,Pico de volume e exaustão de capacidade,Tecnologia & Resiliência,4,4,16,79,10.4,Auto scaling + headroom + teste de carga
+SCN-05,Falha de integridade/reconciliação de dados,Dados & Modelos,3,4,12,82,9.7,Data quality gates + reconciliação automatizada

@@ -1,0 +1,76 @@
+﻿action_id,domain,action,criticality,owner,due_date,status,progress,overdue,expected_risk_reduction
+ACT-001,Dados & Modelos,Ação de mitigação 001,Média,Action Owner 08,2026-07-30,Em andamento,32,True,11
+ACT-002,Compliance & Controles,Ação de mitigação 002,Média,Action Owner 16,2026-08-26,Concluída,100,False,19
+ACT-003,Continuidade,Ação de mitigação 003,Crítica,Action Owner 13,2026-10-07,Em andamento,46,False,8
+ACT-004,Dados & Modelos,Ação de mitigação 004,Média,Action Owner 12,2026-08-07,Em andamento,56,True,5
+ACT-005,Tecnologia & Resiliência,Ação de mitigação 005,Média,Action Owner 07,2026-10-20,Não iniciada,14,False,16
+ACT-006,Operacional,Ação de mitigação 006,Média,Action Owner 05,2026-11-12,Não iniciada,4,False,17
+ACT-007,Dados & Modelos,Ação de mitigação 007,Crítica,Action Owner 02,2026-11-12,Não iniciada,1,False,27
+ACT-008,Operacional,Ação de mitigação 008,Alta,Action Owner 09,2026-09-05,Bloqueada,12,False,30
+ACT-009,Continuidade,Ação de mitigação 009,Média,Action Owner 15,2026-10-08,Bloqueada,6,False,20
+ACT-010,Governança de Riscos,Ação de mitigação 010,Média,Action Owner 16,2026-08-11,Não iniciada,3,True,31
+ACT-011,Continuidade,Ação de mitigação 011,Média,Action Owner 11,2026-09-24,Não iniciada,5,False,13
+ACT-012,Terceiros,Ação de mitigação 012,Média,Action Owner 15,2026-08-07,Bloqueada,4,True,30
+ACT-013,Cibernético,Ação de mitigação 013,Média,Action Owner 11,2026-11-08,Em andamento,26,False,15
+ACT-014,Cibernético,Ação de mitigação 014,Alta,Action Owner 10,2026-09-23,Não iniciada,10,False,16
+ACT-015,Tecnologia & Resiliência,Ação de mitigação 015,Crítica,Action Owner 16,2026-09-19,Não iniciada,2,False,29
+ACT-016,Tecnologia & Resiliência,Ação de mitigação 016,Alta,Action Owner 18,2026-11-04,Concluída,100,False,32
+ACT-017,Governança de Riscos,Ação de mitigação 017,Alta,Action Owner 06,2026-07-06,Concluída,100,False,9
+ACT-018,Cibernético,Ação de mitigação 018,Média,Action Owner 07,2026-08-22,Concluída,100,False,30
+ACT-019,Terceiros,Ação de mitigação 019,Crítica,Action Owner 16,2026-09-07,Concluída,100,False,6
+ACT-020,Terceiros,Ação de mitigação 020,Média,Action Owner 15,2026-08-02,Em andamento,22,True,18
+ACT-021,Continuidade,Ação de mitigação 021,Média,Action Owner 11,2026-07-24,Não iniciada,15,True,24
+ACT-022,Continuidade,Ação de mitigação 022,Média,Action Owner 13,2026-08-21,Não iniciada,2,False,10
+ACT-023,Governança de Riscos,Ação de mitigação 023,Alta,Action Owner 11,2026-08-04,Em andamento,33,True,23
+ACT-024,Continuidade,Ação de mitigação 024,Média,Action Owner 18,2026-07-23,Não iniciada,14,True,16
+ACT-025,Governança de Riscos,Ação de mitigação 025,Alta,Action Owner 19,2026-08-21,Concluída,100,False,13
+ACT-026,Cibernético,Ação de mitigação 026,Alta,Action Owner 14,2026-09-04,Concluída,100,False,5
+ACT-027,Continuidade,Ação de mitigação 027,Alta,Action Owner 16,2026-08-09,Em andamento,49,True,21
+ACT-028,Terceiros,Ação de mitigação 028,Média,Action Owner 12,2026-08-24,Em andamento,36,False,5
+ACT-029,Compliance & Controles,Ação de mitigação 029,Média,Action Owner 13,2026-10-01,Concluída,100,False,35
+ACT-030,Governança de Riscos,Ação de mitigação 030,Alta,Action Owner 06,2026-08-31,Em andamento,64,False,20
+ACT-031,Cibernético,Ação de mitigação 031,Alta,Action Owner 10,2026-10-11,Em andamento,31,False,30
+ACT-032,Cibernético,Ação de mitigação 032,Alta,Action Owner 09,2026-09-10,Concluída,100,False,30
+ACT-033,Compliance & Controles,Ação de mitigação 033,Média,Action Owner 04,2026-08-04,Em andamento,51,True,33
+ACT-034,Cibernético,Ação de mitigação 034,Alta,Action Owner 01,2026-10-20,Em andamento,55,False,12
+ACT-035,Cibernético,Ação de mitigação 035,Alta,Action Owner 18,2026-10-08,Em andamento,82,False,27
+ACT-036,Governança de Riscos,Ação de mitigação 036,Média,Action Owner 02,2026-08-04,Em andamento,73,True,32
+ACT-037,Tecnologia & Resiliência,Ação de mitigação 037,Alta,Action Owner 03,2026-08-16,Não iniciada,15,True,9
+ACT-038,Continuidade,Ação de mitigação 038,Alta,Action Owner 12,2026-10-25,Em andamento,81,False,27
+ACT-039,Operacional,Ação de mitigação 039,Crítica,Action Owner 16,2026-11-08,Em andamento,54,False,24
+ACT-040,Operacional,Ação de mitigação 040,Média,Action Owner 01,2026-07-04,Concluída,100,False,7
+ACT-041,Dados & Modelos,Ação de mitigação 041,Média,Action Owner 13,2026-09-03,Não iniciada,2,False,13
+ACT-042,Terceiros,Ação de mitigação 042,Média,Action Owner 19,2026-11-01,Em andamento,63,False,20
+ACT-043,Cibernético,Ação de mitigação 043,Alta,Action Owner 17,2026-10-02,Bloqueada,4,False,6
+ACT-044,Compliance & Controles,Ação de mitigação 044,Média,Action Owner 08,2026-10-09,Concluída,100,False,17
+ACT-045,Tecnologia & Resiliência,Ação de mitigação 045,Alta,Action Owner 20,2026-08-13,Em andamento,89,True,27
+ACT-046,Continuidade,Ação de mitigação 046,Média,Action Owner 15,2026-08-15,Não iniciada,7,True,17
+ACT-047,Continuidade,Ação de mitigação 047,Alta,Action Owner 13,2026-07-20,Em andamento,90,True,25
+ACT-048,Cibernético,Ação de mitigação 048,Alta,Action Owner 08,2026-10-28,Bloqueada,12,False,24
+ACT-049,Dados & Modelos,Ação de mitigação 049,Média,Action Owner 08,2026-11-04,Concluída,100,False,35
+ACT-050,Cibernético,Ação de mitigação 050,Alta,Action Owner 05,2026-09-22,Em andamento,37,False,35
+ACT-051,Continuidade,Ação de mitigação 051,Alta,Action Owner 17,2026-08-08,Em andamento,54,True,19
+ACT-052,Terceiros,Ação de mitigação 052,Média,Action Owner 19,2026-10-27,Concluída,100,False,18
+ACT-053,Dados & Modelos,Ação de mitigação 053,Alta,Action Owner 08,2026-11-09,Não iniciada,6,False,7
+ACT-054,Tecnologia & Resiliência,Ação de mitigação 054,Alta,Action Owner 13,2026-10-05,Não iniciada,13,False,35
+ACT-055,Terceiros,Ação de mitigação 055,Média,Action Owner 11,2026-07-17,Em andamento,84,True,10
+ACT-056,Continuidade,Ação de mitigação 056,Crítica,Action Owner 05,2026-09-08,Bloqueada,9,False,32
+ACT-057,Dados & Modelos,Ação de mitigação 057,Crítica,Action Owner 19,2026-08-10,Não iniciada,5,True,26
+ACT-058,Cibernético,Ação de mitigação 058,Alta,Action Owner 20,2026-09-22,Em andamento,30,False,5
+ACT-059,Compliance & Controles,Ação de mitigação 059,Média,Action Owner 17,2026-10-26,Concluída,100,False,34
+ACT-060,Compliance & Controles,Ação de mitigação 060,Crítica,Action Owner 17,2026-09-21,Concluída,100,False,32
+ACT-061,Governança de Riscos,Ação de mitigação 061,Média,Action Owner 01,2026-09-13,Em andamento,46,False,21
+ACT-062,Governança de Riscos,Ação de mitigação 062,Média,Action Owner 08,2026-07-20,Bloqueada,11,True,12
+ACT-063,Cibernético,Ação de mitigação 063,Alta,Action Owner 14,2026-07-27,Em andamento,84,True,16
+ACT-064,Governança de Riscos,Ação de mitigação 064,Alta,Action Owner 02,2026-10-10,Em andamento,49,False,14
+ACT-065,Cibernético,Ação de mitigação 065,Alta,Action Owner 10,2026-08-02,Não iniciada,13,True,14
+ACT-066,Tecnologia & Resiliência,Ação de mitigação 066,Alta,Action Owner 05,2026-07-09,Em andamento,47,True,26
+ACT-067,Tecnologia & Resiliência,Ação de mitigação 067,Média,Action Owner 11,2026-09-24,Não iniciada,6,False,24
+ACT-068,Tecnologia & Resiliência,Ação de mitigação 068,Média,Action Owner 05,2026-09-29,Concluída,100,False,24
+ACT-069,Dados & Modelos,Ação de mitigação 069,Média,Action Owner 04,2026-09-22,Concluída,100,False,31
+ACT-070,Terceiros,Ação de mitigação 070,Alta,Action Owner 12,2026-11-06,Não iniciada,15,False,31
+ACT-071,Terceiros,Ação de mitigação 071,Média,Action Owner 11,2026-10-06,Não iniciada,14,False,8
+ACT-072,Governança de Riscos,Ação de mitigação 072,Média,Action Owner 02,2026-09-01,Concluída,100,False,10
+ACT-073,Dados & Modelos,Ação de mitigação 073,Alta,Action Owner 19,2026-10-07,Não iniciada,6,False,6
+ACT-074,Operacional,Ação de mitigação 074,Alta,Action Owner 14,2026-08-18,Em andamento,52,False,11
+ACT-075,Terceiros,Ação de mitigação 075,Alta,Action Owner 07,2026-08-01,Em andamento,61,True,24

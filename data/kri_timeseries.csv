@@ -1,0 +1,281 @@
+﻿period,date,kri_id,kri_name,domain,owner,unit,value,status,exposure_score,green_threshold,amber_threshold,direction,weight,prev_value,delta
+2025-01,2025-01-31,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.95,Verde,20.0,99.95,99.9,min,10,,
+2025-02,2025-02-28,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,100.0,Verde,19.9,99.95,99.9,min,10,99.95,0.04999999999999716
+2025-03,2025-03-31,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.97,Verde,20.0,99.95,99.9,min,10,100.0,-0.030000000000001137
+2025-04,2025-04-30,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.96,Verde,20.0,99.95,99.9,min,10,99.97,-0.010000000000005116
+2025-05,2025-05-31,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.99,Verde,19.9,99.95,99.9,min,10,99.96,0.030000000000001137
+2025-06,2025-06-30,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.98,Verde,19.9,99.95,99.9,min,10,99.99,-0.009999999999990905
+2025-07,2025-07-31,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.93,Âmbar,36.0,99.95,99.9,min,10,99.98,-0.04999999999999716
+2025-08,2025-08-31,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.96,Verde,20.0,99.95,99.9,min,10,99.93,0.029999999999986926
+2025-09,2025-09-30,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.99,Verde,19.9,99.95,99.9,min,10,99.96,0.030000000000001137
+2025-10,2025-10-31,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.96,Verde,20.0,99.95,99.9,min,10,99.99,-0.030000000000001137
+2025-11,2025-11-30,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.98,Verde,19.9,99.95,99.9,min,10,99.96,0.020000000000010232
+2025-12,2025-12-31,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.89,Vermelho,60.0,99.95,99.9,min,10,99.98,-0.09000000000000341
+2026-01,2026-01-31,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.95,Verde,20.0,99.95,99.9,min,10,99.89,0.060000000000002274
+2026-02,2026-02-28,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.92,Âmbar,44.0,99.95,99.9,min,10,99.95,-0.030000000000001137
+2026-03,2026-03-31,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.92,Âmbar,44.0,99.95,99.9,min,10,99.92,0.0
+2026-04,2026-04-30,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.95,Verde,20.0,99.95,99.9,min,10,99.92,0.030000000000001137
+2026-05,2026-05-31,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.94,Âmbar,28.0,99.95,99.9,min,10,99.95,-0.010000000000005116
+2026-06,2026-06-30,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.93,Âmbar,36.0,99.95,99.9,min,10,99.94,-0.009999999999990905
+2026-07,2026-07-31,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.94,Âmbar,28.0,99.95,99.9,min,10,99.93,0.009999999999990905
+2026-08,2026-08-31,KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,Risco Operacional,%,99.93,Âmbar,36.0,99.95,99.9,min,10,99.94,-0.009999999999990905
+2025-01,2025-01-31,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,32.1,Verde,16.1,40.0,55.0,max,10,,
+2025-02,2025-02-28,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,36.5,Verde,18.2,40.0,55.0,max,10,32.1,4.399999999999999
+2025-03,2025-03-31,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,44.3,Âmbar,31.5,40.0,55.0,max,10,36.5,7.799999999999997
+2025-04,2025-04-30,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,44.8,Âmbar,32.8,40.0,55.0,max,10,44.3,0.5
+2025-05,2025-05-31,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,41.8,Âmbar,24.8,40.0,55.0,max,10,44.8,-3.0
+2025-06,2025-06-30,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,40.9,Âmbar,22.4,40.0,55.0,max,10,41.8,-0.8999999999999986
+2025-07,2025-07-31,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,37.7,Verde,18.9,40.0,55.0,max,10,40.9,-3.1999999999999957
+2025-08,2025-08-31,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,42.8,Âmbar,27.5,40.0,55.0,max,10,37.7,5.099999999999994
+2025-09,2025-09-30,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,41.7,Âmbar,24.5,40.0,55.0,max,10,42.8,-1.0999999999999943
+2025-10,2025-10-31,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,46.2,Âmbar,36.5,40.0,55.0,max,10,41.7,4.5
+2025-11,2025-11-30,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,43.0,Âmbar,28.0,40.0,55.0,max,10,46.2,-3.200000000000003
+2025-12,2025-12-31,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,50.7,Âmbar,48.5,40.0,55.0,max,10,43.0,7.700000000000003
+2026-01,2026-01-31,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,46.8,Âmbar,38.1,40.0,55.0,max,10,50.7,-3.9000000000000057
+2026-02,2026-02-28,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,47.7,Âmbar,40.5,40.0,55.0,max,10,46.8,0.9000000000000057
+2026-03,2026-03-31,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,49.8,Âmbar,46.1,40.0,55.0,max,10,47.7,2.0999999999999943
+2026-04,2026-04-30,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,55.5,Vermelho,60.5,40.0,55.0,max,10,49.8,5.700000000000003
+2026-05,2026-05-31,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,54.6,Âmbar,58.9,40.0,55.0,max,10,55.5,-0.8999999999999986
+2026-06,2026-06-30,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,58.6,Vermelho,63.7,40.0,55.0,max,10,54.6,4.0
+2026-07,2026-07-31,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,60.2,Vermelho,65.4,40.0,55.0,max,10,58.6,1.6000000000000014
+2026-08,2026-08-31,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,Risco Operacional,min,62.0,Vermelho,67.3,40.0,55.0,max,10,60.2,1.7999999999999972
+2025-01,2025-01-31,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,1.0,Verde,10.0,2.0,4.0,max,8,,
+2025-02,2025-02-28,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,2.0,Verde,20.0,2.0,4.0,max,8,1.0,1.0
+2025-03,2025-03-31,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,2.0,Verde,20.0,2.0,4.0,max,8,2.0,0.0
+2025-04,2025-04-30,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,1.0,Verde,10.0,2.0,4.0,max,8,2.0,-1.0
+2025-05,2025-05-31,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,1.0,Verde,10.0,2.0,4.0,max,8,1.0,0.0
+2025-06,2025-06-30,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,2.0,Verde,20.0,2.0,4.0,max,8,1.0,1.0
+2025-07,2025-07-31,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,1.0,Verde,10.0,2.0,4.0,max,8,2.0,-1.0
+2025-08,2025-08-31,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,1.0,Verde,10.0,2.0,4.0,max,8,1.0,0.0
+2025-09,2025-09-30,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,3.0,Âmbar,40.0,2.0,4.0,max,8,1.0,2.0
+2025-10,2025-10-31,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,4.0,Âmbar,60.0,2.0,4.0,max,8,3.0,1.0
+2025-11,2025-11-30,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,1.0,Verde,10.0,2.0,4.0,max,8,4.0,-3.0
+2025-12,2025-12-31,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,2.0,Verde,20.0,2.0,4.0,max,8,1.0,1.0
+2026-01,2026-01-31,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,0.0,Verde,0.0,2.0,4.0,max,8,2.0,-2.0
+2026-02,2026-02-28,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,1.0,Verde,10.0,2.0,4.0,max,8,0.0,1.0
+2026-03,2026-03-31,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,3.0,Âmbar,40.0,2.0,4.0,max,8,1.0,2.0
+2026-04,2026-04-30,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,2.0,Verde,20.0,2.0,4.0,max,8,3.0,-1.0
+2026-05,2026-05-31,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,2.0,Verde,20.0,2.0,4.0,max,8,2.0,0.0
+2026-06,2026-06-30,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,3.0,Âmbar,40.0,2.0,4.0,max,8,2.0,1.0
+2026-07,2026-07-31,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,3.0,Âmbar,40.0,2.0,4.0,max,8,3.0,0.0
+2026-08,2026-08-31,KRI003,Incidentes críticos acima do SLA,Operacional,Risco Operacional,#,3.0,Âmbar,40.0,2.0,4.0,max,8,3.0,0.0
+2025-01,2025-01-31,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,5.0,Verde,20.0,5.0,10.0,max,10,,
+2025-02,2025-02-28,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,4.0,Verde,16.0,5.0,10.0,max,10,5.0,-1.0
+2025-03,2025-03-31,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,8.0,Âmbar,44.0,5.0,10.0,max,10,4.0,4.0
+2025-04,2025-04-30,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,4.0,Verde,16.0,5.0,10.0,max,10,8.0,-4.0
+2025-05,2025-05-31,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,6.0,Âmbar,28.0,5.0,10.0,max,10,4.0,2.0
+2025-06,2025-06-30,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,8.0,Âmbar,44.0,5.0,10.0,max,10,6.0,2.0
+2025-07,2025-07-31,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,5.0,Verde,20.0,5.0,10.0,max,10,8.0,-3.0
+2025-08,2025-08-31,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,8.0,Âmbar,44.0,5.0,10.0,max,10,5.0,3.0
+2025-09,2025-09-30,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,8.0,Âmbar,44.0,5.0,10.0,max,10,8.0,0.0
+2025-10,2025-10-31,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,6.0,Âmbar,28.0,5.0,10.0,max,10,8.0,-2.0
+2025-11,2025-11-30,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,12.0,Vermelho,71.4,5.0,10.0,max,10,6.0,6.0
+2025-12,2025-12-31,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,10.0,Âmbar,60.0,5.0,10.0,max,10,12.0,-2.0
+2026-01,2026-01-31,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,9.0,Âmbar,52.0,5.0,10.0,max,10,10.0,-1.0
+2026-02,2026-02-28,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,9.0,Âmbar,52.0,5.0,10.0,max,10,9.0,0.0
+2026-03,2026-03-31,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,11.0,Vermelho,65.7,5.0,10.0,max,10,9.0,2.0
+2026-04,2026-04-30,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,8.0,Âmbar,44.0,5.0,10.0,max,10,11.0,-3.0
+2026-05,2026-05-31,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,10.0,Âmbar,60.0,5.0,10.0,max,10,8.0,2.0
+2026-06,2026-06-30,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,11.0,Vermelho,65.7,5.0,10.0,max,10,10.0,1.0
+2026-07,2026-07-31,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,11.0,Vermelho,65.7,5.0,10.0,max,10,11.0,0.0
+2026-08,2026-08-31,KRI004,Vulnerabilidades críticas vencidas,Cibernético,Risco Cibernético,#,12.0,Vermelho,71.4,5.0,10.0,max,10,11.0,1.0
+2025-01,2025-01-31,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,2.86,Verde,19.1,3.0,5.0,max,7,,
+2025-02,2025-02-28,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,2.21,Verde,14.7,3.0,5.0,max,7,2.86,-0.6499999999999999
+2025-03,2025-03-31,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,3.0,Verde,20.0,3.0,5.0,max,7,2.21,0.79
+2025-04,2025-04-30,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,1.97,Verde,13.1,3.0,5.0,max,7,3.0,-1.03
+2025-05,2025-05-31,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,4.11,Âmbar,42.2,3.0,5.0,max,7,1.97,2.1400000000000006
+2025-06,2025-06-30,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,2.36,Verde,15.7,3.0,5.0,max,7,4.11,-1.7500000000000004
+2025-07,2025-07-31,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,2.4,Verde,16.0,3.0,5.0,max,7,2.36,0.040000000000000036
+2025-08,2025-08-31,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,2.66,Verde,17.7,3.0,5.0,max,7,2.4,0.26000000000000023
+2025-09,2025-09-30,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,3.64,Âmbar,32.8,3.0,5.0,max,7,2.66,0.98
+2025-10,2025-10-31,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,2.63,Verde,17.5,3.0,5.0,max,7,3.64,-1.0100000000000002
+2025-11,2025-11-30,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,3.11,Âmbar,22.2,3.0,5.0,max,7,2.63,0.48
+2025-12,2025-12-31,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,3.41,Âmbar,28.2,3.0,5.0,max,7,3.11,0.30000000000000027
+2026-01,2026-01-31,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,2.87,Verde,19.1,3.0,5.0,max,7,3.41,-0.54
+2026-02,2026-02-28,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,3.93,Âmbar,38.6,3.0,5.0,max,7,2.87,1.06
+2026-03,2026-03-31,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,3.03,Âmbar,20.6,3.0,5.0,max,7,3.93,-0.9000000000000004
+2026-04,2026-04-30,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,3.46,Âmbar,29.2,3.0,5.0,max,7,3.03,0.43000000000000016
+2026-05,2026-05-31,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,4.04,Âmbar,40.8,3.0,5.0,max,7,3.46,0.5800000000000001
+2026-06,2026-06-30,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,3.83,Âmbar,36.6,3.0,5.0,max,7,4.04,-0.20999999999999996
+2026-07,2026-07-31,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,4.08,Âmbar,41.6,3.0,5.0,max,7,3.83,0.25
+2026-08,2026-08-31,KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,Risco Operacional,%,4.1,Âmbar,42.0,3.0,5.0,max,7,4.08,0.019999999999999574
+2025-01,2025-01-31,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,7.0,Verde,17.5,8.0,15.0,max,8,,
+2025-02,2025-02-28,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,6.0,Verde,15.0,8.0,15.0,max,8,7.0,-1.0
+2025-03,2025-03-31,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,5.0,Verde,12.5,8.0,15.0,max,8,6.0,-1.0
+2025-04,2025-04-30,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,7.0,Verde,17.5,8.0,15.0,max,8,5.0,2.0
+2025-05,2025-05-31,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,10.0,Âmbar,31.4,8.0,15.0,max,8,7.0,3.0
+2025-06,2025-06-30,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,7.0,Verde,17.5,8.0,15.0,max,8,10.0,-3.0
+2025-07,2025-07-31,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,11.0,Âmbar,37.1,8.0,15.0,max,8,7.0,4.0
+2025-08,2025-08-31,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,10.0,Âmbar,31.4,8.0,15.0,max,8,11.0,-1.0
+2025-09,2025-09-30,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,7.0,Verde,17.5,8.0,15.0,max,8,10.0,-3.0
+2025-10,2025-10-31,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,10.0,Âmbar,31.4,8.0,15.0,max,8,7.0,3.0
+2025-11,2025-11-30,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,6.0,Verde,15.0,8.0,15.0,max,8,10.0,-4.0
+2025-12,2025-12-31,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,11.0,Âmbar,37.1,8.0,15.0,max,8,6.0,5.0
+2026-01,2026-01-31,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,5.0,Verde,12.5,8.0,15.0,max,8,11.0,-6.0
+2026-02,2026-02-28,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,7.0,Verde,17.5,8.0,15.0,max,8,5.0,2.0
+2026-03,2026-03-31,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,6.0,Verde,15.0,8.0,15.0,max,8,7.0,-1.0
+2026-04,2026-04-30,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,5.0,Verde,12.5,8.0,15.0,max,8,6.0,-1.0
+2026-05,2026-05-31,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,8.0,Verde,20.0,8.0,15.0,max,8,5.0,3.0
+2026-06,2026-06-30,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,7.0,Verde,17.5,8.0,15.0,max,8,8.0,-1.0
+2026-07,2026-07-31,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,8.0,Verde,20.0,8.0,15.0,max,8,7.0,1.0
+2026-08,2026-08-31,KRI006,Quebras de reconciliação pendentes,Operacional,Risco Operacional,#,7.0,Verde,17.5,8.0,15.0,max,8,8.0,-1.0
+2025-01,2025-01-31,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,4.0,Âmbar,33.3,3.0,6.0,max,8,,
+2025-02,2025-02-28,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,3.0,Verde,20.0,3.0,6.0,max,8,4.0,-1.0
+2025-03,2025-03-31,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,3.0,Verde,20.0,3.0,6.0,max,8,3.0,0.0
+2025-04,2025-04-30,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,3.0,Verde,20.0,3.0,6.0,max,8,3.0,0.0
+2025-05,2025-05-31,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,2.0,Verde,13.3,3.0,6.0,max,8,3.0,-1.0
+2025-06,2025-06-30,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,3.0,Verde,20.0,3.0,6.0,max,8,2.0,1.0
+2025-07,2025-07-31,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,2.0,Verde,13.3,3.0,6.0,max,8,3.0,-1.0
+2025-08,2025-08-31,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,1.0,Verde,6.7,3.0,6.0,max,8,2.0,-1.0
+2025-09,2025-09-30,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,3.0,Verde,20.0,3.0,6.0,max,8,1.0,2.0
+2025-10,2025-10-31,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,3.0,Verde,20.0,3.0,6.0,max,8,3.0,0.0
+2025-11,2025-11-30,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,3.0,Verde,20.0,3.0,6.0,max,8,3.0,0.0
+2025-12,2025-12-31,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,1.0,Verde,6.7,3.0,6.0,max,8,3.0,-2.0
+2026-01,2026-01-31,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,4.0,Âmbar,33.3,3.0,6.0,max,8,1.0,3.0
+2026-02,2026-02-28,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,3.0,Verde,20.0,3.0,6.0,max,8,4.0,-1.0
+2026-03,2026-03-31,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,2.0,Verde,13.3,3.0,6.0,max,8,3.0,-1.0
+2026-04,2026-04-30,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,2.0,Verde,13.3,3.0,6.0,max,8,2.0,0.0
+2026-05,2026-05-31,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,1.0,Verde,6.7,3.0,6.0,max,8,2.0,-1.0
+2026-06,2026-06-30,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,3.0,Verde,20.0,3.0,6.0,max,8,1.0,2.0
+2026-07,2026-07-31,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,3.0,Verde,20.0,3.0,6.0,max,8,3.0,0.0
+2026-08,2026-08-31,KRI007,Exceções de controles vencidas,Compliance & Controles,Risco & Compliance,#,2.0,Verde,13.3,3.0,6.0,max,8,3.0,-1.0
+2025-01,2025-01-31,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,98.67,Verde,18.6,98.0,96.0,min,7,,
+2025-02,2025-02-28,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,98.62,Verde,18.7,98.0,96.0,min,7,98.67,-0.04999999999999716
+2025-03,2025-03-31,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,98.18,Verde,19.6,98.0,96.0,min,7,98.62,-0.4399999999999977
+2025-04,2025-04-30,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,98.45,Verde,19.1,98.0,96.0,min,7,98.18,0.269999999999996
+2025-05,2025-05-31,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,98.71,Verde,18.6,98.0,96.0,min,7,98.45,0.2599999999999909
+2025-06,2025-06-30,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,97.7,Âmbar,26.0,98.0,96.0,min,7,98.71,-1.009999999999991
+2025-07,2025-07-31,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,98.9,Verde,18.2,98.0,96.0,min,7,97.7,1.2000000000000028
+2025-08,2025-08-31,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,98.44,Verde,19.1,98.0,96.0,min,7,98.9,-0.46000000000000796
+2025-09,2025-09-30,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,98.28,Verde,19.4,98.0,96.0,min,7,98.44,-0.1599999999999966
+2025-10,2025-10-31,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,98.63,Verde,18.7,98.0,96.0,min,7,98.28,0.3499999999999943
+2025-11,2025-11-30,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,97.59,Âmbar,28.2,98.0,96.0,min,7,98.63,-1.039999999999992
+2025-12,2025-12-31,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,98.31,Verde,19.4,98.0,96.0,min,7,97.59,0.7199999999999989
+2026-01,2026-01-31,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,98.23,Verde,19.5,98.0,96.0,min,7,98.31,-0.0799999999999983
+2026-02,2026-02-28,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,97.49,Âmbar,30.2,98.0,96.0,min,7,98.23,-0.7400000000000091
+2026-03,2026-03-31,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,97.69,Âmbar,26.2,98.0,96.0,min,7,97.49,0.20000000000000284
+2026-04,2026-04-30,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,98.08,Verde,19.8,98.0,96.0,min,7,97.69,0.39000000000000057
+2026-05,2026-05-31,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,97.78,Âmbar,24.4,98.0,96.0,min,7,98.08,-0.29999999999999716
+2026-06,2026-06-30,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,97.74,Âmbar,25.2,98.0,96.0,min,7,97.78,-0.04000000000000625
+2026-07,2026-07-31,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,97.32,Âmbar,33.6,98.0,96.0,min,7,97.74,-0.4200000000000017
+2026-08,2026-08-31,KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,Risco de Terceiros,%,97.4,Âmbar,32.0,98.0,96.0,min,7,97.32,0.0800000000000125
+2025-01,2025-01-31,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,30.73,Verde,0.0,25.0,15.0,min,6,,
+2025-02,2025-02-28,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,29.41,Verde,0.0,25.0,15.0,min,6,30.73,-1.3200000000000003
+2025-03,2025-03-31,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,27.75,Verde,0.0,25.0,15.0,min,6,29.41,-1.6600000000000001
+2025-04,2025-04-30,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,31.37,Verde,0.0,25.0,15.0,min,6,27.75,3.620000000000001
+2025-05,2025-05-31,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,31.82,Verde,0.0,25.0,15.0,min,6,31.37,0.4499999999999993
+2025-06,2025-06-30,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,31.13,Verde,0.0,25.0,15.0,min,6,31.82,-0.6900000000000013
+2025-07,2025-07-31,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,24.63,Âmbar,21.5,25.0,15.0,min,6,31.13,-6.5
+2025-08,2025-08-31,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,31.01,Verde,0.0,25.0,15.0,min,6,24.63,6.380000000000003
+2025-09,2025-09-30,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,29.58,Verde,0.0,25.0,15.0,min,6,31.01,-1.4300000000000033
+2025-10,2025-10-31,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,30.2,Verde,0.0,25.0,15.0,min,6,29.58,0.620000000000001
+2025-11,2025-11-30,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,27.13,Verde,3.0,25.0,15.0,min,6,30.2,-3.0700000000000003
+2025-12,2025-12-31,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,23.24,Âmbar,27.0,25.0,15.0,min,6,27.13,-3.8900000000000006
+2026-01,2026-01-31,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,27.46,Verde,0.3,25.0,15.0,min,6,23.24,4.220000000000002
+2026-02,2026-02-28,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,30.97,Verde,0.0,25.0,15.0,min,6,27.46,3.509999999999998
+2026-03,2026-03-31,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,26.85,Verde,5.2,25.0,15.0,min,6,30.97,-4.119999999999997
+2026-04,2026-04-30,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,26.12,Verde,11.0,25.0,15.0,min,6,26.85,-0.7300000000000004
+2026-05,2026-05-31,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,29.73,Verde,0.0,25.0,15.0,min,6,26.12,3.6099999999999994
+2026-06,2026-06-30,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,28.52,Verde,0.0,25.0,15.0,min,6,29.73,-1.2100000000000009
+2026-07,2026-07-31,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,28.96,Verde,0.0,25.0,15.0,min,6,28.52,0.4400000000000013
+2026-08,2026-08-31,KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,Risco Operacional,%,28.0,Verde,0.0,25.0,15.0,min,6,28.96,-0.9600000000000009
+2025-01,2025-01-31,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,20.9,Âmbar,35.7,15.0,30.0,max,7,,
+2025-02,2025-02-28,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,18.2,Âmbar,28.5,15.0,30.0,max,7,20.9,-2.6999999999999993
+2025-03,2025-03-31,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,18.4,Âmbar,29.1,15.0,30.0,max,7,18.2,0.1999999999999993
+2025-04,2025-04-30,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,11.2,Verde,14.9,15.0,30.0,max,7,18.4,-7.199999999999999
+2025-05,2025-05-31,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,19.4,Âmbar,31.7,15.0,30.0,max,7,11.2,8.2
+2025-06,2025-06-30,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,20.0,Âmbar,33.3,15.0,30.0,max,7,19.4,0.6000000000000014
+2025-07,2025-07-31,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,20.2,Âmbar,33.9,15.0,30.0,max,7,20.0,0.1999999999999993
+2025-08,2025-08-31,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,15.8,Âmbar,22.1,15.0,30.0,max,7,20.2,-4.399999999999999
+2025-09,2025-09-30,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,16.8,Âmbar,24.8,15.0,30.0,max,7,15.8,1.0
+2025-10,2025-10-31,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,11.3,Verde,15.1,15.0,30.0,max,7,16.8,-5.5
+2025-11,2025-11-30,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,15.1,Âmbar,20.3,15.0,30.0,max,7,11.3,3.799999999999999
+2025-12,2025-12-31,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,11.5,Verde,15.3,15.0,30.0,max,7,15.1,-3.5999999999999996
+2026-01,2026-01-31,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,6.5,Verde,8.7,15.0,30.0,max,7,11.5,-5.0
+2026-02,2026-02-28,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,10.9,Verde,14.5,15.0,30.0,max,7,6.5,4.4
+2026-03,2026-03-31,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,10.6,Verde,14.1,15.0,30.0,max,7,10.9,-0.3000000000000007
+2026-04,2026-04-30,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,10.5,Verde,14.0,15.0,30.0,max,7,10.6,-0.09999999999999964
+2026-05,2026-05-31,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,11.3,Verde,15.1,15.0,30.0,max,7,10.5,0.8000000000000007
+2026-06,2026-06-30,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,11.8,Verde,15.7,15.0,30.0,max,7,11.3,0.5
+2026-07,2026-07-31,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,10.6,Verde,14.1,15.0,30.0,max,7,11.8,-1.200000000000001
+2026-08,2026-08-31,KRI010,Erros críticos de dados por milhão,Dados & Modelos,Risco de Dados,ppm,11.0,Verde,14.7,15.0,30.0,max,7,10.6,0.40000000000000036
+2025-01,2025-01-31,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.079,Verde,15.8,0.1,0.2,max,5,,
+2025-02,2025-02-28,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.074,Verde,14.8,0.1,0.2,max,5,0.079,-0.0050000000000000044
+2025-03,2025-03-31,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.106,Âmbar,22.4,0.1,0.2,max,5,0.074,0.032
+2025-04,2025-04-30,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.089,Verde,17.8,0.1,0.2,max,5,0.106,-0.017
+2025-05,2025-05-31,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.083,Verde,16.6,0.1,0.2,max,5,0.089,-0.0059999999999999915
+2025-06,2025-06-30,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.102,Âmbar,20.8,0.1,0.2,max,5,0.083,0.01899999999999999
+2025-07,2025-07-31,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.107,Âmbar,22.8,0.1,0.2,max,5,0.102,0.0050000000000000044
+2025-08,2025-08-31,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.086,Verde,17.2,0.1,0.2,max,5,0.107,-0.021000000000000005
+2025-09,2025-09-30,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.097,Verde,19.4,0.1,0.2,max,5,0.086,0.01100000000000001
+2025-10,2025-10-31,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.079,Verde,15.8,0.1,0.2,max,5,0.097,-0.018000000000000002
+2025-11,2025-11-30,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.102,Âmbar,20.8,0.1,0.2,max,5,0.079,0.022999999999999993
+2025-12,2025-12-31,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.091,Verde,18.2,0.1,0.2,max,5,0.102,-0.010999999999999996
+2026-01,2026-01-31,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.123,Âmbar,29.2,0.1,0.2,max,5,0.091,0.032
+2026-02,2026-02-28,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.083,Verde,16.6,0.1,0.2,max,5,0.123,-0.039999999999999994
+2026-03,2026-03-31,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.087,Verde,17.4,0.1,0.2,max,5,0.083,0.00399999999999999
+2026-04,2026-04-30,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.091,Verde,18.2,0.1,0.2,max,5,0.087,0.0040000000000000036
+2026-05,2026-05-31,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.077,Verde,15.4,0.1,0.2,max,5,0.091,-0.013999999999999999
+2026-06,2026-06-30,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.099,Verde,19.8,0.1,0.2,max,5,0.077,0.022000000000000006
+2026-07,2026-07-31,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.098,Verde,19.6,0.1,0.2,max,5,0.099,-0.0010000000000000009
+2026-08,2026-08-31,KRI011,Drift de modelos (PSI),Dados & Modelos,Risco de Modelos,PSI,0.08,Verde,16.0,0.1,0.2,max,5,0.098,-0.018000000000000002
+2025-01,2025-01-31,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,99.59,Verde,16.8,98.0,95.0,min,5,,
+2025-02,2025-02-28,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,98.27,Verde,19.4,98.0,95.0,min,5,99.59,-1.3200000000000074
+2025-03,2025-03-31,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,98.33,Verde,19.3,98.0,95.0,min,5,98.27,0.060000000000002274
+2025-04,2025-04-30,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,98.73,Verde,18.5,98.0,95.0,min,5,98.33,0.4000000000000057
+2025-05,2025-05-31,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,97.91,Âmbar,21.2,98.0,95.0,min,5,98.73,-0.8200000000000074
+2025-06,2025-06-30,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,98.49,Verde,19.0,98.0,95.0,min,5,97.91,0.5799999999999983
+2025-07,2025-07-31,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,98.66,Verde,18.7,98.0,95.0,min,5,98.49,0.1700000000000017
+2025-08,2025-08-31,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,98.09,Verde,19.8,98.0,95.0,min,5,98.66,-0.5699999999999932
+2025-09,2025-09-30,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,97.99,Âmbar,20.1,98.0,95.0,min,5,98.09,-0.10000000000000853
+2025-10,2025-10-31,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,98.04,Verde,19.9,98.0,95.0,min,5,97.99,0.05000000000001137
+2025-11,2025-11-30,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,97.65,Âmbar,24.7,98.0,95.0,min,5,98.04,-0.39000000000000057
+2025-12,2025-12-31,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,97.72,Âmbar,23.7,98.0,95.0,min,5,97.65,0.06999999999999318
+2026-01,2026-01-31,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,97.6,Âmbar,25.3,98.0,95.0,min,5,97.72,-0.12000000000000455
+2026-02,2026-02-28,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,97.63,Âmbar,24.9,98.0,95.0,min,5,97.6,0.030000000000001137
+2026-03,2026-03-31,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,97.93,Âmbar,20.9,98.0,95.0,min,5,97.63,0.30000000000001137
+2026-04,2026-04-30,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,96.68,Âmbar,37.6,98.0,95.0,min,5,97.93,-1.25
+2026-05,2026-05-31,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,97.37,Âmbar,28.4,98.0,95.0,min,5,96.68,0.6899999999999977
+2026-06,2026-06-30,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,97.7,Âmbar,24.0,98.0,95.0,min,5,97.37,0.3299999999999983
+2026-07,2026-07-31,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,97.24,Âmbar,30.1,98.0,95.0,min,5,97.7,-0.46000000000000796
+2026-08,2026-08-31,KRI012,Testes de restauração aprovados,Continuidade,Continuidade de Negócios,%,96.8,Âmbar,36.0,98.0,95.0,min,5,97.24,-0.4399999999999977
+2025-01,2025-01-31,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,100.0,Verde,9.5,95.0,90.0,min,5,,
+2025-02,2025-02-28,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,95.19,Verde,19.6,95.0,90.0,min,5,100.0,-4.810000000000002
+2025-03,2025-03-31,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,97.12,Verde,15.5,95.0,90.0,min,5,95.19,1.9300000000000068
+2025-04,2025-04-30,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,96.52,Verde,16.8,95.0,90.0,min,5,97.12,-0.6000000000000085
+2025-05,2025-05-31,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,98.81,Verde,12.0,95.0,90.0,min,5,96.52,2.2900000000000063
+2025-06,2025-06-30,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,92.04,Âmbar,43.7,95.0,90.0,min,5,98.81,-6.769999999999996
+2025-07,2025-07-31,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,96.1,Verde,17.7,95.0,90.0,min,5,92.04,4.059999999999988
+2025-08,2025-08-31,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,96.3,Verde,17.3,95.0,90.0,min,5,96.1,0.20000000000000284
+2025-09,2025-09-30,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,97.4,Verde,14.9,95.0,90.0,min,5,96.3,1.1000000000000085
+2025-10,2025-10-31,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,94.62,Âmbar,23.0,95.0,90.0,min,5,97.4,-2.780000000000001
+2025-11,2025-11-30,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,95.54,Verde,18.9,95.0,90.0,min,5,94.62,0.9200000000000017
+2025-12,2025-12-31,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,95.03,Verde,19.9,95.0,90.0,min,5,95.54,-0.5100000000000051
+2026-01,2026-01-31,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,93.16,Âmbar,34.7,95.0,90.0,min,5,95.03,-1.8700000000000045
+2026-02,2026-02-28,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,92.53,Âmbar,39.8,95.0,90.0,min,5,93.16,-0.6299999999999955
+2026-03,2026-03-31,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,95.0,Verde,20.0,95.0,90.0,min,5,92.53,2.469999999999999
+2026-04,2026-04-30,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,92.3,Âmbar,41.6,95.0,90.0,min,5,95.0,-2.700000000000003
+2026-05,2026-05-31,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,92.97,Âmbar,36.2,95.0,90.0,min,5,92.3,0.6700000000000017
+2026-06,2026-06-30,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,93.94,Âmbar,28.5,95.0,90.0,min,5,92.97,0.9699999999999989
+2026-07,2026-07-31,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,93.09,Âmbar,35.3,95.0,90.0,min,5,93.94,-0.8499999999999943
+2026-08,2026-08-31,KRI013,RTO cumprido em testes de continuidade,Continuidade,Continuidade de Negócios,%,91.7,Âmbar,46.4,95.0,90.0,min,5,93.09,-1.3900000000000006
+2025-01,2025-01-31,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,6.31,Âmbar,30.5,5.0,10.0,max,4,,
+2025-02,2025-02-28,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,8.35,Âmbar,46.8,5.0,10.0,max,4,6.31,2.04
+2025-03,2025-03-31,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,6.59,Âmbar,32.7,5.0,10.0,max,4,8.35,-1.7599999999999998
+2025-04,2025-04-30,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,6.6,Âmbar,32.8,5.0,10.0,max,4,6.59,0.009999999999999787
+2025-05,2025-05-31,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,5.2,Âmbar,21.6,5.0,10.0,max,4,6.6,-1.3999999999999995
+2025-06,2025-06-30,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,4.0,Verde,16.0,5.0,10.0,max,4,5.2,-1.2000000000000002
+2025-07,2025-07-31,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,6.27,Âmbar,30.2,5.0,10.0,max,4,4.0,2.2699999999999996
+2025-08,2025-08-31,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,8.22,Âmbar,45.8,5.0,10.0,max,4,6.27,1.950000000000001
+2025-09,2025-09-30,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,6.93,Âmbar,35.4,5.0,10.0,max,4,8.22,-1.290000000000001
+2025-10,2025-10-31,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,6.8,Âmbar,34.4,5.0,10.0,max,4,6.93,-0.1299999999999999
+2025-11,2025-11-30,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,5.01,Âmbar,20.1,5.0,10.0,max,4,6.8,-1.79
+2025-12,2025-12-31,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,7.17,Âmbar,37.4,5.0,10.0,max,4,5.01,2.16
+2026-01,2026-01-31,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,8.4,Âmbar,47.2,5.0,10.0,max,4,7.17,1.2300000000000004
+2026-02,2026-02-28,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,9.27,Âmbar,54.2,5.0,10.0,max,4,8.4,0.8699999999999992
+2026-03,2026-03-31,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,4.8,Verde,19.2,5.0,10.0,max,4,9.27,-4.47
+2026-04,2026-04-30,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,6.16,Âmbar,29.3,5.0,10.0,max,4,4.8,1.3600000000000003
+2026-05,2026-05-31,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,9.42,Âmbar,55.4,5.0,10.0,max,4,6.16,3.26
+2026-06,2026-06-30,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,8.14,Âmbar,45.1,5.0,10.0,max,4,9.42,-1.2799999999999994
+2026-07,2026-07-31,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,10.42,Vermelho,62.4,5.0,10.0,max,4,8.14,2.2799999999999994
+2026-08,2026-08-31,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,Governança de Riscos,%,11.2,Vermelho,66.9,5.0,10.0,max,4,10.42,0.7799999999999994

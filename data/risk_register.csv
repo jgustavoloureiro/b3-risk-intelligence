@@ -1,0 +1,121 @@
+﻿risk_id,risk,domain,likelihood,impact,inherent_score,control_effectiveness,residual_score,appetite_limit,appetite_status,trend,owner,review_date
+RISK-001,Quebra de reconciliação,Operacional,3,1,3,68.2,2,6,Dentro,Estável,Owner 05,2026-10-21
+RISK-002,Exposição de ativo,Cibernético,2,2,4,63.9,3,12,Dentro,Piorando,Owner 15,2026-08-10
+RISK-003,Evidência incompleta,Compliance & Controles,4,4,16,82.2,5,6,Dentro,Melhorando,Owner 03,2026-08-02
+RISK-004,Indisponibilidade de fornecedor,Terceiros,1,1,1,93.7,1,6,Dentro,Estável,Owner 09,2026-08-19
+RISK-005,Falha de infraestrutura,Tecnologia & Resiliência,1,5,5,74.7,2,8,Dentro,Melhorando,Owner 07,2026-09-27
+RISK-006,Dependência crítica indisponível,Continuidade,2,3,6,76.6,3,10,Dentro,Estável,Owner 18,2026-08-19
+RISK-007,Comprometimento de credenciais,Cibernético,4,3,12,73.0,6,9,Dentro,Piorando,Owner 05,2026-10-26
+RISK-008,Drift de modelo,Dados & Modelos,4,5,20,98.0,1,9,Dentro,Estável,Owner 15,2026-09-23
+RISK-009,Falha de restauração,Continuidade,3,5,15,68.6,8,6,Fora,Estável,Owner 18,2026-08-26
+RISK-010,Teste de contingência incompleto,Continuidade,5,5,25,65.9,15,10,Fora,Melhorando,Owner 09,2026-10-16
+RISK-011,Dados inconsistentes,Dados & Modelos,2,4,8,80.1,3,8,Dentro,Piorando,Owner 16,2026-09-21
+RISK-012,Falha de restauração,Continuidade,5,4,20,59.7,14,9,Fora,Piorando,Owner 12,2026-09-20
+RISK-013,Limite de apetite excedido,Governança de Riscos,5,5,25,64.4,16,8,Fora,Estável,Owner 07,2026-10-07
+RISK-014,Dependência crítica indisponível,Continuidade,2,4,8,73.3,4,6,Dentro,Piorando,Owner 05,2026-10-15
+RISK-015,Reavaliação em atraso,Governança de Riscos,4,5,20,76.3,9,9,Dentro,Estável,Owner 03,2026-10-06
+RISK-016,Malware/ransomware,Cibernético,3,2,6,92.6,1,6,Dentro,Estável,Owner 18,2026-09-16
+RISK-017,Exceção regulatória,Compliance & Controles,3,1,3,73.2,1,6,Dentro,Estável,Owner 04,2026-08-02
+RISK-018,Limite de apetite excedido,Governança de Riscos,5,2,10,70.4,5,12,Dentro,Estável,Owner 17,2026-10-09
+RISK-019,Atraso em remediação,Compliance & Controles,3,5,15,62.7,10,9,Fora,Melhorando,Owner 05,2026-10-24
+RISK-020,Descumprimento de SLA,Terceiros,4,3,12,67.4,7,9,Dentro,Piorando,Owner 02,2026-08-24
+RISK-021,Acúmulo de backlog crítico,Operacional,4,4,16,77.7,6,12,Dentro,Piorando,Owner 09,2026-08-30
+RISK-022,Atraso em remediação,Compliance & Controles,1,3,3,66.0,2,9,Dentro,Melhorando,Owner 04,2026-08-29
+RISK-023,Evidência incompleta,Compliance & Controles,3,4,12,82.8,4,6,Dentro,Estável,Owner 09,2026-09-05
+RISK-024,Falha de controle-chave,Compliance & Controles,5,5,25,69.4,14,10,Fora,Melhorando,Owner 07,2026-10-30
+RISK-025,Falha de controle-chave,Compliance & Controles,4,4,16,73.5,8,12,Dentro,Piorando,Owner 16,2026-10-14
+RISK-026,Falha de infraestrutura,Tecnologia & Resiliência,4,4,16,78.4,6,6,Dentro,Melhorando,Owner 05,2026-08-23
+RISK-027,Erro operacional relevante,Operacional,5,1,5,63.7,3,10,Dentro,Estável,Owner 11,2026-10-29
+RISK-028,Dados inconsistentes,Dados & Modelos,2,4,8,64.6,5,9,Dentro,Piorando,Owner 09,2026-08-15
+RISK-029,Plano de ação vencido,Governança de Riscos,1,1,1,92.8,1,6,Dentro,Estável,Owner 16,2026-08-30
+RISK-030,Falha de restauração,Continuidade,3,5,15,68.0,9,8,Fora,Estável,Owner 16,2026-09-01
+RISK-031,Teste de contingência incompleto,Continuidade,1,4,4,85.0,1,8,Dentro,Piorando,Owner 08,2026-08-25
+RISK-032,Exploração de vulnerabilidade,Cibernético,5,2,10,71.5,5,8,Dentro,Estável,Owner 15,2026-10-13
+RISK-033,Falha de subcontratado,Terceiros,1,2,2,79.6,1,8,Dentro,Piorando,Owner 06,2026-10-27
+RISK-034,Teste de contingência incompleto,Continuidade,3,1,3,86.1,1,9,Dentro,Piorando,Owner 04,2026-10-16
+RISK-035,Erro de qualidade de dados,Dados & Modelos,2,4,8,67.4,5,9,Dentro,Estável,Owner 02,2026-08-23
+RISK-036,Limite de apetite excedido,Governança de Riscos,3,5,15,57.6,11,6,Fora,Melhorando,Owner 10,2026-08-10
+RISK-037,Atraso em remediação,Compliance & Controles,1,4,4,71.1,2,6,Dentro,Estável,Owner 18,2026-09-02
+RISK-038,Falha de infraestrutura,Tecnologia & Resiliência,1,2,2,68.1,1,10,Dentro,Estável,Owner 07,2026-08-20
+RISK-039,Falha de restauração,Continuidade,3,3,9,73.9,4,8,Dentro,Piorando,Owner 14,2026-09-30
+RISK-040,Erro de qualidade de dados,Dados & Modelos,4,2,8,98.0,1,9,Dentro,Estável,Owner 04,2026-08-24
+RISK-041,Dados inconsistentes,Dados & Modelos,5,1,5,78.4,2,6,Dentro,Piorando,Owner 11,2026-09-23
+RISK-042,Limite de apetite excedido,Governança de Riscos,2,5,10,88.0,2,10,Dentro,Melhorando,Owner 10,2026-09-16
+RISK-043,Concentração de fornecedor,Terceiros,1,3,3,72.1,2,9,Dentro,Melhorando,Owner 12,2026-08-04
+RISK-044,Evidência incompleta,Compliance & Controles,1,3,3,98.0,1,8,Dentro,Estável,Owner 05,2026-08-06
+RISK-045,Erro operacional relevante,Operacional,4,2,8,79.1,3,10,Dentro,Melhorando,Owner 11,2026-10-30
+RISK-046,Exploração de vulnerabilidade,Cibernético,1,3,3,66.6,2,8,Dentro,Estável,Owner 08,2026-09-13
+RISK-047,RTO não atendido,Continuidade,1,3,3,76.5,1,12,Dentro,Estável,Owner 01,2026-08-14
+RISK-048,Degradação de capacidade,Tecnologia & Resiliência,4,2,8,77.1,3,12,Dentro,Melhorando,Owner 14,2026-10-15
+RISK-049,Falha de processamento,Operacional,5,5,25,90.9,4,10,Dentro,Estável,Owner 17,2026-08-31
+RISK-050,Exploração de vulnerabilidade,Cibernético,2,2,4,84.6,1,9,Dentro,Estável,Owner 09,2026-10-23
+RISK-051,Evidência incompleta,Compliance & Controles,4,4,16,72.8,8,6,Fora,Estável,Owner 16,2026-10-14
+RISK-052,Falha de controle-chave,Compliance & Controles,2,1,2,76.1,1,9,Dentro,Piorando,Owner 03,2026-08-11
+RISK-053,Quebra de linhagem,Dados & Modelos,4,5,20,74.4,9,6,Fora,Piorando,Owner 14,2026-10-11
+RISK-054,Quebra de linhagem,Dados & Modelos,4,5,20,69.2,11,8,Fora,Piorando,Owner 13,2026-08-03
+RISK-055,Falha de mudança,Tecnologia & Resiliência,1,3,3,72.0,2,10,Dentro,Piorando,Owner 17,2026-10-12
+RISK-056,Falha de mudança,Tecnologia & Resiliência,4,1,4,67.7,2,10,Dentro,Estável,Owner 07,2026-09-02
+RISK-057,Descumprimento de SLA,Terceiros,4,3,12,81.8,4,9,Dentro,Piorando,Owner 06,2026-10-20
+RISK-058,Exposição de ativo,Cibernético,1,3,3,83.3,1,12,Dentro,Estável,Owner 18,2026-08-30
+RISK-059,Reavaliação em atraso,Governança de Riscos,1,5,5,88.7,1,10,Dentro,Estável,Owner 03,2026-09-15
+RISK-060,Degradação de capacidade,Tecnologia & Resiliência,4,4,16,70.2,9,10,Dentro,Melhorando,Owner 14,2026-08-20
+RISK-061,Comprometimento de credenciais,Cibernético,1,2,2,69.3,1,6,Dentro,Melhorando,Owner 12,2026-08-06
+RISK-062,Concentração de fornecedor,Terceiros,5,1,5,57.8,4,6,Dentro,Estável,Owner 08,2026-08-20
+RISK-063,Falha de subcontratado,Terceiros,5,3,15,80.1,5,6,Dentro,Estável,Owner 03,2026-10-09
+RISK-064,Concentração de fornecedor,Terceiros,3,1,3,55.1,2,10,Dentro,Melhorando,Owner 14,2026-08-18
+RISK-065,Falha de infraestrutura,Tecnologia & Resiliência,1,1,1,74.7,1,9,Dentro,Estável,Owner 08,2026-10-01
+RISK-066,Atraso em remediação,Compliance & Controles,2,3,6,76.5,3,8,Dentro,Estável,Owner 03,2026-10-07
+RISK-067,Plano de ação vencido,Governança de Riscos,4,2,8,65.8,5,9,Dentro,Estável,Owner 05,2026-09-01
+RISK-068,Teste de contingência incompleto,Continuidade,2,3,6,82.1,2,8,Dentro,Melhorando,Owner 01,2026-08-14
+RISK-069,Plano de ação vencido,Governança de Riscos,3,4,12,75.9,5,9,Dentro,Melhorando,Owner 14,2026-08-24
+RISK-070,RTO não atendido,Continuidade,1,3,3,74.8,1,8,Dentro,Estável,Owner 06,2026-09-22
+RISK-071,Dependência crítica indisponível,Continuidade,3,2,6,66.8,4,6,Dentro,Piorando,Owner 10,2026-09-14
+RISK-072,Drift de modelo,Dados & Modelos,3,3,9,79.8,3,8,Dentro,Estável,Owner 16,2026-09-19
+RISK-073,Reavaliação em atraso,Governança de Riscos,1,5,5,93.3,1,6,Dentro,Estável,Owner 09,2026-08-03
+RISK-074,Concentração de fornecedor,Terceiros,3,1,3,78.6,1,10,Dentro,Piorando,Owner 03,2026-08-26
+RISK-075,Erro operacional relevante,Operacional,3,4,12,98.0,1,12,Dentro,Melhorando,Owner 02,2026-10-17
+RISK-076,Reavaliação em atraso,Governança de Riscos,5,1,5,68.5,3,8,Dentro,Estável,Owner 02,2026-10-03
+RISK-077,Teste de contingência incompleto,Continuidade,3,3,9,63.4,6,8,Dentro,Estável,Owner 13,2026-09-21
+RISK-078,Quebra de reconciliação,Operacional,3,2,6,72.1,3,12,Dentro,Estável,Owner 18,2026-09-11
+RISK-079,Falha de processamento,Operacional,3,2,6,82.3,2,12,Dentro,Melhorando,Owner 14,2026-10-20
+RISK-080,Exposição de ativo,Cibernético,3,2,6,77.8,2,10,Dentro,Estável,Owner 17,2026-09-16
+RISK-081,Erro operacional relevante,Operacional,3,3,9,79.6,3,9,Dentro,Piorando,Owner 10,2026-09-09
+RISK-082,Falha de restauração,Continuidade,2,1,2,91.5,1,8,Dentro,Estável,Owner 14,2026-08-21
+RISK-083,Falha de infraestrutura,Tecnologia & Resiliência,1,1,1,65.9,1,12,Dentro,Estável,Owner 04,2026-09-05
+RISK-084,Falha de processamento,Operacional,5,1,5,73.5,2,6,Dentro,Melhorando,Owner 16,2026-10-21
+RISK-085,Plano de ação vencido,Governança de Riscos,1,1,1,62.0,1,12,Dentro,Piorando,Owner 07,2026-10-24
+RISK-086,Plano de ação vencido,Governança de Riscos,2,5,10,84.8,3,12,Dentro,Piorando,Owner 05,2026-10-22
+RISK-087,Quebra de linhagem,Dados & Modelos,1,5,5,80.9,2,10,Dentro,Estável,Owner 03,2026-10-12
+RISK-088,Acúmulo de backlog crítico,Operacional,4,5,20,80.7,7,12,Dentro,Melhorando,Owner 05,2026-10-13
+RISK-089,Exposição de ativo,Cibernético,5,5,25,81.2,8,10,Dentro,Estável,Owner 15,2026-08-23
+RISK-090,Comprometimento de credenciais,Cibernético,4,1,4,79.3,1,10,Dentro,Estável,Owner 13,2026-09-18
+RISK-091,Quebra de reconciliação,Operacional,5,3,15,74.0,7,8,Dentro,Estável,Owner 13,2026-08-19
+RISK-092,Falha de processamento,Operacional,2,3,6,67.5,4,6,Dentro,Piorando,Owner 05,2026-08-26
+RISK-093,Atraso em remediação,Compliance & Controles,3,2,6,61.7,4,6,Dentro,Estável,Owner 05,2026-09-15
+RISK-094,Concentração de fornecedor,Terceiros,3,2,6,67.9,3,9,Dentro,Estável,Owner 06,2026-10-24
+RISK-095,Indisponibilidade crítica,Tecnologia & Resiliência,2,3,6,91.5,1,12,Dentro,Piorando,Owner 15,2026-10-04
+RISK-096,Falha de controle-chave,Compliance & Controles,5,1,5,71.8,3,6,Dentro,Estável,Owner 03,2026-08-03
+RISK-097,Falha de subcontratado,Terceiros,5,5,25,85.7,6,10,Dentro,Estável,Owner 04,2026-08-03
+RISK-098,Dependência crítica indisponível,Continuidade,4,5,20,78.7,8,9,Dentro,Estável,Owner 11,2026-09-16
+RISK-099,Acúmulo de backlog crítico,Operacional,5,1,5,86.1,1,10,Dentro,Melhorando,Owner 03,2026-08-09
+RISK-100,Exploração de vulnerabilidade,Cibernético,3,5,15,89.3,3,9,Dentro,Estável,Owner 12,2026-09-01
+RISK-101,Teste de contingência incompleto,Continuidade,1,4,4,61.9,3,10,Dentro,Estável,Owner 15,2026-10-13
+RISK-102,Dados inconsistentes,Dados & Modelos,3,4,12,84.1,3,6,Dentro,Melhorando,Owner 06,2026-08-24
+RISK-103,Degradação de capacidade,Tecnologia & Resiliência,1,2,2,83.8,1,10,Dentro,Estável,Owner 04,2026-08-09
+RISK-104,Indisponibilidade de fornecedor,Terceiros,3,3,9,51.8,8,6,Fora,Estável,Owner 16,2026-08-03
+RISK-105,Erro de qualidade de dados,Dados & Modelos,4,5,20,81.2,7,10,Dentro,Estável,Owner 12,2026-09-07
+RISK-106,Falha de infraestrutura,Tecnologia & Resiliência,4,5,20,85.5,5,9,Dentro,Estável,Owner 09,2026-08-28
+RISK-107,Comprometimento de credenciais,Cibernético,2,3,6,84.5,2,10,Dentro,Estável,Owner 16,2026-09-28
+RISK-108,Dependência crítica indisponível,Continuidade,4,4,16,93.1,2,8,Dentro,Estável,Owner 12,2026-10-30
+RISK-109,Exceção regulatória,Compliance & Controles,5,4,20,76.5,8,12,Dentro,Estável,Owner 17,2026-09-03
+RISK-110,Exploração de vulnerabilidade,Cibernético,4,5,20,57.6,15,12,Fora,Estável,Owner 11,2026-10-25
+RISK-111,Degradação de capacidade,Tecnologia & Resiliência,2,4,8,91.0,1,6,Dentro,Melhorando,Owner 05,2026-08-01
+RISK-112,Dependência crítica indisponível,Continuidade,5,1,5,85.4,1,6,Dentro,Piorando,Owner 14,2026-08-15
+RISK-113,Concentração de fornecedor,Terceiros,2,1,2,88.3,1,6,Dentro,Piorando,Owner 16,2026-09-24
+RISK-114,Drift de modelo,Dados & Modelos,3,3,9,98.0,1,8,Dentro,Estável,Owner 02,2026-09-14
+RISK-115,Erro operacional relevante,Operacional,3,1,3,79.0,1,8,Dentro,Piorando,Owner 05,2026-08-25
+RISK-116,Degradação de capacidade,Tecnologia & Resiliência,1,5,5,75.5,2,10,Dentro,Melhorando,Owner 17,2026-09-26
+RISK-117,Falha de mudança,Tecnologia & Resiliência,2,2,4,78.3,2,9,Dentro,Estável,Owner 01,2026-09-18
+RISK-118,Limite de apetite excedido,Governança de Riscos,3,4,12,82.4,4,12,Dentro,Estável,Owner 14,2026-09-15
+RISK-119,Indisponibilidade de fornecedor,Terceiros,4,4,16,77.7,6,9,Dentro,Estável,Owner 17,2026-10-05
+RISK-120,Falha de processamento,Operacional,2,4,8,70.4,4,9,Dentro,Estável,Owner 18,2026-08-21

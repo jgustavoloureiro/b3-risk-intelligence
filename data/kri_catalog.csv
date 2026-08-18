@@ -1,0 +1,15 @@
+﻿kri_id,name,domain,unit,direction,green,amber,weight,owner,description
+KRI001,Disponibilidade de serviços críticos,Tecnologia & Resiliência,%,min,99.95,99.9,10,Risco Operacional,Percentual de disponibilidade dos serviços classificados como críticos.
+KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,min,max,40.0,55.0,10,Risco Operacional,Tempo médio de restauração dos incidentes de severidade crítica.
+KRI003,Incidentes críticos acima do SLA,Operacional,#,max,2.0,4.0,8,Risco Operacional,Quantidade mensal de incidentes críticos com SLA excedido.
+KRI004,Vulnerabilidades críticas vencidas,Cibernético,#,max,5.0,10.0,10,Risco Cibernético,Vulnerabilidades críticas não tratadas dentro do prazo definido.
+KRI005,Taxa de falha em mudanças,Tecnologia & Resiliência,%,max,3.0,5.0,7,Risco Operacional,"Percentual de mudanças com rollback, incidente ou degradação relevante."
+KRI006,Quebras de reconciliação pendentes,Operacional,#,max,8.0,15.0,8,Risco Operacional,Quebras de reconciliação não saneadas no fechamento do período.
+KRI007,Exceções de controles vencidas,Compliance & Controles,#,max,3.0,6.0,8,Risco & Compliance,Exceções de controle fora do prazo de regularização.
+KRI008,Cumprimento de SLA de terceiros críticos,Terceiros,%,min,98.0,96.0,7,Risco de Terceiros,Percentual de SLAs cumpridos por fornecedores classificados como críticos.
+KRI009,Headroom médio de capacidade,Tecnologia & Resiliência,%,min,25.0,15.0,6,Risco Operacional,Capacidade média disponível acima da demanda observada.
+KRI010,Erros críticos de dados por milhão,Dados & Modelos,ppm,max,15.0,30.0,7,Risco de Dados,Erros críticos identificados por milhão de registros processados.
+KRI011,Drift de modelos (PSI),Dados & Modelos,PSI,max,0.1,0.2,5,Risco de Modelos,Population Stability Index agregado dos modelos monitorados.
+KRI012,Testes de restauração aprovados,Continuidade,%,min,98.0,95.0,5,Continuidade de Negócios,Percentual de testes de restauração concluídos com sucesso.
+KRI013,RTO cumprido em testes de continuidade,Continuidade,%,min,95.0,90.0,5,Continuidade de Negócios,Percentual de cenários críticos recuperados dentro do RTO definido.
+KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,%,max,5.0,10.0,4,Governança de Riscos,Percentual de ações críticas de mitigação com prazo vencido.

@@ -1,0 +1,31 @@
+﻿dataset,dimension,score,threshold,status
+risk_events,Completude,94.1,95,Atenção
+risk_events,Validade,98.8,95,OK
+risk_events,Consistência,95.9,95,OK
+risk_events,Unicidade,94.3,95,Atenção
+risk_events,Atualidade,97.2,95,OK
+risk_events,Integridade referencial,97.0,95,OK
+kri_timeseries,Completude,94.7,95,Atenção
+kri_timeseries,Validade,96.7,95,OK
+kri_timeseries,Consistência,99.5,95,OK
+kri_timeseries,Unicidade,97.5,95,OK
+kri_timeseries,Atualidade,99.9,95,OK
+kri_timeseries,Integridade referencial,97.3,95,OK
+risk_register,Completude,95.1,95,OK
+risk_register,Validade,99.7,95,OK
+risk_register,Consistência,94.4,95,Atenção
+risk_register,Unicidade,97.8,95,OK
+risk_register,Atualidade,96.1,95,OK
+risk_register,Integridade referencial,96.2,95,OK
+controls,Completude,97.2,95,OK
+controls,Validade,99.5,95,OK
+controls,Consistência,92.4,95,Atenção
+controls,Unicidade,95.3,95,OK
+controls,Atualidade,92.9,95,Atenção
+controls,Integridade referencial,98.1,95,OK
+mitigation_actions,Completude,95.9,95,OK
+mitigation_actions,Validade,97.8,95,OK
+mitigation_actions,Consistência,99.0,95,OK
+mitigation_actions,Unicidade,100.0,95,OK
+mitigation_actions,Atualidade,96.3,95,OK
+mitigation_actions,Integridade referencial,100.0,95,OK

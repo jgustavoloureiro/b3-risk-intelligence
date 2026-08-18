@@ -1,0 +1,16 @@
+{
+  "name": "B3 Risk Intelligence",
+  "dataColors": [
+    "#1818b7",
+    "#0a0349",
+    "#36adb9",
+    "#17a048",
+    "#ffcd00",
+    "#ea5744",
+    "#ef93df",
+    "#f5ba94"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0a0349",
+  "tableAccent": "#1818b7"
+}

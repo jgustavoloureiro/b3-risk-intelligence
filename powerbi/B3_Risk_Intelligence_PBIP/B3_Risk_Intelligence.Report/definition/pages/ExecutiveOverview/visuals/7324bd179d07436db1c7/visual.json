@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "7324bd179d07436db1c7",
+  "position": {
+    "x": 840,
+    "y": 260,
+    "z": 1003,
+    "height": 420,
+    "width": 416,
+    "tabOrder": 1003
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Event Domain Summary"
+                    }
+                  },
+                  "Property": "domain"
+                }
+              },
+              "queryRef": "Event Domain Summary.domain",
+              "nativeQueryRef": "domain"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Event Domain Summary"
+                        }
+                      },
+                      "Property": "critical"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Event Domain Summary.critical)",
+              "nativeQueryRef": "Sum of critical"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1818B7'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

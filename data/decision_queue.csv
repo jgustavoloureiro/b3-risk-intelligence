@@ -1,0 +1,13 @@
+type,id,title,domain,priority,signal,owner,decision,status
+KRI,KRI004,Vulnerabilidades críticas vencidas,Cibernético,1,Vermelho · exposição 71/100,Risco Cibernético,Validar causa-raiz e plano de resposta,Escalar
+KRI,KRI002,MTTR de incidentes críticos,Tecnologia & Resiliência,1,Vermelho · exposição 67/100,Risco Operacional,Validar causa-raiz e plano de resposta,Escalar
+KRI,KRI014,Ações críticas de mitigação vencidas,Governança de Riscos,1,Vermelho · exposição 67/100,Governança de Riscos,Validar causa-raiz e plano de resposta,Escalar
+Risco,RISK-013,Limite de apetite excedido,Governança de Riscos,1,Residual 16 vs apetite 8,Owner 07,"Reforçar tratamento, prazo e evidência",Escalar
+Risco,RISK-010,Teste de contingência incompleto,Continuidade,1,Residual 15 vs apetite 10,Owner 09,"Reforçar tratamento, prazo e evidência",Escalar
+Risco,RISK-110,Exploração de vulnerabilidade,Cibernético,1,Residual 15 vs apetite 12,Owner 11,"Reforçar tratamento, prazo e evidência",Escalar
+Ação,ACT-065,Ação de mitigação 065,Cibernético,2,Vencida · progresso 13%,Action Owner 10,"Redefinir prazo, impedimento e accountability",Escalar
+Ação,ACT-037,Ação de mitigação 037,Tecnologia & Resiliência,2,Vencida · progresso 15%,Action Owner 03,"Redefinir prazo, impedimento e accountability",Escalar
+Ação,ACT-023,Ação de mitigação 023,Governança de Riscos,2,Vencida · progresso 33%,Action Owner 11,"Redefinir prazo, impedimento e accountability",Escalar
+Ação,ACT-066,Ação de mitigação 066,Tecnologia & Resiliência,2,Vencida · progresso 47%,Action Owner 05,"Redefinir prazo, impedimento e accountability",Escalar
+Ação,ACT-027,Ação de mitigação 027,Continuidade,2,Vencida · progresso 49%,Action Owner 16,"Redefinir prazo, impedimento e accountability",Escalar
+KRI,KRI013,RTO cumprido em testes de continuidade,Continuidade,2,Âmbar · exposição 46/100,Continuidade de Negócios,Validar causa-raiz e plano de resposta,Monitorar
